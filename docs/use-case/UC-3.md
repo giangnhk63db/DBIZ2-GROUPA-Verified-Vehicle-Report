@@ -27,7 +27,7 @@ usecase-beta
         UC08("UC-3.07: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
     end
 
-    CarOwner -- UC02
+    CarOwner -- UC01
     CarOwner -- UC07
     UC02 -- InspectionPortal
     UC03 -- TrafficFinePortal
