@@ -23,38 +23,40 @@
 ```mermaid
 ---
 config:
-flowchart:
-  nodeSpacing: 80
-  rankSpacing: 90
-  curve: linear
+  flowchart:
+    nodeSpacing: 80
+    rankSpacing: 90
+    curve: linear
 ---
 flowchart TB
-subgraph TIMER["Weekly Timer"]
-  start@{ shape: f-circ }
-  t1@{ shape: hourglass, label: "Every week" }
-end
 subgraph SYS["TASCO Mobility System"]
   direction TB
-  s1("Map brand and model to TASCO catalog (FR-02-03-BE)")
-  s2("Convert prices to VND and mileage to km (FR-02-03-BE)")
-  d1{"Published within 90 days and not removed?"}
-  d2{"Mandatory fields present, price above zero, not marked 'Negotiable'?"}
-  d3{"Duplicate of a listing on another marketplace?"}
-  s3("Keep only the most recently published listing (FR-02-03-BE)")
+  start@{ shape: f-circ }
+  s1("Map the listing's make and model to the TASCO catalog (FR-02-04-BE)")
+  d0{"Validate against the TASCO catalog in the system database: make and model matched?"}
+  s2("Convert price to VND and mileage to km (FR-02-04-BE)")
+  d1{"Validate in the listing database: publication date within 90 days of the reference date and removal date empty?"}
+  d2{"Validate in the listing database: mandatory fields filled, price above 0, price not marked 'Negotiable'?"}
+  d3{"Validate in the listing database: a listing from another marketplace with same make, model, manufacturing year and mileage within 1,000 km?"}
+  d5{"Validate publication dates in the listing database: is this the most recently published of the duplicates?"}
   m2{" "}
-  s4("Pass cleaned listing to pricing (FR-02-03-BE)")
+  s4("Pass cleaned listing to pricing (FR-02-04-BE)")
   m1{" "}
-  s5("Exclude listing from pricing (FR-02-03-BE)")
+  s5("Exclude listing from pricing (FR-02-04-BE)")
   stop1@{ shape: fr-circ }
   stop2@{ shape: fr-circ }
 end
-start --> t1 --> s1 --> s2 --> d1
+start --> s1 --> d0
+d0 -->|"[yes]"| s2 --> d1
+d0 -->|"[no]"| m1
 d1 -->|"[yes]"| d2
 d1 -->|"[no]"| m1
 d2 -->|"[yes]"| d3
 d2 -->|"[no]"| m1
-d3 -->|"[yes]"| s3 --> m2
+d3 -->|"[yes]"| d5
 d3 -->|"[no]"| m2
+d5 -->|"[yes]"| m2
+d5 -->|"[no]"| m1
 m2 --> s4 --> stop1
 m1 --> s5 --> stop2
 ```
