@@ -18,7 +18,7 @@ usecase-beta
     actor TrafficFinePortal("Traffic Fine Lookup Portal")
     actor SecuredRegistry("Secured Transaction Registry Portal")
 
-    systemBoundary CarOwnerApp["Verified Vehicle Report System - Sale Request & Preliminary Quote"]
+    systemBoundary CarOwnerApp["Verified Vehicle Report System - Request Sale & Preliminary Quote"]
         UC01("UC-3.01: Enter Sale Request Information and Submit")
         UC03("UC-3.03: Update Inspection Status")
         UC04("UC-3.04: Update Unpaid Traffic Fine Status")
