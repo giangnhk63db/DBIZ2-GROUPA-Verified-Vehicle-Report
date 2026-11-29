@@ -1,4 +1,4 @@
-# Use Case Diagram: Sale Requests and Preliminary Quotes
+# Use Case Diagram: Sale Request and Preliminary Quote
 
 | Field | Value |
 |---|---|
