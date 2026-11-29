@@ -103,27 +103,28 @@ Reading notes:
 
 ## **6\. Open questions**
 
-| \# | Question | Blocking? | Default applied |
-| :---- | :---- | :---- | :---- |
-| 1 | S-6.20 mentions a minimum tolerance of ±10,000 km, while the Level 0 description says mileage ±20%. Is the actual mileage window the greater of 20% and 10,000 km, or a different rule? | No | Diagram retains the stated ±20% label; the ±10,000 km note is flagged for confirmation |
-| 2 | Does IQR outlier removal run independently after each expansion level, using the price distribution of that level's selected listings? | No | Yes, as implied by the supplied actions for Level 0, Level 1 and Level 2 |
-| 3 | Is the 30-listing threshold evaluated after outlier removal at every level? | No | Yes, following the diagram's order: select → remove outliers → check sample size |
-| 4 | The supplied node trace says “loop until 30 listings or Level 2”, but the diagram uses a sequential expansion without a loop-back edge. Is the sequential representation intended? | No | Keep the three explicit checks and expansions; no loop is needed because each level is attempted once |
-| 5 | The source trace for the insufficient-data action includes FR-02-04 and FR-02-06 as well as FR-02-05. Which FR owns recording the status versus consuming it downstream? | No | Keep all three references on s6 pending W1 ownership confirmation |
-| 6 | The supplied trace uses FR-02-05-BE and related suffixes, while the completed UC-2.09 example uses shortened FR IDs. | No | Use shortened IDs consistently in this draft; confirm canonical W1 identifiers |
+## 6. Open questions
+
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | S-6.20 gives mileage ±20% and a minimum of ±10,000 km for Level 0. Is the actual mileage window the greater of 20% and 10,000 km, or a different rule? The same question applies to ±40% and ±20,000 km at Level 2 (affects s1, s4) | No | Diagram keeps both values as written in S-06; read as the greater of the two until confirmed |
+| 2 | Does IQR outlier removal run independently after each expansion level, using the price distribution of that level's selected listings? (affects s2, s3, s4) | No | Yes, as implied by actions s2, s3 and s4 |
+| 3 | Is the 30-listing threshold evaluated after outlier removal at every level? (affects d1, d2, d3) | No | Yes, following the diagram's order: select, remove outliers, check sample size |
+| 4 | S-06 draws a loop "until 30 listings are collected or Level 2 is reached", while this diagram uses three explicit sequential checks with no loop-back edge. Is the sequential representation intended? (affects d1, d2, d3) | No | Keep the three explicit checks and expansions; no loop is needed because each level is attempted once |
+| 5 | W1 puts the "fewer than 30 after Level 2" clause in both FR-02-05 (no confidence) and FR-02-06 (no price). Which FR owns recording INSUFFICIENT_DATA (s6) and which one only consumes it downstream (UC-2.09)? | No | s6 cites both FR-02-05-BE and FR-02-06-BE pending W1 ownership confirmation |
 
 ## **7\. Verification log**
 
 | Check | Result | By | Date |
 | :---- | :---- | :---- | :---- |
-| Renders on mermaid.live | Mermaid code supplied; external rendering not independently verified | Nguyễn Hà Phương | 2026-11-04 |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass: d1, d2 and d3 each have yes/no guards | Nguyễn Hà Phương | 2026-11-04 |
-| No action has two incoming flows (merge used instead) | Pass: m1 joins the successful branches before s5 | Nguyễn Hà Phương | 2026-11-04 |
-| Every fork has a matching join | Pass: no fork is used | Nguyễn Hà Phương | 2026-11-04 |
-| Every system action cites an FR | Pass: s1-s6 cite one or more FRs | Nguyễn Hà Phương | 2026-11-04 |
-| Every FR of this use case appears in the diagram | 3 referenced FRs: FR-02-04, FR-02-05, FR-02-06; ownership of the failure status remains open | Nguyễn Hà Phương | 2026-11-04 |
-| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Weekly Timer and TASCO Mobility System follow the supplied diagram; Context Diagram naming still requires confirmation | Nguyễn Hà Phương | 2026-11-04 |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Figure 13 S-6.20-S-6.24 is reflected in s1-s6 and d1-d3; confirm the sequence participant and exact alt-fragment labels | Nguyễn Hà Phương | 2026-11-04 |
-| AI critic prompt run, findings resolved or logged as open questions | Draft self-check completed; independent critic review remains outstanding | Nguyễn Hà Phương | 2026-11-04 |
+| Renders on mermaid.live | Mermaid code supplied; external rendering not independently verified | Nguyễn Hà Phương | 2026-11-30 |
+| Every decision has guards on all outgoing flows, no overlap, no gap | Pass: d1, d2 and d3 each have yes/no guards | Nguyễn Hà Phương | 2026-11-30 |
+| No action has two incoming flows (merge used instead) | Pass: m1 joins the successful branches before s5 | Nguyễn Hà Phương | 2026-11-30 |
+| Every fork has a matching join | Pass: no fork is used | Nguyễn Hà Phương | 2026-11-30 |
+| Every system action cites an FR | Pass: s1-s6 cite one or more FRs | Nguyễn Hà Phương | 2026-11-30 |
+| Every FR of this use case appears in the diagram | 3 referenced FRs: FR-02-04, FR-02-05, FR-02-06; ownership of the failure status remains open | Nguyễn Hà Phương | 2026-11-30 |
+| Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Weekly Timer and TASCO Mobility System follow the supplied diagram; Context Diagram naming still requires confirmation | Nguyễn Hà Phương | 2026-11-30 |
+| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Figure 13 S-6.20-S-6.24 is reflected in s1-s6 and d1-d3; confirm the sequence participant and exact alt-fragment labels | Nguyễn Hà Phương | 2026-11-30 |
+| AI critic prompt run, findings resolved or logged as open questions | Draft self-check completed; independent critic review remains outstanding | Nguyễn Hà Phương | 2026-11-30 |
 
 ## 
