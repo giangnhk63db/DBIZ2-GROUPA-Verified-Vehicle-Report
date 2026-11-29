@@ -117,12 +117,10 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-
 | 1 | Does "published within 90 days" include the exact boundary date (published exactly 90 days before the run)? | No | Treat the 90-day boundary as inclusive until confirmed |
 | 2 | If two duplicate listings have the same publication timestamp, how should the system choose the retained listing? (affects d5) | No | Tie-break rule is not defined; retain this as an implementation clarification rather than inventing a rule |
 | 3 | Does "removed" mean explicitly removed by the marketplace, unavailable at retrieval time, or both? (affects d1) | No | Use the source's explicit removed indicator; confirm whether retrieval unavailability also counts |
 | 4 | The duplicate rule is described as same brand, model and manufacturing year with mileage difference ≤1,000 km. Is mileage compared pairwise between listings, or against a representative listing in a duplicate group? (affects d3, d5) | No | Use pairwise comparison for the draft; confirm the grouping algorithm |
-
 
 ## 7. Verification log
 
