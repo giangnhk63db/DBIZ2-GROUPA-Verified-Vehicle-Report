@@ -1,20 +1,19 @@
-# Activity Diagram: AD-UC-2.10 Back-calculate 12-week Market Price History
 
 | Field | Value |
-| :---- | :---- |
-| AD ID | AD-UC-2.10 |
-| Use case | UC-2.10 Back-calculate 12-Week Market Price History |
-| Feature | F-02 Market Price |
+|---|---|
+| AD ID | `AD-UC-2.10` |
+| Use case | `UC-2.10 Backfill 12-Week Price History` (Use case list, Table 1); also carries the display behaviour of UC-2.01 and UC-2.02 |
+| Feature | `F-02 Market Price` (W0 Table 2) |
 | Primary actor | Car Owner |
-| Lanes | Car Owner · TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram (Figure 3\) · Use Case Diagram (Figure 6\) · Sequence: Figure 14, first-sign-up back-calculation (S-7.01 → S-7.21) · W1 rows (FR-02-07-INT, FR-02-08-INT, FR-02-08-BE, FR-02-06-BE, FR-02-04-BE, FR-02-09-FE, FR-02-10-FE, FR-02-11-FE) · UC-2.03, UC-2.06, UC-2.07, UC-2.08 and UC-2.09 |
-| Trigger | A car owner adds a vehicle for the first time and the system needs to generate its 12-week market-price history |
+| Lanes | Car Owner · TASCO Mobility System (name to be checked against Figure 3). No external lane: every validation runs in the system; VETC and the marketplaces only supply data |
+| Inputs (L3-L5) | Context Diagram · Use Case Diagram  · Sequence: `S-07` and `S-05`  · Architecture/ADR: · FR-02-07 to FR-02-10 · Screen spec `S-F02-01` |
+| Trigger | Flow 1: the Car Owner adds a new vehicle. Flow 2: the Car Owner clicks "Xem xu hướng" in the "Market data" section of S-F01-02 |
 | Preconditions | The car owner can add a vehicle; the vehicle's model can be identified; the system can access the historical marketplace listings and the relevant weekly checkpoints |
-| Success end state | The system displays the vehicle's market price and 12-week trend chart. Each checkpoint with sufficient data has an estimated/back-calculated price record; checkpoints without sufficient data are recorded as INSUFFICIENT\_DATA |
-| Failure end state(s) | For a checkpoint, mileage is missing or implausible, or fewer than 30 comparable listings remain; the system records INSUFFICIENT\_DATA with the back-calculation flag and continues to the next checkpoint. The supplied flow does not define a separate terminal failure that prevents the chart from being displayed |
-| FRs covered | FR-02-07, FR-02-08, FR-02-06, FR-02-04, FR-02-09, FR-02-10, FR-02-11 |
-| Business rules applied | UC-2.10 / Figure 14: a first-time vehicle model triggers a 180-day listing-history sync; each of the 12 weekly checkpoints uses verified mileage, listing cleaning, comparable-listing selection and price/confidence calculation; each generated price record is flagged as back-calculated; insufficient checkpoints are recorded as INSUFFICIENT\_DATA with the back-calculation flag |
-| Version / status | v0.5 · Reviewed |
+| Success end state | Flow 1: the 12 weekly records of the vehicle are saved (a price, or INSUFFICIENT_DATA with the back-calculation flag); if the Car Owner is on screen "Giá thị trường", the success popup is shown. Flow 2: the screen "Giá thị trường" shows the latest price, the confidence level and the 12-week chart |
+| Failure end state(s) | Banner "Đang tính giá thị trường…" while the backfill is not finished; empty message when there is no price or fewer than 12 weekly prices; error popup when the data cannot be read |
+| FRs covered | `FR-02-07-BE`, `FR-02-07-INT`, `FR-02-08-INT`, `FR-02-08-BE`, `FR-02-09-FE`, `FR-02-09-BE`, `FR-02-10-FE`, `FR-02-10-BE` (and `FR-02-01-BE` for the mileage plausibility check of UC-2.03) |
+| Business rules applied | [NEEDS CLARIFICATION: BR IDs] |
+ status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
 ## 
