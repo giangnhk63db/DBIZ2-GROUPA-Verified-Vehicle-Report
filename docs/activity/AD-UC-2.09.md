@@ -1,22 +1,20 @@
 # Activity Diagram: AD-UC-2.09 Calculate Market Price and Confidence
 
-# 
-
 | Field | Value |
-| :---- | :---- |
-| AD ID | AD-UC-2.09 |
-| Use case | UC-2.09 Calculate Market Price and Confidence |
-| Feature | F-02 Market Price |
-| Primary actor | Weekly Timer |
-| Lanes | Weekly Timer · TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram (Figure 3\) · Use Case Diagram (Figure 6\) · Sequence: Figure 13 Calculate Weekly Market Price (S-6.25 → S-6.27; also Figure 14 steps 19-20 for backfill reuse) · W1 rows (FR-02-06-BE, FR-02-04-BE) |
-| Trigger | Weekly timer fires and the weekly price job (UC-2.04) reaches the price calculation of a vehicle |
-| Preconditions | Verified mileage of the vehicle is plausible (UC-2.03); comparable listings have been selected (UC-2.08) with their comparison level (Level 0, 1 or 2); and the set of valid marketplaces for the week is known (UC-2.05) |
-| Success end state | Weekly price record is saved with the median price, the P25-P75 range (rounded to the nearest million VND) and a confidence level of High, Medium or Low |
-| Failure end state(s) | INSUFFICIENT\_DATA is recorded because fewer than 30 comparable listings remain; no price is calculated and no confidence level is assigned |
-| FRs covered | FR-02-06, FR-02-04 |
-| Business rules applied | BR-COM-01 (at least 30 comparable listings are needed to calculate a price) · BR-PRC-01 (price values are rounded to the nearest million VND) · BR-CONF-01 (High \= Level 0 and all valid sources available; Medium \= Level 1 or one marketplace missing that week; Low \= Level 2\) |
-| Version / status | v0.3 · Reviewed |
+|---|---|
+| AD ID | `AD-UC-2.09` |
+| Use case | `UC-2.09 Calculate Market Price and Confidence` |
+| Feature | `F-02 Market Price` |
+| Primary actor | none: invoked by UC-2.04 (weekly run, per vehicle) and UC-2.10 (per backfill week) |
+| Lanes | TASCO Mobility System  |
+| Inputs (L3-L5) | Context Diagram  · Use Case Diagram · Sequence: `S-06`  and `S-07`  · Architecture/ADR: FR-02-05, FR-02-06 |
+| Trigger | UC-2.04 reaches the price-calculation step of the weekly run, or UC-2.10 reaches it for a backfill week |
+| Preconditions | Comparable listings and the comparison level are available from UC-2.08; the valid source set of the week is known (S-6.09) |
+| Success end state | A weekly price record (median, P25-P75, confidence) is saved |
+| Failure end state(s) | INSUFFICIENT_DATA is recorded and no price is saved |
+| FRs covered | `FR-02-05-BE`, `FR-02-06-BE` |
+| Business rules applied | [NEEDS CLARIFICATION: BR IDs for the rounding and the confidence rules] |
+| Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
 ## 
@@ -24,76 +22,40 @@
 1. **Diagram**
 ```mermaid
 ---
-
 config:
-
- flowchart:
-
-   nodeSpacing: 80
-
-   rankSpacing: 90
-
-   curve: linear
-
+flowchart:
+  nodeSpacing: 80
+  rankSpacing: 90
+  curve: linear
 ---
-
 flowchart TB
-
-subgraph TIMER["Weekly Timer"]
-
-  start@{ shape: f-circ }
-
-  t1@{ shape: hourglass, label: "Every week" }
-
-end
-
 subgraph SYS["TASCO Mobility System"]
-
-  direction TB
-
-  d1{"At least 30 listings?"}
-
-  s1("Calculate median and P25-P75 (FR-02-06-BE)")
-
-  s2("Round to nearest million VND (FR-02-06-BE)")
-
-  d2{"Level 2 criteria used? (mileage +-40%)"}
-
-  d3{"Level 1 criteria used (year +-2) or one marketplace missing?"}
-
-  s5("Assign Low (FR-02-04-BE)")
-
-  s4("Assign Medium (FR-02-04-BE)")
-
-  s3("Assign High (FR-02-04-BE)")
-
-  m1{" "}
-
-  s6("Save weekly price record (FR-02-06-BE, FR-02-04-BE)")
-
-  s7("Record INSUFFICIENT_DATA, no price (FR-02-06-BE,FR-02-04-BE)")
-
-  stop1@{ shape: fr-circ }
-
-  stop2@{ shape: fr-circ }
-
+ direction TB
+ start@{ shape: f-circ }
+ d1{"Validate sample size on the listings received from UC-2.08: at least 30 comparable listings?"}
+ s1("Calculate median and P25-P75 of the listing prices (FR-02-06-BE)")
+ s2("Round median, P25 and P75 to the nearest million VND (FR-02-06-BE)")
+ d2{"Level 2 criteria used? (mileage +-40%)"}
+ d3{"Level 1 criteria used (year +-2) or one marketplace missing from this week's valid source set?"}
+ s5("Assign Low (FR-02-05-BE)")
+ s4("Assign Medium (FR-02-05-BE)")
+ s3("Assign High (FR-02-05-BE)")
+ m1{" "}
+ s6("Save weekly price record (FR-02-06-BE, FR-02-05-BE)")
+ s7("Record INSUFFICIENT_DATA, no price (FR-02-06-BE, FR-02-05-BE)")
+ stop1@{ shape: fr-circ }
+ stop2@{ shape: fr-circ }
 end
-
-start --> t1 --> d1
-
+start --> d1
 d1 -->|"[yes]"| s1 --> s2 --> d2
-
 d1 -->|"[no]"| s7 --> stop2
-
 d2 -->|"[yes]"| s5 --> m1
-
 d2 -->|"[no]"| d3
-
 d3 -->|"[yes]"| s4 --> m1
-
 d3 -->|"[no]"| s3 --> m1
-
 m1 --> s6 --> stop1
+
+  
 ```
 **Reading notes**
 
@@ -103,44 +65,46 @@ m1 --> s6 --> stop1
 - Therefore, if Level 2 was used and one marketplace is missing, the result is Low because the Level 2 condition is evaluated first (Open Question 2).  
 - The diagram covers one vehicle. The loops over each vehicle model and each vehicle in the model group (Figure 13\) belong to UC-2.04.
 
-## **2\. Node trace**
+## 2. Node trace
 
 | Node | Kind | Text | Traces to |
-| ----- | ----- | ----- | ----- |
-| t1 | Time event | Every week (weekly timer fires) | FR-02-01-BE2; S-6.01 |
-| d1 | Decision | At least 30 listings? | FR-02-06-BE, FR-02-04-BE, BR-COM-01; S-6.24 to S-6.25 |
-| s1 | Action | Calculate median and P25-P75 | FR-02-06-BE; S-6.25 |
-| s2 | Action | Round to nearest million VND | FR-02-06-BE; S-6.25 |
-| d2 | Decision | Level 2 criteria used? (mileage \+-40%) | FR-02-04-BE, BR-CONF-01; UC-2.09 description (Low when Level 2). “Criteria” means the comparison criteria chosen in UC-2.08; Level 2 widens mileage to \+-40% (S-6.23); S-6.26 |
-| d3 | Decision | Level 1 criteria used (year \+-2) or one marketplace missing? | FR-02-04-BE, BR-CONF-01; UC-2.09 description (Medium when Level 1 or one marketplace missing). Level 1 widens year to \+-2 (S-6.22); the marketplace condition uses the valid data sources determined at S-6.09 (FR-02-02-INT1, FR-02-02-INT2); S-6.26 |
-| s5 | Action | Assign Low | FR-02-04-BE; S-6.26 |
-| s4 | Action | Assign Medium | FR-02-04-BE; S-6.26 |
-| s3 | Action | Assign High | FR-02-04-BE; S-6.26 (High when Level 0 is used and all valid sources are available; valid sources are determined at S-6.09) |
+|---|---|---|---|
+| d1 | Decision | Validate sample size: at least 30 comparable listings? | FR-02-06-BE (IF clause); S-6.24; S-7.17 |
+| s1 | Action | Calculate median and P25-P75 | FR-02-06-BE; S-6.25; S-7.18 |
+| s2 | Action | Round median, P25 and P75 to the nearest million VND | FR-02-06-BE; S-6.25 |
+| d2 | Decision | Level 2 criteria used? (mileage +-40%) | FR-02-05-BE; UC-2.09 description (Low when Level 2); S-6.26 |
+| d3 | Decision | Level 1 criteria used (year +-2) or one marketplace missing? | FR-02-05-BE; UC-2.09 description (Medium); valid sources from S-6.09 (FR-02-02-INT1, FR-02-02-INT2); S-6.26 |
+| s5 | Action | Assign Low | FR-02-05-BE; S-6.26; S-7.18 |
+| s4 | Action | Assign Medium | FR-02-05-BE; S-6.26; S-7.18 |
+| s3 | Action | Assign High | FR-02-05-BE; S-6.26; S-7.18 (High when Level 0 and all valid sources available) |
 | m1 | Merge | Joins s5, s4 and s3 | N/A |
-| s6 | Action | Save weekly price record | FR-02-06-BE, FR-02-04-BE; S-6.27 |
-| s7 | Action | Record INSUFFICIENT\_DATA, no price | FR-02-06-BE, FR-02-04-BE (IF fewer than 30 after Level 2); S-6.24 |
+| s6 | Action | Save weekly price record | FR-02-06-BE, FR-02-05-BE; S-6.27; S-7.19 |
+| s7 | Action | Record INSUFFICIENT_DATA, no price | FR-02-06-BE, FR-02-05-BE; S-6.24 |
 
-## **3\. Branches and acceptance tests**
+## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
-| :---- | :---- | :---- | :---- |
-| d1 \[yes\] | The weekly job runs UC-2.09 for a vehicle with exactly 30 comparable listings remaining after outliers are removed | UC-2.09 checks the sample size | The system calculates the median and P25-P75 range, rounds them, assigns a confidence level and saves the weekly price record |
-| d1 \[no\] | A vehicle has 29 comparable listings remaining after Level 2 | UC-2.09 checks the sample size | The system records INSUFFICIENT\_DATA, calculates no price, assigns no confidence level and ends |
-| d2 \[yes\] | Listings were selected at Level 2 (mileage ±40%); marketplace availability may include one or more valid sources | Rounded price values are available and d2 is evaluated | The system assigns Low and saves the record. If one marketplace is missing, the result remains Low because Level 2 is checked first (Open Question 2\) |
-| d2 \[no\] | Listings were selected at Level 0 or Level 1 | Rounded price values are available and d2 is evaluated | The system proceeds to d3 to check whether Level 1 was used or one marketplace was missing |
-| d3 \[yes\] | Either Level 1 was used with both marketplaces available, or Level 0 was used and one marketplace is missing (for example, Nextgen VN synced and Chợ Tốt failed after three retries) | The workflow reaches d3 | The system assigns Medium and saves the record |
-| d3 \[no\] | Level 0 was used and all valid marketplaces are available (for example, both Nextgen VN and Chợ Tốt synced successfully) | The workflow reaches d3 | The system assigns High and saves the record; an illustrative median of 652,400,000 VND is rounded to 652,000,000 VND |
+|---|---|---|---|
+| d1 [yes] | 35 comparable listings | The calculation reaches d1 | Median and P25-P75 are calculated (s1) |
+| d1 [no] | 12 comparable listings | The calculation reaches d1 | INSUFFICIENT_DATA is recorded, no price is saved |
+| d2 [yes] | Level 2 was used (mileage +-40%) | The calculation reaches d2 | Low is assigned |
+| d2 [no] | Level 0 or Level 1 was used | The calculation reaches d2 | The calculation goes to d3 |
+| d3 [yes] | Level 1 was used, or only one of the two marketplaces synchronized this week | The calculation reaches d3 | Medium is assigned |
+| d3 [no] | Level 0 was used and both marketplaces synchronized | The calculation reaches d3 | High is assigned; median 650,400,000 VND is saved as 650,000,000 VND |
 
-## **4\. Object states used**
+## 4. Object states used
 
 | Object | States in this diagram | Full state list (all diagrams) |
-| :---- | :---- | :---- |
-| Weekly Price Record | Saved; INSUFFICIENT\_DATA | Saved; INSUFFICIENT\_DATA; API\_FAILED (UC-2.05, Figure 13); Estimated (backfill flag, UC-2.10) |
-| Confidence Level | High; Medium; Low; not assigned when INSUFFICIENT\_DATA | High; Medium; Low |
-| Comparison Level | Level 0; Level 1; Level 2 (set by UC-2.08 and read here) | Level 0; Level 1; Level 2 |
+|---|---|---|
+| Weekly price status | saved (s6), INSUFFICIENT_DATA (s7) | INSUFFICIENT_DATA, API_FAILED (S-06); Calculating, Error API (S-05); saved record with back-calculation flag (S-07) |
+| Confidence | Low, Medium, High | Low, Medium, High (stored); Thấp, Trung bình, Cao (shown) |
 
-## **5\. Screens touched**
-N/A
+## 5. Screens touched
+
+| Actor action | Screen ID |
+|---|---|
+| (none: system-initiated) | |
+
 
 ## **6\. Open questions**
 
