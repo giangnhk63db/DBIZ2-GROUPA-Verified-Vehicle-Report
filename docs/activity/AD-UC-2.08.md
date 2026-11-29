@@ -1,55 +1,50 @@
-# Activity Diagram: AD-UC-2.07 Select Comparable Listings
+# Activity Diagram: AD-UC-2.08 Select Comparable Vehicles
 
 | Field | Value |
-| :---- | :---- |
-| AD ID | AD-UC-2.08 |
-| Use case | UC-2.08 Select Comparable Listings |
-| Feature | F-02 Market Price |
-| Primary actor | Weekly Timer |
-| Lanes | Weekly Timer · TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram (Figure 3\) · Use Case Diagram (Figure 6\) · Sequence: Figure 13, comparable-listing selection (S-6.20 → S-6.24) · W1 rows (FR-02-05-BE, FR-02-04-BE, FR-02-06-BE) · UC-2.08 description |
-| Trigger | Weekly timer fires and the weekly pricing job reaches comparable-listing selection for a vehicle |
-| Preconditions | The vehicle's verified mileage is available and plausible (UC-2.03); cleaned marketplace listings are available from UC-2.07; the vehicle's brand, model, manufacturing year and mileage are known |
-| Success end state | At least 30 comparable listings remain after outlier removal, and the comparable listings plus the comparison level are passed to UC-2.09 |
-| Failure end state(s) | Fewer than 30 comparable listings remain after Level 2; the system records INSUFFICIENT\_DATA and stops without passing a comparable sample for price calculation |
-| FRs covered | FR-02-05 (selection and comparison level); FR-02-04 and FR-02-06 are referenced for the insufficient-data outcome in the supplied trace |
-| Business rules applied | UC-2.08 rules: Level 0 uses the same brand/model, manufacturing year within ±1 and mileage within ±20%; remove price outliers using IQR; if fewer than 30 remain, expand to Level 1 (year ±2); if still fewer than 30, expand to Level 2 (mileage ±40%); if fewer than 30 remain after Level 2, record INSUFFICIENT\_DATA |
-| Version / status | v0.3 · Reviewed |
+|---|---|
+| AD ID | `AD-UC-2.08` |
+| Use case | `UC-2.08 Select Comparable Vehicles` |
+| Feature | `F-02 Market Price`|
+| Primary actor | none: invoked by UC-2.04 (weekly run, per vehicle) and UC-2.10 (per backfill week) |
+| Lanes | TASCO Mobility System  |
+| Inputs (L3-L5) | Context Diagram  · Use Case Diagram  · Sequence: `S-06`  and `S-07` · Architecture/ADR:  · FR-02-03, FR-02-05, FR-02-06 |
+| Trigger | UC-2.04 reaches the comparable-selection step of the weekly run, or UC-2.10 reaches it for a backfill week (AD-UC-2.10, s5) |
+| Preconditions | Cleaned listings (UC-2.07) and the vehicle's verified minimum mileage and manufacturing year, found plausible by UC-2.03, are available |
+| Success end state | At least 30 comparable listings, with the comparison level, are passed to price calculation |
+| Failure end state(s) | INSUFFICIENT_DATA is recorded and the run stops (fewer than 30 listings after Level 2). On screen S-F02-01 this is the Empty state (weekly run) or a week without a price in the chart (backfill) |
+| FRs covered | `FR-02-03-BE`, `FR-02-05-BE`, `FR-02-06-BE` |
+| Business rules applied | [NEEDS CLARIFICATION: BR IDs for the 30-listing minimum, the IQR rule and the level tolerances] |
+| Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
-## 
+## 1. Diagram
 
-1. **Diagram:**
-   
 ```mermaid
----  
+---
 config:
- flowchart:
-   nodeSpacing: 80
-   rankSpacing: 90
-   curve: linear
+  flowchart:
+    nodeSpacing: 80
+    rankSpacing: 90
+    curve: linear
 ---
 flowchart TB
-subgraph TIMER["Weekly Timer"]
-  start@{ shape: f-circ }
-  t1@{ shape: hourglass, label: "Every week" } 
-end
 subgraph SYS["TASCO Mobility System"]
-  direction TB
-  s1("Select Level 0 listings: year +-1, mileage +-20% (FR-02-05-BE)")
-  s2("Remove price outliers by IQR (FR-02-05-BE)")
-  d1{"At least 30 listings?"}
-  s3("Expand to Level 1 (year +-2), select and remove outliers (FR-02-05-BE)")
-  d2{"At least 30 listings?"}
-  s4("Expand to Level 2 (mileage +-40%), select and remove outliers (FR-02-05-BE)")
-  d3{"At least 30 listings?"}
-  m1{" "}
-  s5("Pass comparable listings and level to price calculation (FR-02-05-BE)")
-  s6("Record INSUFFICIENT_DATA and stop (FR-02-04-BE, FR-02-05-BE,FR-02-06-BE)") 
-  stop1@{ shape: fr-circ }
-  stop2@{ shape: fr-circ }
+ direction TB
+ start@{ shape: f-circ }
+ s1("Select Level 0 listings from the Listing Store: same make and model, year +-1, mileage +-20% of the vehicle's verified mileage, minimum +-10,000 km (FR-02-03-BE)")
+ s2("Exclude listings with price outside Q1 - 1.5 x IQR to Q3 + 1.5 x IQR (FR-02-03-BE)")
+ d1{"Validate sample size in the Listing Store: at least 30 listings remain?"}
+ s3("Expand to Level 1 (year +-2), reselect listings and exclude price outliers by IQR (FR-02-03-BE)")
+ d2{"Validate sample size in the Listing Store: at least 30 listings remain?"}
+ s4("Expand to Level 2 (mileage +-40%, minimum +-20,000 km), reselect listings and exclude price outliers by IQR (FR-02-03-BE)")
+ d3{"Validate sample size in the Listing Store: at least 30 listings remain?"}
+ m1{" "}
+ s5("Pass comparable listings and level to price calculation (FR-02-03-BE)")
+ s6("Record INSUFFICIENT_DATA status for the week, do not calculate a price or confidence, and stop (FR-02-05-BE, FR-02-06-BE)")
+ stop1@{ shape: fr-circ }
+ stop2@{ shape: fr-circ }
 end
-start --> t1 --> s1 --> s2 --> d1
+start --> s1 --> s2 --> d1
 d1 -->|"[yes]"| m1
 d1 -->|"[no]"| s3 --> d2
 d2 -->|"[yes]"| m1
@@ -58,51 +53,53 @@ d3 -->|"[yes]"| m1
 d3 -->|"[no]"| s6 --> stop2
 m1 --> s5 --> stop1
 ```
-**Reading notes**
 
-- The system applies the expansion levels in order and stops at the first level that leaves at least 30 listings after IQR outlier removal.  
-- Level 0 is the narrowest comparison set; Level 1 widens the manufacturing-year tolerance; Level 2 widens the mileage tolerance.  
-- The system passes both the selected listings and the level reached to UC-2.09 because the comparison level affects the confidence assignment.  
-- This diagram covers one target vehicle. Iteration over vehicle models and vehicles belongs to the parent weekly job (UC-2.04), not this use case.
+Reading notes:
 
-2. **Node Trace:**   
-   
+- d1, d2, d3 ask the same question after each level; each level builds on the previous one (Level 1 adds year +-2, Level 2 adds mileage +-40%).
+- The mileage tolerance has a minimum: +-10,000 km at Level 0 and +-20,000 km at Level 2 (S-6.20, S-6.23).
+- The same diagram serves the weekly run (S-06) and a backfill week (S-07); in a backfill week the listings are those active at the end of the checkpoint week.
+- The threshold of 30 listings is the same as d3 of AD-UC-2.10; when this diagram ends in s6, AD-UC-2.10 continues at s8.
+- This use case produces no screen text. INSUFFICIENT_DATA is shown on S-F02-01 only through the Empty state (price "—", empty bar, message of element 16).
+
+## 2. Node trace
 
 | Node | Kind | Text | Traces to |
-| ----- | ----- | ----- | ----- |
-| t1 | Time event | Every week (weekly timer fires) | FR-02-01-BE2; S-6.01 |
-| s1 | Action | Select Level 0 listings: year \+-1, mileage \+-20% | FR-02-05-BE (same brand, model, year within ±1, mileage within 20%); S-6.20 (minimum tolerance ±10,000 km from the UC-2.08 description) |
-| s2 | Action | Remove price outliers by IQR | FR-02-05-BE; S-6.21 (the IQR rule is from the UC-2.08 description, not in the FR text) |
-| d1 | Decision | At least 30 listings? (after Level 0\) | FR-02-05-BE; S-6.22 (alt: fewer than 30 and expansion available) |
-| s3 | Action | Expand to Level 1 (year \+-2), select and remove outliers | FR-02-05-BE; S-6.22 |
-| d2 | Decision | At least 30 listings? (after Level 1\) | FR-02-05-BE; S-6.22 (loop until 30 listings or Level 2\) |
-| s4 | Action | Expand to Level 2 (mileage \+-40%), select and remove outliers | FR-02-05-BE; S-6.23  |
-| d3 | Decision | At least 30 listings? (after Level 2\) | FR-02-05-BE, FR-02-04-BE, FR-02-06-BE; S-6.24 |
-| s5 | Action | Pass comparable listings and level to price calculation | FR-02-05-BE; Figure 13 alt; S-6.24 |
-| s6 | Action | Record INSUFFICIENT\_DATA and stop | FR-02-05-BE, FR-02-04-BE, FR-02-06-BE; S-6.24 |
-| m1 | Merge | Joins d1 \[yes\], d2 \[yes\] and d3 \[yes\] | N/A |
+|---|---|---|---|
+| s1 | Action | Select Level 0 listings: same make and model, year +-1, mileage +-20%, minimum +-10,000 km | FR-02-03-BE; S-6.20; S-7.16 |
+| s2 | Action | Exclude price outliers by IQR | FR-02-03-BE; S-6.21 (IQR rule from the UC-2.08 description) |
+| d1 | Decision | Validate sample size after Level 0: at least 30 listings? | FR-02-03-BE; S-6.22 (alt: fewer than 30 and expansion available) |
+| s3 | Action | Expand to Level 1 (year +-2), reselect, exclude outliers | FR-02-03-BE; S-6.22 |
+| d2 | Decision | Validate sample size after Level 1: at least 30 listings? | FR-02-03-BE; S-6.22 |
+| s4 | Action | Expand to Level 2 (mileage +-40%, minimum +-20,000 km), reselect, exclude outliers | FR-02-03-BE; S-6.23 |
+| d3 | Decision | Validate sample size after Level 2: at least 30 listings? | FR-02-05-BE, FR-02-06-BE (fewer than 30 after Level 2); S-6.24; S-7.17 |
+| s5 | Action | Pass comparable listings and level to price calculation | FR-02-03-BE; S-6.25 (hand-off to UC-2.09); S-7.18 |
+| s6 | Action | Record INSUFFICIENT_DATA, no price, no confidence, and stop | FR-02-05-BE, FR-02-06-BE; S-6.24; S-7.17 |
+| m1 | Merge | Joins d1 [yes], d2 [yes] and d3 [yes] | N/A |
 
-## **3\. Branches and acceptance tests**
+## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
-| :---- | :---- | :---- | :---- |
-| d1 \[yes\] | Level 0 selection and IQR removal leave exactly 30 comparable listings | UC-2.08 checks the Level 0 sample size | The system passes the listings and Level 0 to price calculation; it does not expand further |
-| d1 \[no\] | Level 0 selection and IQR removal leave 29 listings | UC-2.08 checks the Level 0 sample size | The system expands the year tolerance to Level 1 (±2), selects listings and removes outliers again |
-| d2 \[yes\] | Level 1 selection and IQR removal leave at least 30 listings | UC-2.08 checks the Level 1 sample size | The system passes the listings and Level 1 to price calculation; it does not expand to Level 2 |
-| d2 \[no\] | Level 1 selection and IQR removal leave 29 listings | UC-2.08 checks the Level 1 sample size | The system expands the mileage tolerance to Level 2 (±40%), selects listings and removes outliers again |
-| d3 \[yes\] | Level 2 selection and IQR removal leave at least 30 listings | UC-2.08 checks the Level 2 sample size | The system passes the listings and Level 2 to price calculation |
-| d3 \[no\] | Level 2 selection and IQR removal leave 29 listings | UC-2.08 checks the Level 2 sample size | The system records INSUFFICIENT\_DATA and stops; UC-2.09 must not calculate a price from this sample |
+|---|---|---|---|
+| d1 [yes] | 42 listings remain at Level 0 after outlier exclusion | The selection reaches d1 | Level 0 and the 42 listings go to s5 |
+| d1 [no] | 18 listings remain at Level 0 | The selection reaches d1 | The selection expands to Level 1 (s3) |
+| d2 [yes] | 35 listings remain at Level 1 | The selection reaches d2 | Level 1 and the 35 listings go to s5 |
+| d2 [no] | 22 listings remain at Level 1 | The selection reaches d2 | The selection expands to Level 2 (s4) |
+| d3 [yes] | 31 listings remain at Level 2 | The selection reaches d3 | Level 2 and the 31 listings go to s5 |
+| d3 [no] | 12 listings remain at Level 2 | The selection reaches d3 | INSUFFICIENT_DATA is recorded, no price and no confidence, and the run stops |
 
-## **4\. Object states used**
+## 4. Object states used
 
 | Object | States in this diagram | Full state list (all diagrams) |
-| :---- | :---- | :---- |
-| Comparable Listing Set | Level 0 selected; Level 1 selected; Level 2 selected; passed to price calculation; insufficient data | The supplied material defines the comparison levels and INSUFFICIENT\_DATA; it does not provide a complete object-state catalogue |
-| Comparison Level | Level 0; Level 1; Level 2 | Level 0, Level 1, Level 2 |
-| Comparable Sample | At least 30 listings; fewer than 30 listings | Minimum threshold is 30; a complete sample-status catalogue is not supplied |
+|---|---|---|
+| Weekly price status | INSUFFICIENT_DATA (s6) | INSUFFICIENT_DATA, API_FAILED (S-06); Calculating, Error API (S-05); saved record with back-calculation flag (S-07) |
+| Comparison level | Level 0, Level 1, Level 2 | Level 0, Level 1, Level 2 |
 
-## **5\. Screens touched**
-N/A
+## 5. Screens touched
+
+| Actor action | Screen ID |
+|---|---|
+| (none: system-initiated) | |
 
 ## **6\. Open questions**
 
