@@ -1,13 +1,13 @@
-# Use Case Diagram: Process Sale Requests and Preliminary Quotes
+# Use Case Diagram: Sale Requests and Preliminary Quotes
 
 | Field | Value |
 |---|---|
 | Version | v2 |
 | Actors | Car Owner, Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal, Carpla Staff |
 
-We will split Use Case 3 into two separate use cases because they involve different actors, system boundaries, and responsibilities: the Car Owner System handles sale request submission and preliminary quote reception, while the Carpla Staff System handles report review and preliminary quote generation
+Use Case 3 is drawn as two diagrams because the two sides have different actors, system boundaries and responsibilities. The Car Owner System handles sale request submission and the reception of the preliminary quote (Diagram 3A). The Carpla Staff System handles report review and preliminary quote sending (Diagram 3B). Both diagrams belong to the same business flow: the car owner submits a request (UC-3.01, UC-3.06), the staff review it and send a quote (UC-3.07), and the car owner receives and views the quote (UC-3.08). All use case IDs keep the UC-3 numbering.
 
-## Use Case Diagram 3A: Verified Vehicle Report System - Request Sale & Preliminary Quote"
+## Use Case Diagram 3A: Car Owner System - Request Sale & Preliminary Quote"
 ```mermaid
 usecase-beta
     direction LR
