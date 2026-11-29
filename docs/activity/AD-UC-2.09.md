@@ -108,13 +108,15 @@ m1 --> s6 --> stop1
 
 ## **6\. Open questions**
 
-| \# | Question | Blocking? | Default applied |
-| :---- | :---- | :---- | :---- |
-| 1 | W1 gives FR-02-04 the source trace UC-2.08 and S-6.20 → S-6.24, but in Figure 13 steps 20-24 belong to UC-2.08 and confidence is assigned at step 26 inside UC-2.09. Which use case and steps own FR-02-04? | No | FR-02-04 is covered here at S-6.26. The integrator updates the W1 source trace to UC-2.09 |
-| 2 | UC-2.09 says Medium applies when Level 1 is used or one marketplace is missing, and Low applies when Level 2 is used. Which level applies to Level 2 with one marketplace missing? | No | Low. Level 2 is tested first, so Low wins when two rules match |
-| 3 | FR-02-04 says confidence depends on the size of the comparable sample and the comparison level, but the UC-2.09 rule uses comparison level and marketplace availability. Is a sample-size rule needed? | No | Use the UC-2.09 rule. Sample size matters only through the minimum of 30 listings |
-| 4 | In Figure 13, the alternative \[Fewer than 30 listings after Level 2\] (step 24, INSUFFICIENT\_DATA) sits inside the UC-2.08 band, and the UC-2.09 band starts only in the alternative \[Sufficient sample size\]. FR-02-06 repeats the same guard. Which use case records the status? | No | d1 stays in this diagram as the guard for FR-02-06 and mirrors the Figure 13 alternative. The outcome is the same |
-| 65| UC-2.09 says the weekly record also holds vehicle ID, week reference date, sample size, mileage used, expansion level, number of contributing marketplaces, source set, status and backfill flag, but no FR lists these fields. UC-2.09 is also reused per checkpoint by UC-2.10 (Figure 14, steps 19-20) with the back-calculation flag. Which FR owns the record fields? | No | Keep s6 generic (“Save weekly price record”). The backfill path is handled in AD-UC-2.10 |
+## 6. Open questions
+
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | W1 gives FR-02-05 the source trace UC-2.08 and S-6.20 → S-6.24, but in S-06 steps 20-24 belong to UC-2.08 and the confidence is assigned at step 26 (s3, s4, s5), inside UC-2.09. Which use case and steps own FR-02-05? | No | FR-02-05 is covered here at S-6.26. The integrator updates the W1 source trace to UC-2.09 |
+| 2 | UC-2.09 says Medium applies when Level 1 is used or one marketplace is missing, and Low applies when Level 2 is used. Which level applies to Level 2 with one marketplace missing? (affects d2, d3) | No | Low. Level 2 is tested first (d2), so Low wins when two rules match |
+| 3 | FR-02-05 says confidence depends on the size of the comparable sample and the comparison level, but the UC-2.09 rule uses comparison level and marketplace availability. Is a sample-size rule needed? (affects d2, d3) | No | Use the UC-2.09 rule. Sample size matters only through the minimum of 30 listings |
+| 4 | In S-06 the alternative [Fewer than 30 listings after Level 2] (step 24, INSUFFICIENT_DATA) sits inside the UC-2.08 band, and the UC-2.09 band starts only in the alternative [Sufficient sample size]. S-07 does the same (S-7.17). FR-02-06 repeats the same guard. Which use case records the status? (affects d1, s7) | No | d1 stays in this diagram as the guard of the FR-02-06 IF clause. It is not reached in practice because UC-2.08 already stops the run (AD-UC-2.08, s6), so the outcome is the same |
+| 5 | UC-2.09 says the weekly record also holds vehicle ID, week reference date, sample size, mileage used, expansion level, number of contributing marketplaces, source set, status and backfill flag, but no FR lists these fields. UC-2.09 is also reused per checkpoint by UC-2.10 (S-07, steps 18-19) with the back-calculation flag. Which FR owns the record fields? (affects s6) | No | Keep s6 generic ("Save weekly price record"). The backfill path is handled in AD-UC-2.10 (s6, s7) |
 
 ## 7\. Verification log
 
