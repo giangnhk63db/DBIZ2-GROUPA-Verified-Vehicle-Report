@@ -73,12 +73,12 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | s1 | Action | Map the listing's make and model to the TASCO catalog | FR-02-04-BE; S-6.12 |
-| d0 | Decision | Validate against the TASCO catalog: make and model matched? | FR-02-04-BE ("invalid listings"); assumption, not in S-06 |
+| d0 | Decision | Validate against the TASCO catalog: make and model matched? | FR-02-04-BE  |
 | s2 | Action | Convert price to VND and mileage to km | FR-02-04-BE; S-6.12 |
 | d1 | Decision | Validate publication date within 90 days of the reference date and removal date empty | FR-02-04-BE; 90-day rule from the UC-2.07 description; S-6.13; S-7.14 |
-| d2 | Decision | Validate mandatory fields filled, price above 0, not 'Negotiable' | FR-02-04-BE ("missing or invalid mandatory field"); S-6.14 |
+| d2 | Decision | Validate mandatory fields filled, price above 0, not 'Negotiable' | FR-02-04-BE ; S-6.14 |
 | d3 | Decision | Validate whether a duplicate exists on another marketplace | FR-02-04-BE; duplicate rule (same make, model, year, mileage within 1,000 km) from the UC-2.07 description; S-6.15 |
-| d5 | Decision | Validate whether this is the most recently published of the duplicates | FR-02-04-BE; S-6.15 ("retain the most recent listing") |
+| d5 | Decision | Validate whether this is the most recently published of the duplicates | FR-02-04-BE; S-6.15  |
 | s4 | Action | Pass cleaned listing to pricing | FR-02-04-BE; S-6.15; S-7.15 |
 | s5 | Action | Exclude listing from pricing | FR-02-04-BE; S-6.14 |
 | m1 | Merge | Joins d0 [no], d1 [no], d2 [no] and d5 [no] | N/A |
