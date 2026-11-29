@@ -1,42 +1,60 @@
-# Use Case Diagram: Sell Request & Preliminary Quote
+# Use Case Diagram: Process Sale Requests and Preliminary Quotes
 
 | Field | Value |
 |---|---|
 | Version | v2 |
 | Actors | Car Owner, Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal, Carpla Staff |
 
+We will split Use Case 3 into two separate use cases because they involve different actors, system boundaries, and responsibilities: the Car Owner System handles sale request submission and preliminary quote reception, while the Carpla Staff System handles report review and preliminary quote generation
+
+## Use Case Diagram 3A: Verified Vehicle Report System - Request Sale & Preliminary Quote"
 ```mermaid
 usecase-beta
     direction LR
 
     actor CarOwner("Car Owner")
+    actor CarplaCRM("Carpla CRM (Staff System)")
     actor InspectionPortal("Vehicle Inspection Portal")
     actor TrafficFinePortal("Traffic Fine Lookup Portal")
     actor SecuredRegistry("Secured Transaction Registry Portal")
-    actor CarplaStaff("Carpla Staff")
 
-    systemBoundary SellRequestQuote["Verified Vehicle Report System - Sell Request & Preliminary Quote"]
-        UC01("UC-3.01: Submit Sale Request")
-        UC02("UC-3.02: Re-check Legal Status")
-        UC03("UC-3.03: Check Inspection Status")
-        UC04("UC-3.04: Check Unpaid Traffic Fine Status")
-        UC05("UC-3.05: Check Mortgage Status")
-        UC06("UC-3.06: Package & Forward Verified Report and Market Price to Carpla Staff")
-        UC07("UC-3.07: Review Verified Report")
-        UC08("UC-3.08: Send Preliminary Quote to Car Owner")
-        UC09("UC-3.09: View Preliminary Quote")
+    systemBoundary CarOwnerApp["Verified Vehicle Report System - Sale Request & Preliminary Quote"]
+        UC01("UC-3.01: Enter Sale Request Information and Submit")
+        UC03("UC-3.03: Update Inspection Status")
+        UC04("UC-3.04: Update Unpaid Traffic Fine Status")
+        UC05("UC-3.05: Update Mortgage Status")
+        UC06("UC-3.06: Package and Forward Verified Vehicle Report to Carpla CRM")
+        UC08("UC-3.08: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
     end
 
     CarOwner -- UC01
-    CarOwner -- UC09
-
+    CarOwner -- UC08
     UC03 -- InspectionPortal
     UC04 -- TrafficFinePortal
     UC05 -- SecuredRegistry
-    UC07 -- CarplaStaff
-    UC08 -- CarplaStaff
-    UC01 ..> : include UC02
+    UC06 -- CarplaCRM
+    UC08 -- CarplaCRM
+
+    UC01 ..> : include UC03
+    UC01 ..> : include UC04
+    UC01 ..> : include UC05
     UC01 ..> : include UC06
 ```
+## Use Case Diagram 3B: Carpla Staff System - Review & Quote
+```mermaid
+usecase-beta
+    direction LR
+
+    actor CarplaStaff("Carpla Staff")
+    actor CarOwnerSystem("Verified Vehicle Report System (Car Owner System)")
+
+    systemBoundary StaffApp["Carpla Staff System - Review & Quote"]
+        UC07("UC-3.07: Review Verified Vehicle Report and Send Preliminary Quote")
+    end
+
+    CarplaStaff -- UC07
+    UC07 -- CarOwnerSystem
+```
+
 The full use case inventory, with features and login rules, is W0 Table 1 in
 [w0-scope.md](../Functionlist/w0-scope.md).
