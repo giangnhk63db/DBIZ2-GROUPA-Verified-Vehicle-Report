@@ -7,7 +7,7 @@
 | Feature | `F-02 Market Price`  |
 | Primary actor | none: invoked by UC-2.04 (weekly run, per vehicle model) and UC-2.10 (per backfill week) |
 | Lanes | TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram v[n] · Use Case Diagram v[n] · Sequence: `S-06` v2 (messages S-6.11 to S-6.15) and `S-07` v2 (S-7.14, S-7.15) · Architecture/ADR: [n] · W1 row FR-02-04 (L3 FR-02-04-BE) |
+| Inputs (L3-L5) | Context Diagram  · Use Case Diagram  · Sequence: `S-06`  and `S-07`  · Architecture/ADR:  · FR-02-04 (L3 FR-02-04-BE) |
 | Trigger | New listings are stored (FR-02-04): UC-2.04 reaches the cleaning step of the weekly run, or UC-2.10 reaches it for a backfill week (AD-UC-2.10, s4) |
 | Preconditions | Listings of the vehicle model are stored in the Listing Store and, in the weekly run, at least one marketplace synchronization succeeded (S-06: otherwise API_FAILED and no cleaning) |
 | Success end state | Each listing that passes all validations is handed to pricing as a cleaned listing |
