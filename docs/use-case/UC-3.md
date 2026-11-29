@@ -20,11 +20,11 @@ usecase-beta
 
     systemBoundary CarOwnerApp["Verified Vehicle Report System - Request Sale & Preliminary Quote"]
         UC01("UC-3.01: Enter Sale Request Information and Submit")
-        UC03("UC-3.02: Update Inspection Status")
-        UC04("UC-3.03: Update Unpaid Traffic Fine Status")
-        UC05("UC-3.04: Update Mortgage Status")
-        UC06("UC-3.05: Package and Forward Verified Vehicle Report to Carpla CRM")
-        UC08("UC-3.07: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
+        UC02("UC-3.02: Update Inspection Status")
+        UC03("UC-3.03: Update Unpaid Traffic Fine Status")
+        UC04("UC-3.04: Update Mortgage Status")
+        UC05("UC-3.05: Package and Forward Verified Vehicle Report to Carpla CRM")
+        UC07("UC-3.07: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
     end
 
     CarOwner -- UC01
