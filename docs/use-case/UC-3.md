@@ -21,24 +21,24 @@ usecase-beta
     systemBoundary CarOwnerApp["Verified Vehicle Report System - Request Sale & Preliminary Quote"]
         UC01("UC-3.01: Enter Sale Request Information and Submit")
         UC03("UC-3.03: Update Inspection Status")
-        UC04("UC-3.04: Update Unpaid Traffic Fine Status")
-        UC05("UC-3.05: Update Mortgage Status")
-        UC06("UC-3.06: Package and Forward Verified Vehicle Report to Carpla CRM")
-        UC08("UC-3.08: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
+        UC04("UC-3.03: Update Unpaid Traffic Fine Status")
+        UC05("UC-3.04: Update Mortgage Status")
+        UC06("UC-3.05: Package and Forward Verified Vehicle Report to Carpla CRM")
+        UC08("UC-3.07: Receive Preliminary Quote from Carpla Staff and View Preliminary Quote")
     end
 
-    CarOwner -- UC01
-    CarOwner -- UC08
-    UC03 -- InspectionPortal
-    UC04 -- TrafficFinePortal
-    UC05 -- SecuredRegistry
-    UC06 -- CarplaCRM
-    UC08 -- CarplaCRM
+    CarOwner -- UC02
+    CarOwner -- UC07
+    UC02 -- InspectionPortal
+    UC03 -- TrafficFinePortal
+    UC04 -- SecuredRegistry
+    UC05 -- CarplaCRM
+    UC07 -- CarplaCRM
 
+    UC01 ..> : include UC02
     UC01 ..> : include UC03
     UC01 ..> : include UC04
     UC01 ..> : include UC05
-    UC01 ..> : include UC06
 ```
 ## Use Case Diagram 3B: Carpla Staff System - Review & Quote
 ```mermaid
@@ -49,11 +49,11 @@ usecase-beta
     actor CarOwnerSystem("Verified Vehicle Report System (Car Owner System)")
 
     systemBoundary StaffApp["Carpla Staff System - Review & Quote"]
-        UC07("UC-3.07: Review Verified Vehicle Report and Send Preliminary Quote")
+        UC06("UC-3.06: Review Verified Vehicle Report and Send Preliminary Quote")
     end
 
-    CarplaStaff -- UC07
-    UC07 -- CarOwnerSystem
+    CarplaStaff -- UC06
+    UC06 -- CarOwnerSystem
 ```
 
 The full use case inventory, with features and login rules, is W0 Table 1 in
