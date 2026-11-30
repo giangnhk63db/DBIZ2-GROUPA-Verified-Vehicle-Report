@@ -15,7 +15,7 @@
 | Failure end state(s) | `stop2`: the charging station data retrieval fails on all 4 attempts (first attempt and 3 retries), the error popup is shown, and the car owner closes it with "Đóng"; the card keeps "—" in all values. If the car owner chooses "Thử lại" instead, the flow does not end: it loops back to `s_load` and a new cycle of up to 4 attempts starts |
 | FRs covered | FR-01-08-FE, FR-01-08-BE, FR-01-08-INT |
 | Business rules applied | BR-RET-02 (Telemetry Data Retry & Fallback Rule) · BR-SOH-01 (SoH Grade Classification Rule) · BR-SOH-02 (Minimum Charging Sessions Rule) · BR-SOH-03 (SoH Rounding Rule) · BR-SOH-04 (SoH Calculation Frequency & Update Rule) · BR-SOH-05 (SoH Success Notification Trigger Rule) · BR-SOH-06 (SoH Reference Parameters Rule) |
-| Version / status | v0.8 · Reviewed |
+| Version / status | v0.6 · Reviewed |
 | Author | Đinh Thu Thảo |
 
 ## 
