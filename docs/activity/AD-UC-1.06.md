@@ -3,7 +3,7 @@
 | Field | Value |
 | :---- | :---- |
 | AD ID | AD-UC-1.06 |
-| Use case | UC-1.06 Assess Battery Health Condition (SoH Calculation) |
+| Use case | UC-1.06 View Battery Health Condition (SoH Calculation) |
 | Feature | F-01 Vehicle Identification & Status |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System · Electronic Vehicle Charging Stations |
