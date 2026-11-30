@@ -27,46 +27,45 @@
 swimlane-beta TB
  subgraph CAR["Car Owner"]
    a_0start@{ shape: sm-circ }
-   a1("Select 'Xem chi tiết' in the battery health section (FR-01-08-FE)")
+   a1("Select 'Xem chi tiết' in battery health section (FR-01-08-FE)")
    d_retry{"Retry or close?"}
-   a_close("Close the error popup, the card keeps '—' in all values (FR-01-08-FE)")
+   a_close("Close popup, card keeps '—' (FR-01-08-FE)")
    stop1@{ shape: fr-circ }
    stop2@{ shape: fr-circ }
    stop3@{ shape: fr-circ }
    stop4@{ shape: fr-circ }
  end
  subgraph SYS["TASCO Mobility System"]
-   d0{"Does SoH need to be recalculated? (no result yet, new valid charging session, or 30 days since last calculation)"}
-   m0{" "}
-   s_load("Display Loading state on S-F01-06: info banner, grey ring and '—' placeholders (FR-01-08-FE)")
+   d0{"Recalculation needed?"}
+   s6("Display cached SoH, Default state, no popup (FR-01-08-FE)")
+   s_load("Display Loading state on S-F01-06 (FR-01-08-FE)")
    m1{" "}
-   s1("Request charging session telemetry and battery metrics (FR-01-08-BE)")
-   d1{"Did the charging logs and data API respond successfully? (no timeout, data valid)"}
-   s4("Wait 2 seconds, then retry (max 3 retries) (FR-01-08-BE)")
-   d2{"Valid sessions in V1 to V2 window >= 3?"}
-   s3("Calculate SoH using charging time ratio from V1 to V2, round, classify grade and save result (FR-01-08-BE)")
-   s5("Display SoH metrics & reports with success popup 'Đã tính xong sức khỏe pin'; after 'Đóng' show Default state (FR-01-08-FE)")
-   s6("Display SoH metrics & reports in Default state, no popup (FR-01-08-FE)")
-   s7("Display Empty state: insufficient data banner and placeholders (FR-01-08-FE)")
-   s2("Max 3 retries exceeded: log error & prepare notification (FR-01-08-BE)")
-   s8("Display error notification popup: 'Không kết nối được trạm sạc' with 'Đóng' and 'Thử lại' (FR-01-08-FE)")
+   s1("Request charging session data (FR-01-08-BE)")
+   d1{"Data valid?"}
+   s4("Wait 2 seconds, then retry (FR-01-08-BE)")
+   d2{"At least 3 valid sessions?"}
+   s3("Calculate, round and classify SoH, save result (FR-01-08-BE)")
+   s5("Display SoH with success popup, then Default state (FR-01-08-FE)")
+   s7("Display Empty state with insufficient data banner (FR-01-08-FE)")
+   s2("Log error (FR-01-08-BE)")
+   s8("Display error popup with 'Đóng' and 'Thử lại' (FR-01-08-FE)")
  end
  subgraph STA["Electronic Vehicle Charging Stations"]
    e1("Retrieve charging logs and data (FR-01-08-INT)")
  end
 
  a_0start --> a1 --> d0
- d0 -->|"[no, use cached SoH]"| s6 --> stop3
- d0 -->|"[yes, recalculation required]"| m0
- m0 --> s_load --> m1
+ d0 -->|"[no]"| s6 --> stop3
+ d0 -->|"[yes]"| s_load
+ s_load --> m1
  m1 --> s1 --> e1 --> d1
- d1 -->|"[fail/timeout & retries done < 3]"| s4 --> m1
- d1 -->|"[success, data valid]"| d2
- d1 -->|"[fail/timeout & retries done = 3]"| s2 --> s8 --> d_retry
- d_retry -->|"[retry]"| m0
+ d1 -->|"[retries < 3]"| s4 --> m1
+ d1 -->|"[valid]"| d2
+ d1 -->|"[retries = 3]"| s2 --> s8 --> d_retry
+ d_retry -->|"[retry]"| s_load
  d_retry -->|"[close]"| a_close --> stop2
- d2 -->|"[valid sessions >= 3]"| s3 --> s5 --> stop1
- d2 -->|"[valid sessions < 3]"| s7 --> stop4
+ d2 -->|"[yes]"| s3 --> s5 --> stop1
+ d2 -->|"[no]"| s7 --> stop4
 
 ```
 
