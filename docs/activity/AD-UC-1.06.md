@@ -71,39 +71,36 @@ swimlane-beta TB
 
 **Reading notes:**
 
-* Lanes: the Car Owner lane holds only what the owner does (select "Xem chi tiết", choose "Thử lại" or "Đóng", close the popup). Everything the app shows ("Display …") and every calculation is done by the TASCO Mobility System, so those nodes sit in the system lane. Node IDs follow the lane: `a` for the Car Owner, `s` for the system, `e` for the charging stations.
-
 * Entry: the car owner selects "Xem chi tiết" in the battery health section of S-F01-02 and S-F01-06 opens. The section exists only for electric vehicles, and the link must stay visible in every state of S-F01-02, including Empty and Loading, so that the car owner can open S-F01-06.
-* Cache check: the system checks whether SoH needs to be recalculated (BR-SOH-04). If no new valid charging session exists since the last calculation and the 30-day re-evaluation is not due, the cached SoH is displayed in the Default state without the success popup (BR-SOH-05) and the flow ends at `stop3`. No request is sent to the stations, so no Loading state is shown.
-* Loading state: if recalculation is required, S-F01-06 shows the Loading state (`s_load`: info banner "Đang tính sức khỏe pin. Vui lòng chờ trong giây lát.", grey ring, "—" in the values) until the result is known. The merge node `m0` joins the first path and the "Thử lại" path, so both show the Loading state again.
+* Cache check (`d0` "Recalculation needed?"): the system checks (BR-SOH-04) whether there is no result yet, a new valid charging session exists, or 30 days have passed since the last calculation. If no new valid charging session exists since the last calculation and the 30-day re-evaluation is not due, the cached SoH is displayed in the Default state without the success popup (BR-SOH-05) and the flow ends at `stop3`. No request is sent to the stations, so no Loading state is shown.
+* Loading state: if recalculation is required, S-F01-06 shows the Loading state (`s_load`: info banner "Đang tính sức khỏe pin. Vui lòng chờ trong giây lát.", grey ring, "—" in the values) until the result is known. `s_load` has two entries, the first path (`d0` [yes]) and the "Thử lại" path, so both show the Loading state. It is entered directly, without a merge node, because a merge node before it makes the swimlane-beta layout draw a stray line above `d0`.
 * Telemetry request: the system requests charging session telemetry and battery metrics, and the request is forwarded to the Electronic Vehicle Charging Stations, which retrieve the charging logs and data (`s1 → e1`).
-* Response validation (`d1`): the response from the charging station is passed back to the TASCO Mobility System, which checks whether the charging logs and data API responded successfully (no timeout, data valid). `d1` is evaluated after every attempt.
-* Retry loop: `retries done` counts the retries already made, not the attempts. After attempt 1, 2 or 3 fails, `retries done` is 0, 1 or 2 (< 3), so the system waits 2 seconds (`s4`, max 3 retries) and loops back via merge node `m1`, without showing the Loading state again. This gives 1 initial request + 3 retries = 4 attempts in total (BR-RET-02).
+* Response validation (`d1` "Data valid?"): the response from the charging station is passed back to the TASCO Mobility System, which checks whether the charging logs and data API responded successfully (no timeout, data valid). `d1` is evaluated after every attempt.
+* Retry loop: in the guards `[retries < 3]` and `[retries = 3]`, `retries` counts the retries already made, not the attempts. After attempt 1, 2 or 3 fails, `retries` is 0, 1 or 2 (< 3), so the system waits 2 seconds (`s4`, max 3 retries) and loops back via merge node `m1`, without showing the Loading state again. This gives 1 initial request + 3 retries = 4 attempts in total (BR-RET-02).
 * Minimum sessions check (`d2`): when the data is valid, the system counts valid charging sessions in the standard voltage window V1 to V2. If there are at least 3, SoH is computed, rounded and classified (BR-SOH-01, BR-SOH-02, BR-SOH-03), and displayed with the success popup (BR-SOH-05), ending at `stop1`. If fewer than 3, SoH is not calculated and the Empty state is displayed, ending at `stop4`.
-* Error management and retry choice (`d_retry`): if all 4 attempts fail, a persistent error is logged and the error popup "Không kết nối được trạm sạc" is displayed with two choices. "Thử lại" closes the popup, shows the Loading state again and starts a new cycle of up to 4 attempts through `m0`; the cache check `d0` is not repeated because no result exists. "Đóng" closes the popup, the card keeps "—" in all values, and the flow ends at `stop2`.
+* Error management and retry choice (`d_retry`): if all 4 attempts fail, a persistent error is logged and the error popup "Không kết nối được trạm sạc" is displayed with two choices. "Thử lại" closes the popup, shows the Loading state again and starts a new cycle of up to 4 attempts through `s_load`; the cache check `d0` is not repeated because no result exists. "Đóng" closes the popup, the card keeps "—" in all values, and the flow ends at `stop2`.
 
 2. ## **Node trace**
 
 | Node | Kind | Text | Traces to |
 | :---- | :---- | :---- | :---- |
-| a1 | Action | Select 'Xem chi tiết' in the battery health section | FR-01-08-FE |
-| d0 | Decision | Does SoH need to be recalculated? (no result yet, new valid charging session, or 30 days since last calculation) | FR-01-08-BE / BR-SOH-04 |
-| m0 | Merge | Control node merging the first request path and the "Thử lại" path from the error popup | N/A (Control Node) |
-| s_load | Action (system) | Display Loading state on S-F01-06: info banner, grey ring and '—' placeholders | FR-01-08-FE |
+| a1 | Action | Select 'Xem chi tiết' in battery health section | FR-01-08-FE |
+| d0 | Decision | Recalculation needed? (no result yet, new valid charging session, or 30 days since last calculation) | FR-01-08-BE / BR-SOH-04 |
+| s_load | Action (system) | Display Loading state on S-F01-06 (info banner, grey ring, '—' placeholders) | FR-01-08-FE |
 | m1 | Merge | Control node merging the Loading state path and the automatic retry loop-back path | N/A (Control Node) |
-| s1 | Action | Request charging session telemetry and battery metrics | FR-01-08-BE |
+| s1 | Action | Request charging session data | FR-01-08-BE |
 | e1 | Action | Retrieve charging logs and data | FR-01-08-INT |
-| d1 | Decision | Did the charging logs & data API respond successfully? (no timeout, data valid) | FR-01-08-BE / BR-RET-02 |
+| d1 | Decision | Data valid? (no timeout, response valid) | FR-01-08-BE / BR-RET-02 |
 | s4 | Action | Wait 2 seconds, then retry (max 3 retries) | FR-01-08-BE / BR-RET-02 |
-| d2 | Decision | Valid sessions in V1 to V2 window >= 3? | FR-01-08-BE / BR-SOH-02 |
-| s3 | Action | Calculate SoH using charging time ratio from V1 to V2, round, classify grade and save result: <br>$\text{SoH} = \frac{\text{Charging time from } V_1 \to V_2 \text{ (current)}}{\text{Charging time from } V_1 \to V_2 \text{ (new battery)}} \times 100\%$ | FR-01-08-BE / BR-SOH-01, BR-SOH-03, BR-SOH-04 |
-| s5 | Action | Display SoH metrics & reports with success popup 'Đã tính xong sức khỏe pin'; after 'Đóng' show Default state | FR-01-08-FE / BR-SOH-01, BR-SOH-05 |
-| s6 | Action | Display SoH metrics & reports in Default state, no popup (cached result) | FR-01-08-FE / BR-SOH-01, BR-SOH-04, BR-SOH-05 |
-| s7 | Action | Display Empty state: insufficient data banner and `—` placeholders | FR-01-08-FE / BR-SOH-02 |
-| s2 | Action | Max 3 retries exceeded: log error & prepare notification | FR-01-08-BE / BR-RET-02 |
-| s8 | Action | Display error notification popup: 'Không kết nối được trạm sạc' with 'Đóng' and 'Thử lại' | FR-01-08-FE / BR-RET-02 |
+| d2 | Decision | At least 3 valid sessions in V1 to V2 window? | FR-01-08-BE / BR-SOH-02 |
+| s3 | Action | Calculate, round and classify SoH, save result: <br>$\text{SoH} = \frac{\text{Charging time from } V_1 \to V_2 \text{ (current)}}{\text{Charging time from } V_1 \to V_2 \text{ (new battery)}} \times 100\%$ | FR-01-08-BE / BR-SOH-01, BR-SOH-03, BR-SOH-04 |
+| s5 | Action | Display SoH with success popup 'Đã tính xong sức khỏe pin', then Default state | FR-01-08-FE / BR-SOH-01, BR-SOH-05 |
+| s6 | Action | Display cached SoH, Default state, no popup | FR-01-08-FE / BR-SOH-01, BR-SOH-04, BR-SOH-05 |
+| s7 | Action | Display Empty state with insufficient data banner and '—' placeholders | FR-01-08-FE / BR-SOH-02 |
+| s2 | Action | Log error (max retries reached) | FR-01-08-BE / BR-RET-02 |
+| s8 | Action | Display error popup 'Không kết nối được trạm sạc' with 'Đóng' and 'Thử lại' | FR-01-08-FE / BR-RET-02 |
 | d_retry | Decision | Retry or close? | FR-01-08-FE / BR-RET-02 |
-| a_close | Action | Close the popup, the card keeps '—' in all values | FR-01-08-FE / BR-RET-02 |
+| a_close | Action | Close popup, card keeps '—' | FR-01-08-FE / BR-RET-02 |
 | stop1 | Final | End: SoH newly calculated and displayed | N/A (Control Node) |
 | stop2 | Final | End: error after max retries, popup closed | N/A (Control Node) |
 | stop3 | Final | End: cached SoH displayed | N/A (Control Node) |
@@ -126,15 +123,15 @@ swimlane-beta TB
 
 | Branch | Given | When | Then |
 | :---- | :---- | :---- | :---- |
-| d0 [no, use cached SoH] | A cached SoH result exists, no new valid charging session since the last calculation, and the 30-day re-evaluation is not due | Car owner selects "Xem chi tiết" in the battery health section | System skips the station request, displays the cached SoH in Default state without the Loading state and without the success popup, and ends at stop3 |
-| d0 [yes, recalculation required] | No SoH result exists yet, or at least one new valid charging session was recorded, or the 30-day re-evaluation is due | Car owner selects "Xem chi tiết" in the battery health section | System shows the Loading state (s_load), enters merge node m1 and requests charging session telemetry and battery metrics |
-| d1 [fail/timeout & retries done < 3] | Charging data request sent to charging station (attempt 1, 2 or 3) | Station returns timeout, connection error, or inaccessible/invalid data | System waits 2 seconds, then loops back via merge node m1 to request data again (max 3 retries); the Loading state stays on screen |
-| d1 [success, data valid] | Charging data request sent to charging station (any attempt 1 to 4) | Station returns accessible and valid charging logs and battery metrics | System proceeds to check the number of valid charging sessions at d2 |
-| d1 [fail/timeout & retries done = 3] | Charging data request failed on attempts 1, 2 and 3, and 3 retries have been made | Station continues to return connection errors or invalid data on the 4th attempt | System stops retrying, logs the error, displays the error popup 'Không kết nối được trạm sạc' with 'Đóng' and 'Thử lại', and waits for the car owner's choice (d_retry) |
-| d_retry [retry] | Error popup is shown after all 4 attempts failed | Car owner chooses "Thử lại" | System closes the popup, shows the Loading state again via m0 and starts a new cycle of up to 4 attempts with a fresh retry count |
+| d0 [no] | A cached SoH result exists, no new valid charging session since the last calculation, and the 30-day re-evaluation is not due | Car owner selects "Xem chi tiết" in the battery health section | System skips the station request, displays the cached SoH in Default state without the Loading state and without the success popup, and ends at stop3 |
+| d0 [yes] | No SoH result exists yet, or at least one new valid charging session was recorded, or the 30-day re-evaluation is due | Car owner selects "Xem chi tiết" in the battery health section | System shows the Loading state (s_load), enters merge node m1 and requests charging session telemetry and battery metrics |
+| d1 [retries < 3] | Charging data request sent to charging station (attempt 1, 2 or 3) | Station returns timeout, connection error, or inaccessible/invalid data | System waits 2 seconds, then loops back via merge node m1 to request data again (max 3 retries); the Loading state stays on screen |
+| d1 [valid] | Charging data request sent to charging station (any attempt 1 to 4) | Station returns accessible and valid charging logs and battery metrics | System proceeds to check the number of valid charging sessions at d2 |
+| d1 [retries = 3] | Charging data request failed on attempts 1, 2 and 3, and 3 retries have been made | Station continues to return connection errors or invalid data on the 4th attempt | System stops retrying, logs the error, displays the error popup 'Không kết nối được trạm sạc' with 'Đóng' and 'Thử lại', and waits for the car owner's choice (d_retry) |
+| d_retry [retry] | Error popup is shown after all 4 attempts failed | Car owner chooses "Thử lại" | System closes the popup, shows the Loading state again (s_load) and starts a new cycle of up to 4 attempts with a fresh retry count |
 | d_retry [close] | Error popup is shown after all 4 attempts failed | Car owner chooses "Đóng" or the X | System closes the popup, the card keeps "—" in all values, and the flow ends at stop2 |
-| d2 [valid sessions >= 3] | Valid charging data was retrieved | At least 3 valid charging sessions exist in the V1 to V2 window | System calculates SoH (rounded Round Half Up), classifies the grade, saves the result and the calculation date, displays the report with the success popup, and ends at stop1; after "Đóng" the screen is in Default state |
-| d2 [valid sessions < 3] | Valid charging data was retrieved | Fewer than 3 valid charging sessions exist in the V1 to V2 window | System does not calculate SoH, displays the Empty state with the insufficient data banner and `—` placeholders (no success popup), and ends at stop4 |
+| d2 [yes] | Valid charging data was retrieved | At least 3 valid charging sessions exist in the V1 to V2 window | System calculates SoH (rounded Round Half Up), classifies the grade, saves the result and the calculation date, displays the report with the success popup, and ends at stop1; after "Đóng" the screen is in Default state |
+| d2 [no] | Valid charging data was retrieved | Fewer than 3 valid charging sessions exist in the V1 to V2 window | System does not calculate SoH, displays the Empty state with the insufficient data banner and `—` placeholders (no success popup), and ends at stop4 |
 
 ## 
 
@@ -173,7 +170,7 @@ swimlane-beta TB
 | 4 | Should the number of "Thử lại" presses be capped across cycles? | No | No cap: each press is a deliberate action, the same as AD-UC-1.05; use a server-side rate limit if the charging stations need protection |
 | 5 | Where is the Loading state shown while SoH is recalculated: on S-F01-02 or on S-F01-06? | No (for the diagram), needed before build | On S-F01-06, right after the screen opens (s_load). S-F01-02 only navigates and must keep the "Xem chi tiết" link visible in every state |
 
-## 
+##
 
 7. ## **Verification log** ##
 
