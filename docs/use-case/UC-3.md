@@ -18,7 +18,7 @@ usecase-beta
     actor TrafficFinePortal("Traffic Fine Lookup Portal")
     actor SecuredRegistry("Secured Transaction Registry Portal")
 
-    systemBoundary CarOwnerApp["TASCO Mobility System - Request Sale & View Preliminary Quote"]
+    systemBoundary CarOwnerApp["Verified Vehicle Report - Request Sale & View Preliminary Quote"]
         UC01("UC-3.01: Submit Sale Request")
         UC03("UC-3.03: Update Inspection Status")
         UC04("UC-3.04: Update Unpaid Traffic Fine Status")
@@ -45,7 +45,7 @@ usecase-beta
     direction LR
 
     actor CarplaStaff("Carpla Staff")
-    actor TASCOSystem("TASCO Mobility System")
+    actor TASCOSystem("Verified Vehicle Report")
 
     systemBoundary StaffApp["Carpla CRM - Review & Quote"]
         UC07("UC-3.07: Review Verified Vehicle Report")
