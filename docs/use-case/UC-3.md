@@ -45,7 +45,7 @@ usecase-beta
     direction LR
 
     actor CarplaStaff("Carpla Staff")
-    actor TASCOSystem("Verified Vehicle Report")
+    actor TASCOSystem("Verified Vehicle Report System")
 
     systemBoundary StaffApp["Carpla CRM - Review & Quote"]
         UC07("UC-3.07: Review Verified Vehicle Report")
