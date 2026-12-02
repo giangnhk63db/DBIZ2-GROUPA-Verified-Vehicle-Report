@@ -15,7 +15,7 @@
 | Failure end state(s) | `stop2`: the charging station data retrieval fails on all 4 attempts (first attempt and 3 retries), the error popup is shown, and the car owner closes it with "Đóng"; the card keeps "—" in all values. If the car owner chooses "Thử lại" instead, the flow does not end: it loops back to `s_load` and a new cycle of up to 4 attempts starts |
 | FRs covered | FR-01-08-FE, FR-01-08-BE, FR-01-08-INT |
 | Business rules applied | BR-RET-02 (Telemetry Data Retry & Fallback Rule) · BR-SOH-01 (SoH Grade Classification Rule) · BR-SOH-02 (Minimum Charging Sessions Rule) · BR-SOH-03 (SoH Rounding Rule) · BR-SOH-04 (SoH Calculation Frequency & Update Rule) · BR-SOH-05 (SoH Success Notification Trigger Rule) · BR-SOH-06 (SoH Reference Parameters Rule) |
-| Version / status | v0.6 · Reviewed |
+| Version / status | v0.4 · Reviewed |
 | Author | Đinh Thu Thảo |
 
 ## 1. Diagram
@@ -162,13 +162,11 @@ swimlane-beta TB
 | # | Question | Blocking? | Default applied |
 | :---- | :---- | :---- | :---- |
 | 1 | Standard time interval delay between automated retry requests, and the timeout of one attempt? | No | 2-second delay between consecutive retries and 5-second timeout per attempt, shown in the diagram as action s4 and in BR-RET-02 (same values as BR-RET-03 in AD-UC-1.05) |
-| 2 | Where do the synced charging sessions come from, and does the sync hold the detailed logs? | No (for the diagram), integration team to confirm | Resolved for the diagram: a background sync outside this use case stores the session summary; d0 reads only the stored records; s1 requests the detailed logs only when recalculation is needed. Integration team to confirm the stations (own and partner) can provide both |
+| 2 | Where do the synced charging sessions come from, and does the sync hold the detailed logs? | No | A background sync outside this use case stores the session summary; d0 reads only the stored records; s1 requests the detailed logs only when recalculation is needed |
 | 3 | Should the Empty state (stop4) be treated as a success variant or a failure variant in the use case end states? | No | Treated as an alternative end state, separate from the success and failure end states |
-| 4 | Should the number of "Thử lại" presses be capped across cycles? | No | No cap: each press is a deliberate action, the same as AD-UC-1.05; use a server-side rate limit if the charging stations need protection |
-| 5 | Where is the Loading state shown while SoH is recalculated: on S-F01-02 or on S-F01-06? | No (for the diagram), needed before build | On S-F01-06, right after the screen opens (s_load). S-F01-02 only navigates and must keep the "Xem chi tiết" link visible in every state |
-| 6 | What are the voltage values V1 and V2 of the standard window, and where does the charging time of a new battery (the denominator of the SoH formula) come from? | No | Defined by BR-SOH-06: both are configured per vehicle model, and the new-battery reference comes from the manufacturer's battery specification. The configured values themselves are entered by the system administrator, not fixed in this document |
-| 7 | Do TASCO's own stations and the partner stations need different handling in the flow? | No | No. The documents speak of "charging stations" in general, and both kinds are accessed through the same interface, the same retry rule and the same definition of a valid session (BR-SOH-06) |
-| 8 | BR-RET-02 had no timeout per attempt, while BR-RET-03 has 5 seconds. | No | A 5-second timeout per attempt was added to BR-RET-02, so both rules have the same shape (3 retries, 2 seconds apart, 5 seconds per attempt, about 26 seconds worst case). Confirm the value with the integration team |
+| 4 | Where is the Loading state shown while SoH is recalculated: on S-F01-02 or on S-F01-06? | No (for the diagram), needed before build | On S-F01-06, right after the screen opens (s_load). S-F01-02 only navigates and must keep the "Xem chi tiết" link visible in every state |
+| 5 | What are the voltage values V1 and V2 of the standard window, and where does the charging time of a new battery (the denominator of the SoH formula) come from? | No | Defined by BR-SOH-06: both are configured per vehicle model, and the new-battery reference comes from the manufacturer's battery specification. The configured values themselves are entered by the system administrator, not fixed in this document |
+| 6 | BR-RET-02 had no timeout per attempt, while BR-RET-03 has 5 seconds. | No | A 5-second timeout per attempt was added to BR-RET-02, so both rules have the same shape (3 retries, 2 seconds apart, 5 seconds per attempt, about 26 seconds worst case). Confirm the value with the integration team |
 
 7. ## **Verification log** ##
 
