@@ -36,14 +36,13 @@ Rule used in this course: draw an activity diagram for every Must use case that 
 | UC-2.09 | Calculate Market Price and Confidence | F-02 | Must | AD-UC-2.09 | Review |  |
 | UC-2.10 | Backfill 12-Week Price History | F-02 | Must | AD-UC-2.10 | Review |  |
 | UC-3.01 | Submit Sale Request | F-03 | Must | AD-UC-3.01 | Review |  |
-| UC-3.02 | Re-check Legal Status | F-03 | Should |  | Review | Only invokes the re-check of each legal-status type; the real logic is covered by the activity diagrams of each legal status below. |
-| UC-3.03 | Check Inspection Status | F-03 | Must | AD-UC-3.03 | Review |  |
-| UC-3.04 | Check Unpaid Traffic Fine Status | F-03 | Must | AD-UC-3.04 | Review |  |
-| UC-3.05 | Check Mortgage Status | F-03 | Must | AD-UC-3.05 | Review |  |
+| UC-3.02 | Update Inspection Status | F-03 | Must | AD-UC-3.02 | Review |  |
+| UC-3.03 | Update Unpaid Traffic Fine Status | F-03 | Must | AD-UC-3.03 | Review |  |
+| UC-3.04 | Update Mortgage Status | F-03 | Must | AD-UC-3.04 | Review |  |
 | UC-3.06 | Package & Forward Verified Report and Market Price to Carpla Staff | F-03 | Must | AD-UC-3.06 | Review |  |
-| UC-3.07 | Review Verified Report | F-03 | Should |  | Review | Carpla staff receive the valuation request with the attached report and carry out valuation. |
-| UC-3.08 | Send Preliminary Quote to Car Owner | F-03 | Should |  | Review | After valuation, staff press a button to send the quote to the car owner. No decision or loop. |
-| UC-3.09 | View Preliminary Quote | F-03 | Should |  | Review | This use case only needs passive display, single step, no decision. The car owner views the quote sent after valuation.  |
+| UC-3.07 | Review Verified Vehicle Report | F-03 | Must | AD-UC-3.07 | Review | |
+| UC-3.08 | Send Preliminary Quote to Car Owner | F-03 | Should |  | Review | Priority is Should, so the course rule does not require a diagram. The validation, "already quoted", retry and push notification branches are already described clearly in sequence S-10 and FR-03-08. |
+| UC-3.09 | View Preliminary Quote | F-03 | Should |  | Review | Priority is Should, so the course rule does not require a diagram. The screen is read-only; the waiting, success popup and error branches are already described in sequence S-10 and FR-03-10.  |
 
 Object state lists collected from all diagrams (copy into the data model in DBIZ3):
 
