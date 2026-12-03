@@ -14,8 +14,8 @@
 | Failure end state | The package is not forwarded; the car owner sees the error popup and closes it. |
 | FRs covered | FR-03-05 |
 | Business rules applied | Forwarding is tried at most 3 times, 5 seconds apart. A missing market price is marked unavailable, it does not stop the package. |
-| Version / status | v1.0 · Review |
-| Author | (team member) |
+| Version / status | v3.0 · Review |
+| Author | Nguyễn Hương Giang |
 
 ## 1. Diagram
 
