@@ -14,8 +14,8 @@
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the unpaid traffic fine status field; the flow continues. |
 | FRs covered | FR-03-03 |
 | Business rules applied | Each portal is retried at most 3 times. |
-| Version / status | v1.0 · Review |
-| Author | (team member) |
+| Version / status | v3.0 · Review |
+| Author | Nguyễn Hương Giang |
 
 ## 1. Diagram
 
