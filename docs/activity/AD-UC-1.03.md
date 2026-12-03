@@ -53,7 +53,7 @@ swimlane-beta TB
  d1 -->|"[max retries exceeded]"| s2 --> error_view --> stop2
 
 ```
-**Reading notes:**
+Reading notes:
 
 * Request & VETC Integration: The car owner selects to view toll history, triggering the TASCO system to request station passing logs from the VETC system.  
 * Validation & Retry Loop: The system checks if the connection and data are valid; if an API failure occurs with fewer than 3 attempts, it retries via merge node m4.  
