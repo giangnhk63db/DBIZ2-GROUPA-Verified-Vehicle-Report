@@ -93,7 +93,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: Function List gives FR-03-04 priority Should, while the activity index lists UC-3.04 as Must.] | No | Default: Should |
+|  | | |  |
 
 ## 7. Verification log
 
