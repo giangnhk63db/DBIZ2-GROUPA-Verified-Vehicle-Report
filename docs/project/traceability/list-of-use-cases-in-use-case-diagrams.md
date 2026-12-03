@@ -5,9 +5,9 @@
 | UC-1.01 | 01 - Vehicle Identification and Status | Enter VIN to initialize Report | Car Owner | - |  |  |
 | UC-1.02 | 01 - Vehicle Identification and Status | View Vehicle Identification | Car Owner | VETC |  |  |
 | UC-1.03 | 01 - Vehicle Identification and Status | View Verified Minimum Mileage | Car Owner | VETC |  |  |
-| UC-1.04 | 01 - Vehicle Identification and Status | View Maintenance & Repair History in Carpla Service | Car Owner | Carpla Service | extend UC-1.05 |  |
-| UC-1.05 | 01 - Vehicle Identification and Status | Upload External Maintenance & Repair Invoices | Car Owner | Electronic Invoice Portal |  |  |
-| UC-1.06 | 01 - Vehicle Identification and Status | View Battery State of Health (SoH) | Car Owner | Electronic Vehicle Charging Station |  |  |
+| UC-1.04 | 01 - Vehicle Identification and Status | View Maintenance & Repair History in Carpla Service | Car Owner | Carpla Service |  |  |
+| UC-1.05 | 01 - Vehicle Identification and Status | Upload External Maintenance & Repair Invoices | Car Owner | Electronic Invoice Portal | extend UC-1.04 |  |
+| UC-1.06 | 01 - Vehicle Identification and Status | View Battery State of Health (SoH) | Car Owner | Electric Vehicle Charging Stations |  |  |
 | UC-1.07 | 01 - Vehicle Identification and Status | Refresh Legal Status | Car Owner | Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal |  |  |
 | UC-1.08 | 01 - Vehicle Identification and Status | View Inspection Status | Car Owner | - | include UC-1.07 |  |
 | UC-1.09 | 01 - Vehicle Identification and Status | View Unpaid Traffic Fine Status | Car Owner | - | include UC-1.08 |  |
