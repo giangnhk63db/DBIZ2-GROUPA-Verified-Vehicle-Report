@@ -35,11 +35,10 @@ swimlane-beta TB
     s2("Bundle owner name, mileage, desired price, phone number, verified report and market price (FR-03-05-BE)")
     o1["Package [Forwarding]"]
     m2{" "}
-    s3("Forward the package to Carpla CRM (FR-03-05-INT)")
+    s3("Forward the package to Carpla CRM, max 3 tries, 5 seconds apart (FR-03-05-INT)")
     d2{"Carpla CRM acknowledged?"}
     o2["Package [Forwarded]"]
     d3{"Tried 3 times?"}
-    s4("Wait 5 seconds (FR-03-05-INT)")
     o3["Package [Unable to forward]"]
     s5("Show error popup with Retry and Close (FR-03-05-FE)")
     d4{"Retry or Close?"}
@@ -53,7 +52,7 @@ swimlane-beta TB
   m1 --> s2 --> o1 --> m2 --> s3 --> d2
   d2 -->|"[yes]"| c1 --> o2 --> a1 --> stop1
   d2 -->|"[no]"| d3
-  d3 -->|"[no]"| s4 --> m2
+  d3 -->|"[no]"| m2
   d3 -->|"[yes]"| o3 --> s5 --> a2 --> d4
   d4 -->|"[Retry]"| m2
   d4 -->|"[Close]"| stop2
