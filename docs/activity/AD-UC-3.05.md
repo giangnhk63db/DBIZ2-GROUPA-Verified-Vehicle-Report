@@ -7,7 +7,7 @@
 | Feature | F-03 Sale Request |
 | Primary actor | TASCO Mobility System (the Car Owner sees the result) |
 | Lanes | Car Owner · TASCO Mobility System · Carpla CRM |
-| Inputs (L3-L5) | Context Diagram v2 (Car Owner, Carpla CRM) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 rows FR-03-05 |
+| Inputs (L3-L5) | Context Diagram v2 (Car Owner, Carpla CRM) · Use Case Diagram v3 · Sequence: S-08 v3 · W1 rows FR-03-05 |
 | Trigger | The legal status updates (UC-3.02, UC-3.03, UC-3.04) have finished |
 | Preconditions | The sale request exists and the verified report holds the three legal status fields (data or "Chưa xác minh"). |
 | Success end state | Carpla CRM holds the package of the request; the car owner sees the success popup. |
