@@ -7,10 +7,10 @@ One row per use case in the Use Case inventory. Every use case appears, even whe
 | \# | Finding | Source to fix | Action | Owner | Status |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | Check verified mileage plausibility & Mileage plausible are missing in the feature list | W1 | Add features in feature list | Nguyễn Hương Giang | Done |
-| 2 | The \[No data\] guard has no counterpart in sequence Figure 16, which only has the alt “Any API gateway fails / All checks succeed”. Add a branch to the sequence?\ | Sequence Diagram | Add an alt for “portal answers without a record” to the sequence | Vũ Hương Ly | Done |
-| 3 | AD-UC-1.05 (file check, XML/OCR, review and manual entry, confirmation, 4 fields, BR-RET-03 retry, Error API popup) has no counterpart in sequence S-02 v2 | Sequence Diagram, W1, traceability | Redraw S-02 v3 from AD-UC-1.05 (S-2.01 to S-2.45); rewrite EARS and L3 of FR-01-05 to FR-01-07; renumber list of messages and traceability |  | Done |
-| 4 | The 4 fields sent to the Electronic Invoice Portal differ between documents (invoice symbol, 3 fields, 4 fields) | Context Diagram, glossary, W1 | Fix the 4 fields of AD-UC-1.05: seller tax code, invoice number, total amount, invoice date (flow-17, glossary, FR-01-06, FR-01-07) |  | Done |
-| 5 | AD-UC-1.06 relies on a background sync of charging sessions and a per-model configuration that no FR covers; FR-01-08 EARS has no cache, retry or minimum-session rule | W1 | Add FR-01-08-INT2 and FR-01-08-BE2, rewrite EARS of FR-01-08; update S-03 message list (S-3.01 to S-3.18) and traceability |  | In progress |
+| 2 | The \[No data\] guard has no counterpart in sequence Figure 16, which only has the alt “Any API gateway fails / All checks succeed”. Add a branch to the sequence? | Sequence Diagram | Add an alt for “portal answers without a record” to the sequence | Vũ Hương Ly | Done |
+| 3 | AD-UC-1.05 (file check, XML/OCR, review and manual entry, confirmation, 4 fields, BR-RET-03 retry, Error API popup) has no counterpart in sequence S-02 v2 | Sequence Diagram, W1, traceability | Redraw S-02 v3 from AD-UC-1.05 (S-2.01 to S-2.45); rewrite EARS and L3 of FR-01-05 to FR-01-07; renumber list of messages and traceability | Đinh Thu Thảo  | Done |
+| 4 | The 4 fields sent to the Electronic Invoice Portal differ between documents (invoice symbol, 3 fields, 4 fields) | Context Diagram, glossary, W1 | Fix the 4 fields of AD-UC-1.05: seller tax code, invoice number, total amount, invoice date (flow-17, glossary, FR-01-06, FR-01-07) | Đinh Thu Thảo | Done |
+| 5 | AD-UC-1.06 relies on a background sync of charging sessions and a per-model configuration that no FR covers; FR-01-08 EARS has no cache, retry or minimum-session rule | W1 | Add FR-01-08-INT2 and FR-01-08-BE2, rewrite EARS of FR-01-08; update S-03 message list (S-3.01 to S-3.18) and traceability | Đinh Thu Thảo | Done |
 
 2. **Use cases**
 
