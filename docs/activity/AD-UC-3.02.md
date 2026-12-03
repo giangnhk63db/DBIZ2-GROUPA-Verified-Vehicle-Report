@@ -26,7 +26,7 @@ start@{ shape: sm-circ }
 a1("Submit sale request (AD-UC-3.01)")
 end
 subgraph TMS["Tasco Mobility System"]
-s1("Query Inspection status (FR-03-02-BE)")
+s1("Query Inspection status by license plat and VIN, max 3 retries each retries 5 seconds (FR-03-02-BE)")
 s2("Return Inspection status and insert in report (FR-03-02-BE)")
 s3("Insert #quot;No data#quot; in report (FR-03-02-BE)")
 s4("Block submit sale request and show error (FR-03-02-BE)")
