@@ -66,7 +66,7 @@ Feature count: 3 (allowed 3 to 6): PASS.
 | VETC vehicle data | EIF | Read only reference data queried via API from the VETC system to verify license plates, engine numbers, and minimum passage odometer readings. | 7 |
 | Carpla Service records | EIF | Read only official maintenance and repair service history retrieved directly via API from the external Carpla Service CRM system. | 7 |
 | Electronic invoice portal data | EIF | Read only authentication records queried from the General Department of Taxation electronic invoice portal to verify invoice legitimacy. | 7 |
-| EV charging station data | EIF | Read only charging telemetry and session logs retrieved from Tasco electric vehicle charging infrastructure to calculate battery state of health. | 7 |
+| EV charging station data | EIF | Read only charging session data and logs retrieved from the electric vehicle charging stations (TASCO and partner stations, through the same interface) to calculate battery state of health. | 7 |
 | Vehicle inspection data | EIF | Read only technical compliance and certification dates queried on demand from the National Vehicle Inspection Portal. | 7 |
 | Traffic fine data | EIF | Read only traffic violation records and penalty status queried directly from the Traffic Police Department portal. | 7 |
 | Secured transaction registry data | EIF | Read only legal encumbrance and bank mortgage status queried on demand from the National Secured Transaction Registry Portal. | 7 |
