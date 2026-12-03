@@ -13,7 +13,7 @@
 | Success end state | A weekly price record (median, P25-P75, confidence) is saved |
 | Failure end state(s) | INSUFFICIENT_DATA is recorded and no price is saved |
 | FRs covered | `FR-02-05-BE`, `FR-02-06-BE` |
-| Business rules applied | BR-PRC-01; BR-CONF-01 |
+| Business rules applied | `BR-PRC-01`, `BR-CONF-01` |
 | Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
