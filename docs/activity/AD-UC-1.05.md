@@ -236,6 +236,7 @@ swimlane-beta TB
 | 9 | Where do the record title (e.g. "Sửa chữa hệ thống điều hòa") and the garage name on the success card come from? Only four fields are extracted and confirmed. | No | Taken from the Portal response (seller name and description); fallback title "Hóa đơn bảo dưỡng ngoài". No screen change. Integration team to confirm the Portal returns these two values |
 | 10 | After Đóng on the rejection popup (screen 6), what does the sheet show? | No | The sheet returns to the Default state and the rejected file is discarded. The red file card in the mockup background is only the rejected invoice behind the popup, not a separate state; flow ends at stop1 |
 | 11 | What happens when the car owner clears or breaks a field on the Review screen? | No | The same rules as OCR incomplete: field error shown and Xác nhận và tải lên disabled until all four fields are filled and valid (BR-OCR-01 (7)) |
+| 12 | Can the Electronic Invoice Portal verify an invoice with only seller tax code, invoice number, total amount and invoice date (without invoice symbol or type)? | No | Assumed yes; the 4 fields are fixed in all documents. Integration team to confirm |
 
 ## 
 
