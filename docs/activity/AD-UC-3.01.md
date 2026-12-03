@@ -18,6 +18,7 @@
 | Author | Nguyễn Hương Giang  |
 
 ## 1. Code
+
 ```mermaid
 
 subgraph CO["Car Owner"]
