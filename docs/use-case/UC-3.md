@@ -5,7 +5,7 @@
 | Version | v4 |
 | Actors | Car Owner, Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal, Carpla Staff |
 
-Use Case 3 is drawn as two diagrams because the two sides have different actors, system boundaries and responsibilities. The TASCO Mobility System handles sale request submission, the legal status updates, packaging and forwarding, and the car owner's view of the preliminary quote (Diagram 3A). The Carpla CRM handles the report review and the preliminary quote sending (Diagram 3B). Both diagrams belong to the same business flow: the car owner submits a request (UC-3.01), the system updates the legal status (UC-3.03, UC-3.04, UC-3.05) and forwards the package to Carpla CRM (UC-3.06), the staff review the report (UC-3.07) and send a quote (UC-3.08), and the car owner views the quote (UC-3.09).
+Use Case 3 is drawn as two diagrams because the two sides have different actors, system boundaries and responsibilities. The TASCO Mobility System handles sale request submission, the legal status updates, the packaging and forwarding of the report, and the car owner's view of the preliminary quote (Diagram 3A). The Carpla CRM handles the report review and the preliminary quote sending (Diagram 3B). Both diagrams belong to the same business flow: the car owner submits a request (UC-3.01), the system updates the inspection, unpaid traffic fine and mortgage status (UC-3.02, UC-3.03, UC-3.04) and forwards the package to Carpla CRM (UC-3.05), the staff review the report (UC-3.06) and send a quote (UC-3.07), and the car owner selects to views the quote (UC-3.08).
 
 ## Use Case Diagram 3A: Car Owner System - Request Sale & Preliminary Quote
 ```mermaid
