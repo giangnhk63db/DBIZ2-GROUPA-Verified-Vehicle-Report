@@ -103,8 +103,8 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: sequence S-10 has no branch for an empty list or a list loading error, but FR-03-06 does.] | No | Drawn as in FR-03-06. Add the two branches to S-10. |
-| 2 | [NEEDS CLARIFICATION: sequence S-10 displays "Chưa xác minh" only for missing fields; the "package complete" branch of FR-03-07 is not drawn.] | No | Drawn as in FR-03-07. |
+| 1 | [NEEDS CLARIFICATION: sequence S-09 has no branch for an empty list or a list loading error, but FR-03-06 does.] | No | Drawn as in FR-03-06. Add the two branches to S-09. |
+| 2 | [NEEDS CLARIFICATION: sequence S-09 displays "Chưa xác minh" only for missing fields; the "package complete" branch of FR-03-07 is not drawn.] | No | Drawn as in FR-03-07. |
 
 ## 7. Verification log
 
