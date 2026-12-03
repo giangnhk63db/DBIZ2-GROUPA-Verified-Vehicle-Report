@@ -20,24 +20,24 @@ usecase-beta
 
     systemBoundary CarOwnerApp["Verified Vehicle Report - Request Sale & View Preliminary Quote"]
         UC01("UC-3.01: Submit Sale Request")
-        UC03("UC-3.03: Update Inspection Status")
-        UC04("UC-3.04: Update Unpaid Traffic Fine Status")
-        UC05("UC-3.05: Update Mortgage Status")
-        UC06("UC-3.06: Package & Forward Verified Vehicle Report and Market Price to Carpla Staff")
-        UC09("UC-3.09: View Preliminary Quote")
+        UC02("UC-3.02: Update Inspection Status")
+        UC03("UC-3.03: Update Unpaid Traffic Fine Status")
+        UC04("UC-3.04: Update Mortgage Status")
+        UC05("UC-3.05: Package & Forward Verified Vehicle Report and Market Price to Carpla Staff")
+        UC08("UC-3.08: View Preliminary Quote")
     end
 
     CarOwner -- UC01
-    CarOwner -- UC09
+    CarOwner -- UC08
     UC03 -- InspectionPortal
     UC04 -- TrafficFinePortal
     UC05 -- SecuredRegistry
     UC06 -- CarplaCRM
 
+    UC01 ..> : include UC02
     UC01 ..> : include UC03
     UC01 ..> : include UC04
     UC01 ..> : include UC05
-    UC01 ..> : include UC06
 ```
 ## Use Case Diagram 3B: Carpla Staff System - Review & Quote
 ```mermaid
@@ -48,12 +48,12 @@ usecase-beta
     actor TASCOSystem("Verified Vehicle Report System")
 
     systemBoundary StaffApp["Carpla CRM - Review & Quote"]
-        UC07("UC-3.07: Review Verified Vehicle Report")
-        UC08("UC-3.08: Send Preliminary Quote to Car Owner")
+        UC06("UC-3.06: Review Verified Vehicle Report")
+        UC07("UC-3.07: Send Preliminary Quote to Car Owner")
     end
 
+    CarplaStaff -- UC06
     CarplaStaff -- UC07
-    CarplaStaff -- UC08
     UC08 -- TASCOSystem
 ```
 
