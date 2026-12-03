@@ -18,7 +18,7 @@
 | CTX: flow-14 | Partner → System | Electric Vehicle Charging Stations | TASCO Mobility | Charging session data |
 | CTX: flow-15 | Partner → System | Nextgen Việt Nam | TASCO Mobility | Used-car listing data (brand, model, manufacturing year, mileage, price; posting date, listing status, removal date) |
 | CTX: flow-16 | Partner → System | Chợ Tốt - Carousell Group | TASCO Mobility | Used-car listing data (brand, model, manufacturing year, mileage, price; posting date, listing status, removal date) |
-| CTX: flow-17 | System → Gov | TASCO Mobility | Electronic Invoice Portal | Seller tax code, invoice symbol, invoice number, total amount |
+| CTX: flow-17 | System → Gov | TASCO Mobility | Electronic Invoice Portal | Seller tax code, invoice number, total amount, invoice date |
 | CTX: flow-18 | Gov → System | Electronic Invoice Portal | TASCO Mobility | Invoice authenticity result |
 | CTX: flow-19 | System → Gov | TASCO Mobility | Traffic Fine Lookup Portal | License plate |
 | CTX: flow-20 | Gov → System | Traffic Fine Lookup Portal | TASCO Mobility | Traffic fine status |
