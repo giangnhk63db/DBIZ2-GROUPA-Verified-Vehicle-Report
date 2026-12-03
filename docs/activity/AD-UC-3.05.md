@@ -40,7 +40,7 @@ swimlane-beta TB
     a1("Display success popup, request submitted (FR-03-05-FE)")
     d3{"Tried 3 times?"}
     o3["Package [Unable to forward]"]
-    s5("Display error popup with Retry and Close (FR-03-05-FE)")
+    s4("Display error popup with Retry and Close (FR-03-05-FE)")
     d4{"Retry or Close?"}
   end
   subgraph CRM["Carpla CRM"]
@@ -53,7 +53,7 @@ swimlane-beta TB
   d2 -->|"[yes]"| c1 --> o2 --> a1 --> stop1
   d2 -->|"[no]"| d3
   d3 -->|"[no]"| m2
-  d3 -->|"[yes]"| o3 --> s5 --> a2 --> d4
+  d3 -->|"[yes]"| o3 --> s4 --> a2 --> d4
   d4 -->|"[Retry]"| m2
   d4 -->|"[Close]"| stop2
 ```
@@ -79,7 +79,7 @@ Reading notes:
 | o2 | Object node | Package [Forwarded] | FR-03-05 (state value) |
 | d3 | Decision | Tried 3 times? | FR-03-05-INT |
 | o3 | Object node | Package [Unable to forward] | FR-03-05 (state value) |
-| s5 | Action | Display error popup with Retry and Close | FR-03-05-FE |
+| s4 | Action | Display error popup with Retry and Close | FR-03-05-FE |
 | a1 | Action | Display success popup, request submitted | FR-03-05-FE |
 | a2 | Action | Choose Retry or Close | FR-03-05-FE |
 | d4 | Decision | Retry or Close? | FR-03-05-FE |
