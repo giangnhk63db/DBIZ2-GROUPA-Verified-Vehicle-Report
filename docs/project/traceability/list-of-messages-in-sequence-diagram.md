@@ -58,12 +58,24 @@
 | SEQ: S-2.42 | 02 - Maintenance & Repair History and Upload External Invoice | Log error, keep confirmed info | TASCO Mobility System | TASCO Mobility System | [API failed after 4 attempts] |
 | SEQ: S-2.43 | 02 - Maintenance & Repair History and Upload External Invoice | Show Error API popup "Không kiểm tra được hóa đơn" | TASCO Mobility System | Car Owner | [API failed after 4 attempts] |
 | SEQ: S-2.44 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
-| SEQ: S-2.45 | 02 - Maintenance & Repair History and Upload External Invoice | Retry, new cycle | Car Owner | TASCO Mobility System | [Thử lại] |
-| SEQ: S-3.01 | 03 - View Battery State of Health | Open battery health (SoH) | Car Owner (EV) | TASCO Mobility System |  |
-| SEQ: S-3.02 | 03 - View Battery State of Health | Retrieve charging session data | TASCO Mobility System | EV Charging Stations |  |
-| SEQ: S-3.03 | 03 - View Battery State of Health | Return charging sessions | EV Charging Stations | TASCO Mobility System |  |
-| SEQ: S-3.04 | 03 - View Battery State of Health | Calculate SoH (current vs original charging time) | TASCO Mobility System | TASCO Mobility System |  |
-| SEQ: S-3.05 | 03 - View Battery State of Health | Display SoH percentage | TASCO Mobility System | Car Owner (EV) |  |
+| SEQ: S-3.01 | 03 - View Battery State of Health | Select "Xem chi tiết" in "Sức khỏe pin" on S-F01-02, S-F01-06 opens | Car Owner | TASCO Mobility System |  |
+| SEQ: S-3.02 | 03 - View Battery State of Health | Check stored sessions and stored result, recalculation needed? | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-3.03 | 03 - View Battery State of Health | Display cached SoH in Default state, no Loading, no popup | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.04 | 03 - View Battery State of Health | Display Loading state on S-F01-06 | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.05 | 03 - View Battery State of Health | Request charging session logs and battery metrics | TASCO Mobility System | Electric Vehicle Charging Stations |  |
+| SEQ: S-3.06 | 03 - View Battery State of Health | Return logs and data, or timeout after 5 seconds, or error | Electric Vehicle Charging Stations | TASCO Mobility System |  |
+| SEQ: S-3.07 | 03 - View Battery State of Health | Wait 2 seconds, then retry | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-3.08 | 03 - View Battery State of Health | Count valid sessions in the V1 to V2 window of the vehicle model | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-3.09 | 03 - View Battery State of Health | Calculate SoH, round Half Up, classify Tốt or Trung bình or Thấp, save result and date | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-3.10 | 03 - View Battery State of Health | Display SoH with success popup "Đã tính xong sức khỏe pin" | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.11 | 03 - View Battery State of Health | Close success popup with "Đóng" | Car Owner | TASCO Mobility System |  |
+| SEQ: S-3.12 | 03 - View Battery State of Health | Display Default state with the new values | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.13 | 03 - View Battery State of Health | Display Empty state with insufficient data banner, no popup | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.14 | 03 - View Battery State of Health | Log error | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-3.15 | 03 - View Battery State of Health | Display error popup "Không kết nối được trạm sạc" with "Đóng" and "Thử lại" | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.16 | 03 - View Battery State of Health | Close popup | Car Owner | TASCO Mobility System |  |
+| SEQ: S-3.17 | 03 - View Battery State of Health | Card keeps "—" in all values | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.18 | 03 - View Battery State of Health | Retry, new cycle of up to 4 attempts starts | Car Owner | TASCO Mobility System |  |
 | SEQ: S-4.01 | 04 - Refresh Legal Status | Click Refresh Legal Status | Car Owner | TASCO Mobility System |  |
 | SEQ: S-4.02 | 04 - Refresh Legal Status | [par: UC-1.08] Send plate and VIN | TASCO Mobility System | Vehicle Inspection Portal |  |
 | SEQ: S-4.03 | 04 - Refresh Legal Status | [par: UC-1.08] Registration and inspection validity | Vehicle Inspection Portal | TASCO Mobility System |  |
