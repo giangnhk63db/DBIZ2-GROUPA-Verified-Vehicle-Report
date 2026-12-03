@@ -24,7 +24,7 @@
 swimlane-beta TB
   subgraph CO["Car Owner"]
     start@{ shape: sm-circ }
-    a1("Open the sale request form (S-F03-01)")
+    a1("Open the sale request form (S-F01-01)")
     m1{" "}
     a2("Enter current mileage, desired price and phone number")
     a3("Tap Submit")
