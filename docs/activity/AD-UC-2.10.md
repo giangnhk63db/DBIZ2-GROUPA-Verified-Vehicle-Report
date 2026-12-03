@@ -1,4 +1,4 @@
-
+# Activity Diagram: AD-UC-2.010 Display Market Price and 12-Week Trend.
 | Field | Value |
 |---|---|
 | AD ID | `AD-UC-2.10` |
