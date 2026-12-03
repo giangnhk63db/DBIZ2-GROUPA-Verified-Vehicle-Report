@@ -7,7 +7,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System · Electronic Invoice Portal |
-| Inputs (L3-L5) | Context Diagram v1 · Use Case Diagram v1 · Sequence: SD-UC-1.05 (Figure 9\) · W1 rows (FR-01-05-FE, FR-01-05-BE, FR-01-06-BE, FR-01-07-INT, FR-01-07-BE) · Screens: S-F01-05 (11 states: sheet, popups, camera steps) |
+| Inputs (L3-L5) | Context Diagram v1 (flow-03, flow-17, flow-18, flow-05) · Use Case Diagram v2 · Sequence: S-02 v3 (messages S-2.12 to S-2.45) · W1 rows (FR-01-05-FE, FR-01-05-FE2, FR-01-05-BE, FR-01-06-BE, FR-01-07-INT, FR-01-07-BE) · Screens: S-F01-05 (11 states: sheet, popups, camera steps) |
 | Trigger | Car owner selects upload external maintenance and repair invoice |
 | Preconditions | Vehicle profile exists in the system and car owner is authenticated |
 | Success end state | `stop1` (via `s6`): External invoice file is successfully validated, parsed (or manually completed by the car owner), cross-checked, and merged into the vehicle maintenance history timeline |
@@ -193,7 +193,7 @@ swimlane-beta TB
 | Object | States in this diagram | Full state list (all diagrams) |
 | :---- | :---- | :---- |
 | Invoice File | Uploaded -> Stored -> Parsed -> Verified / Rejected (stays Parsed when the API call to the Portal fails, during the retries and after the retries are used up) | Uploaded, Stored, Parsed, Verified, Archived, Rejected |
-| Maintenance Timeline | Consolidated -> Pending Update -> Updated | Initial, Pending Update, Updated, Synced |
+| Maintenance Timeline | Consolidated -> Pending Update -> Updated | Initial, Consolidated, Pending Update, Updated, Synced |
 
 5. ## **Screens touched**
 
