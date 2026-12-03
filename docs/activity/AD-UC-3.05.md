@@ -1,9 +1,9 @@
-# Activity Diagram: AD-UC-3.06 Package and forward verified report and market price to Carpla staff
+# Activity Diagram: AD-UC-3.05 Package and forward verified report and market price to Carpla staff
 
 | Field | Value |
 | ----- | ----- |
-| AD ID | AD-UC-3.06 |
-| Use case | UC-3.06 Package and forward verified report and market price to Carpla staff |
+| AD ID | AD-UC-3.05 |
+| Use case | UC-3.05 Package and forward verified report and market price to Carpla staff |
 | Feature | F-03 Sell Request & Preliminary Quote |
 | Primary actor | none: started by the system; the Car Owner is only notified on failure |
 | Lanes | Tasco Mobility System (see OQ 5\) · Carpla CRM (see OQ 4\) · Car Owner |
