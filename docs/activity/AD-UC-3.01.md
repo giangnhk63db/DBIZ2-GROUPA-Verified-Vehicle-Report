@@ -14,12 +14,10 @@
 | Failure end state | No sale request is created; the car owner sees why and can correct the input. |
 | FRs covered | FR-03-01 (FR-03-02-FE for the updating banner) |
 | Business rules applied | Declared mileage must not be more than 20% below the verified minimum mileage (FR-03-01-BE2) |
-| Version / status | v1.0 · Review |
-| Author | (team member) |
+| Version / status | v3.0 · Review |
+| Author | Nguyễn Hương Giang |
 
 ## 1. Diagram
-
-Notation follows the DBIZ2 activity profile. Rendered with `swimlane-beta`, which needs Mermaid 11.16 or later.
 
 ```mermaid
 swimlane-beta TB
@@ -52,14 +50,14 @@ swimlane-beta TB
 Reading notes:
 
 - `m1` is a **merge** node. Both error branches return to the data entry through the merge, not directly to the action `a2`.
-- Valid input means: every field filled; mileage digits only; desired price digits only and greater than 0; phone number exactly 10 digits, no space.
+- Valid input format means: every field filled; mileage digits only; desired price digits only and greater than 0; phone number exactly 10 digits, no space.
 - The legal status update, the packaging and the forwarding are drawn in their own diagrams (AD-UC-3.02 to AD-UC-3.05). This diagram ends when they have been started.
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| d1 | Decision | Input valid? | FR-03-01 (format rules) |
+| d1 | Decision | Input format valid? | FR-03-01-FE |
 | s1 | Action | Display inline error, keep Submit disabled | FR-03-01-FE |
 | s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2 |
 | d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2 |
@@ -101,9 +99,9 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | To check | | |
+| Renders on mermaid.live | Pass | | |
 | Every decision has guards on all outgoing flows | Pass | | |
 | Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
 | Every FR of UC-3.01 appears in the diagram | Pass (FR-03-01) | | |
-| Lane names match the Context Diagram | To check | | |
+| Lane names match the Context Diagram | Pass | | |
