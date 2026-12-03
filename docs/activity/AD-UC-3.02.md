@@ -21,26 +21,24 @@
 
 ```mermaid
 swimlane-beta TB
-subgraph CO["Car Owner"]
-start@{ shape: sm-circ }
-a1("Submit sale request (AD-UC-3.01)")
-end
-subgraph TMS["Tasco Mobility System"]
-s1("Query Inspection status by license plat and VIN, max 3 retries each retries 5 seconds (FR-03-02-BE)")
-s2("Return Inspection status and insert in report (FR-03-02-BE)")
-s3("Insert #quot;No data#quot; in report (FR-03-02-BE)")
-s4("Block submit sale request and show error (FR-03-02-BE)")
-stop1@{ shape: fr-circ }
-stop2@{ shape: fr-circ }
-end
-subgraph VIP["Vehicle Inspection Portal"]
-v1("Look up inspection status (FR-01-10-INT)")
-d1{"Inspection status data available and API connection? (FR-03-02-BE)"}
-end
-start --> a1 --> s1 --> v1 --> d1
-d1 -->|"Have data"| s2 --> stop1
-d1 -->|"No Data or API fail"| s3 --> stop2
-
+  subgraph SYS["TASCO Mobility System"]
+    start@{ shape: sm-circ }
+    s1("Query inspection status by license plate and VIN, max 3 tries (FR-03-02-BE)")
+    d1{"Portal returned data<br>within 3 tries?"}
+    s2("Insert inspection validity in the report (FR-03-02-BE)")
+    o1["Inspection status [Have data]"]
+    s3("Insert tag 'Chưa xác minh' in the inspection status field (FR-03-02-BE)")
+    o2["Inspection status [No data]"]
+    m1{" "}
+    stop1@{ shape: fr-circ }
+  end
+  subgraph VIP["Vehicle Inspection Portal"]
+    p1("Return inspection validity")
+  end
+  start --> s1 --> p1 --> d1
+  d1 -->|"[yes]"| s2 --> o1 --> m1
+  d1 -->|"[no]"| s3 --> o2 --> m1
+  m1 --> stop1
 ```
 
 2. ## **Node trace**
