@@ -1,4 +1,4 @@
-# Activity Diagram: AD-UC-3.04 Check unpaid traffic fines
+# Activity Diagram: AD-UC-3.03 Update unpaid traffic fines
 
 | Field | Value |
 | ----- | ----- |
