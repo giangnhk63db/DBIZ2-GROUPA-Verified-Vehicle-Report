@@ -14,17 +14,51 @@
 | SEQ: S-1.10 | 01 - Vehicle Report | Retrieve logged mileage records | TASCO Mobility System | VETC |  |
 | SEQ: S-1.11 | 01 - Vehicle Report | Return mileage records | VETC | TASCO Mobility System |  |
 | SEQ: S-1.12 | 01 - Vehicle Report | Display verified minimum ODO | TASCO Mobility System | Car Owner |  |
-| SEQ: S-2.01 | 02 - Maintenance & Repair History and Upload External Invoice | Open maintenance history | Car Owner | TASCO Mobility System |  |
-| SEQ: S-2.02 | 02 - Maintenance & Repair History and Upload External Invoice | Fetch official service and repair records | TASCO Mobility System | Carpla Service |  |
-| SEQ: S-2.03 | 02 - Maintenance & Repair History and Upload External Invoice | Return records | Carpla Service | TASCO Mobility System |  |
-| SEQ: S-2.04 | 02 - Maintenance & Repair History and Upload External Invoice | Display consolidated maintenance timeline | TASCO Mobility System | Car Owner |  |
-| SEQ: S-2.05 | 02 - Maintenance & Repair History and Upload External Invoice | Upload invoice file (PDF/XML/Image) | Car Owner | TASCO Mobility System |  |
-| SEQ: S-2.06 | 02 - Maintenance & Repair History and Upload External Invoice | Extract data via OCR or file parsing | TASCO Mobility System | TASCO Mobility System |  |
-| SEQ: S-2.07 | 02 - Maintenance & Repair History and Upload External Invoice | Cross-check tax code, invoice number, total amount | TASCO Mobility System | Electronic Invoice Portal |  |
-| SEQ: S-2.08 | 02 - Maintenance & Repair History and Upload External Invoice | Authenticity result | Electronic Invoice Portal | TASCO Mobility System |  |
-| SEQ: S-2.09 | 02 - Maintenance & Repair History and Upload External Invoice | [Invoice valid] Update maintenance history | TASCO Mobility System | TASCO Mobility System |  |
-| SEQ: S-2.10 | 02 - Maintenance & Repair History and Upload External Invoice | [Invoice valid] Show updated timeline | TASCO Mobility System | Car Owner |  |
-| SEQ: S-2.11 | 02 - Maintenance & Repair History and Upload External Invoice | [Invoice invalid] Reject invoice and show error | TASCO Mobility System | Car Owner |  |
+| SEQ: S-2.01 | 02 - Maintenance & Repair History and Upload External Invoice | Select "Xem tất cả", S-F01-05 opens | Car Owner | TASCO Mobility System | UC-1.04 |
+| SEQ: S-2.02 | 02 - Maintenance & Repair History and Upload External Invoice | Display Loading state | TASCO Mobility System | Car Owner | UC-1.04 |
+| SEQ: S-2.03 | 02 - Maintenance & Repair History and Upload External Invoice | Fetch official service and repair records | TASCO Mobility System | Carpla Service | loop up to 4 attempts |
+| SEQ: S-2.04 | 02 - Maintenance & Repair History and Upload External Invoice | Return records, or timeout, or error | Carpla Service | TASCO Mobility System |  |
+| SEQ: S-2.05 | 02 - Maintenance & Repair History and Upload External Invoice | Wait 2 seconds, then retry | TASCO Mobility System | TASCO Mobility System | [failed, retries below 3] |
+| SEQ: S-2.06 | 02 - Maintenance & Repair History and Upload External Invoice | Merge Carpla Service records with verified external invoices | TASCO Mobility System | TASCO Mobility System | [records returned] |
+| SEQ: S-2.07 | 02 - Maintenance & Repair History and Upload External Invoice | Display consolidated maintenance timeline | TASCO Mobility System | Car Owner | [at least one record] |
+| SEQ: S-2.08 | 02 - Maintenance & Repair History and Upload External Invoice | Display Empty state | TASCO Mobility System | Car Owner | [no record] |
+| SEQ: S-2.09 | 02 - Maintenance & Repair History and Upload External Invoice | Display error popup "Không tải được lịch sử" | TASCO Mobility System | Car Owner | [failed after 4 attempts] |
+| SEQ: S-2.10 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
+| SEQ: S-2.11 | 02 - Maintenance & Repair History and Upload External Invoice | Retry, new cycle | Car Owner | TASCO Mobility System | [Thử lại] |
+| SEQ: S-2.12 | 02 - Maintenance & Repair History and Upload External Invoice | Tap "Tải hóa đơn lên", sheet opens | Car Owner | TASCO Mobility System | UC-1.05 |
+| SEQ: S-2.13 | 02 - Maintenance & Repair History and Upload External Invoice | Choose a file, or take a photo | Car Owner | TASCO Mobility System | loop m1 |
+| SEQ: S-2.14 | 02 - Maintenance & Repair History and Upload External Invoice | Check file type and size | TASCO Mobility System | TASCO Mobility System | BR-FILE-01 |
+| SEQ: S-2.15 | 02 - Maintenance & Repair History and Upload External Invoice | Show Error validate FE inline error | TASCO Mobility System | Car Owner | [file invalid] |
+| SEQ: S-2.16 | 02 - Maintenance & Repair History and Upload External Invoice | Choose another file | Car Owner | TASCO Mobility System | [Chọn tệp khác / Remove file] |
+| SEQ: S-2.17 | 02 - Maintenance & Repair History and Upload External Invoice | Close sheet | Car Owner | TASCO Mobility System | [close] |
+| SEQ: S-2.18 | 02 - Maintenance & Repair History and Upload External Invoice | Show Loading state with upload progress | TASCO Mobility System | Car Owner | [file valid] |
+| SEQ: S-2.19 | 02 - Maintenance & Repair History and Upload External Invoice | Store uploaded file | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-2.20 | 02 - Maintenance & Repair History and Upload External Invoice | Detect real file type | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-2.21 | 02 - Maintenance & Repair History and Upload External Invoice | Parse XML tags directly | TASCO Mobility System | TASCO Mobility System | [XML] |
+| SEQ: S-2.22 | 02 - Maintenance & Repair History and Upload External Invoice | Extract PDF text, or preprocess image and run OCR | TASCO Mobility System | TASCO Mobility System | [PDF or image] |
+| SEQ: S-2.23 | 02 - Maintenance & Repair History and Upload External Invoice | Extract and normalize the 4 fields | TASCO Mobility System | TASCO Mobility System |  |
+| SEQ: S-2.24 | 02 - Maintenance & Repair History and Upload External Invoice | Show Review state | TASCO Mobility System | Car Owner | [all 4 fields valid] |
+| SEQ: S-2.25 | 02 - Maintenance & Repair History and Upload External Invoice | Check or edit the 4 fields, confirm | Car Owner | TASCO Mobility System | [confirm] |
+| SEQ: S-2.26 | 02 - Maintenance & Repair History and Upload External Invoice | Chụp lại, discard the read result | Car Owner | TASCO Mobility System | [retake] |
+| SEQ: S-2.27 | 02 - Maintenance & Repair History and Upload External Invoice | Show OCR incomplete state | TASCO Mobility System | Car Owner | [field missing or invalid] |
+| SEQ: S-2.28 | 02 - Maintenance & Repair History and Upload External Invoice | Fill in the missing fields, confirm | Car Owner | TASCO Mobility System | [enter manually] |
+| SEQ: S-2.29 | 02 - Maintenance & Repair History and Upload External Invoice | Choose another file | Car Owner | TASCO Mobility System | [Chọn tệp khác] |
+| SEQ: S-2.30 | 02 - Maintenance & Repair History and Upload External Invoice | Show Loading API state | TASCO Mobility System | Car Owner | [confirmed] |
+| SEQ: S-2.31 | 02 - Maintenance & Repair History and Upload External Invoice | Verify seller tax code, invoice number, total amount, invoice date | TASCO Mobility System | Electronic Invoice Portal | loop up to 4 attempts |
+| SEQ: S-2.32 | 02 - Maintenance & Repair History and Upload External Invoice | Authenticity result, or timeout, or error | Electronic Invoice Portal | TASCO Mobility System |  |
+| SEQ: S-2.33 | 02 - Maintenance & Repair History and Upload External Invoice | Wait 2 seconds, then retry | TASCO Mobility System | TASCO Mobility System | [API failed, retries below 3] |
+| SEQ: S-2.34 | 02 - Maintenance & Repair History and Upload External Invoice | Merge invoice into vehicle history | TASCO Mobility System | TASCO Mobility System | [invoice valid] |
+| SEQ: S-2.35 | 02 - Maintenance & Repair History and Upload External Invoice | Show Success popup with invoice summary | TASCO Mobility System | Car Owner | [invoice valid] |
+| SEQ: S-2.36 | 02 - Maintenance & Repair History and Upload External Invoice | Close success popup | Car Owner | TASCO Mobility System | [invoice valid] |
+| SEQ: S-2.37 | 02 - Maintenance & Repair History and Upload External Invoice | Display updated timeline with the "Đã xác thực" card | TASCO Mobility System | Car Owner | [invoice valid] |
+| SEQ: S-2.38 | 02 - Maintenance & Repair History and Upload External Invoice | Reject invoice | TASCO Mobility System | TASCO Mobility System | [invoice invalid] |
+| SEQ: S-2.39 | 02 - Maintenance & Repair History and Upload External Invoice | Show popup "Hóa đơn không tồn tại" | TASCO Mobility System | Car Owner | [invoice invalid] |
+| SEQ: S-2.40 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
+| SEQ: S-2.41 | 02 - Maintenance & Repair History and Upload External Invoice | Choose another file | Car Owner | TASCO Mobility System | [Chọn tệp khác] |
+| SEQ: S-2.42 | 02 - Maintenance & Repair History and Upload External Invoice | Log error, keep confirmed info | TASCO Mobility System | TASCO Mobility System | [API failed after 4 attempts] |
+| SEQ: S-2.43 | 02 - Maintenance & Repair History and Upload External Invoice | Show Error API popup "Không kiểm tra được hóa đơn" | TASCO Mobility System | Car Owner | [API failed after 4 attempts] |
+| SEQ: S-2.44 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
+| SEQ: S-2.45 | 02 - Maintenance & Repair History and Upload External Invoice | Retry, new cycle | Car Owner | TASCO Mobility System | [Thử lại] |
 | SEQ: S-3.01 | 03 - View Battery State of Health | Open battery health (SoH) | Car Owner (EV) | TASCO Mobility System |  |
 | SEQ: S-3.02 | 03 - View Battery State of Health | Retrieve charging session data | TASCO Mobility System | EV Charging Stations |  |
 | SEQ: S-3.03 | 03 - View Battery State of Health | Return charging sessions | EV Charging Stations | TASCO Mobility System |  |
