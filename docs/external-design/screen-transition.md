@@ -76,7 +76,6 @@ In-screen actions (they stay on the same screen, so they are not drawn as arrows
 ## 2. Carpla staff
 
 ```mermaid
-mermaid  
 flowchart TB
   entry_staff(["Entry: Carpla staff opens the<br>sale request list in Carpla CRM"])
   S03_02["S-F03-02<br>Sale Request List"]
