@@ -29,10 +29,10 @@ usecase-beta
 
     CarOwner -- UC01
     CarOwner -- UC08
-    UC03 -- InspectionPortal
-    UC04 -- TrafficFinePortal
-    UC05 -- SecuredRegistry
-    UC06 -- CarplaCRM
+    UC02 -- InspectionPortal
+    UC03 -- TrafficFinePortal
+    UC04 -- SecuredRegistry
+    UC05 -- CarplaCRM
 
     UC01 ..> : include UC02
     UC01 ..> : include UC03
