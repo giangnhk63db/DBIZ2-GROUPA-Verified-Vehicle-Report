@@ -24,7 +24,7 @@ swimlane-beta TB
   subgraph CS["Carpla Staff"]
     start@{ shape: sm-circ }
     a1("Open the sale request list (S-F03-02)")
-    a2("Read error popup and choose Retry or Close (FR-03-06-FE)")
+    a2("See error popup and choose Retry or Close (FR-03-06-FE)")
     a3("Select a request from the list")
     a4("Evaluate the preliminary price from the report")
     stop1@{ shape: fr-circ }
@@ -32,26 +32,24 @@ swimlane-beta TB
   end
   subgraph CRM["Carpla CRM"]
     m1{" "}
-    c1("Read the sale requests, newest first, max 3 tries (FR-03-06-BE)")
-    d1{"List read within 3 tries?"}
-    c2("Show error popup with Retry and Close (FR-03-06-FE)")
+    d1{"List loaded within 3 tries?<br>(FR-03-06-BE)"}
+    c2("Display error popup with Retry and Close (FR-03-06-FE)")
     d2{"Retry or Close?"}
     d3{"Any sale request?"}
-    c3("Show empty message (FR-03-06-FE)")
-    c4("Show the list with owner name, VIN, model, desired price and status (FR-03-06-FE)")
-    c5("Read the package of the selected request (FR-03-07-BE)")
-    d4{"All fields present and verified?"}
-    c6("Show missing fields as 'Chưa xác minh' with a banner (FR-03-07-FE)")
-    c7("Show the report with complete fields (FR-03-07-FE)")
+    c3("Display empty message (FR-03-06-FE)")
+    c4("Display the list, newest first, with owner name, VIN, model, desired price and status (FR-03-06-FE)")
+    d4{"All fields present and verified?<br>(FR-03-07-BE)"}
+    c6("Display missing fields as 'Chưa xác minh' with a banner (FR-03-07-FE)")
+    c7("Display the report with complete fields (FR-03-07-FE)")
     m2{" "}
   end
-  start --> a1 --> m1 --> c1 --> d1
+  start --> a1 --> m1 --> d1
   d1 -->|"[no]"| c2 --> a2 --> d2
   d2 -->|"[Retry]"| m1
   d2 -->|"[Close]"| stop2
   d1 -->|"[yes]"| d3
   d3 -->|"[no]"| c3 --> stop2
-  d3 -->|"[yes]"| c4 --> a3 --> c5 --> d4
+  d3 -->|"[yes]"| c4 --> a3 --> d4
   d4 -->|"[no]"| c6 --> m2
   d4 -->|"[yes]"| c7 --> m2
   m2 --> a4 --> stop1
