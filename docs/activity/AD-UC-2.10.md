@@ -19,15 +19,9 @@
 ## 
 
 1. **Diagram:**
+
 ```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 80
-    rankSpacing: 90
-    curve: linear
----
-flowchart TB
+swimlane-beta TB
 subgraph OWNER["Car Owner"]
   start1@{ shape: f-circ }
   a1("Add a new vehicle")
@@ -42,7 +36,6 @@ subgraph OWNER["Car Owner"]
   stop4@{ shape: fr-circ }
 end
 subgraph SYS["TASCO Mobility System"]
-  direction TB
   d1{"Validate in the Listing Store: listings of this make and model already stored?"}
   s1("Display banner 'Đang tính giá thị trường cho xe của bạn. Vui lòng quay lại sau.' (FR-02-09-FE)")
   s2("Sync 180-day listing history of the model from Nextgen VN and Chợ Tốt into the Listing Store; if a partner returns no history, continue with the other partner and record the gap (UC-2.06, FR-02-07-INT)")
