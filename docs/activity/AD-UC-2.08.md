@@ -13,7 +13,7 @@
 | Success end state | At least 30 comparable listings, with the comparison level, are passed to price calculation |
 | Failure end state(s) | INSUFFICIENT_DATA is recorded and the run stops (fewer than 30 listings after Level 2). On screen S-F02-01 this is the Empty state (weekly run) or a week without a price in the chart (backfill) |
 | FRs covered | `FR-02-03-BE`, `FR-02-05-BE`, `FR-02-06-BE` |
-| Business rules applied | BR-COM-01 |
+| Business rules applied | `BR-COM-01` |
 | Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
