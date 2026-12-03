@@ -21,6 +21,7 @@
 
 ```mermaid
 
+swimlane-beta TB
 subgraph CO["Car Owner"]
 start@{ shape: sm-circ }
 m1{" "}
