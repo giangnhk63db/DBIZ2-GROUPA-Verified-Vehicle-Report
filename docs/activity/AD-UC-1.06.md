@@ -68,7 +68,7 @@ swimlane-beta TB
 
 ```
 
-**Reading notes:**
+Reading notes:
 
 * Lanes: the Car Owner lane holds only what the owner does (select "Xem chi tiết", choose "Thử lại" or "Đóng" in the error popup, close the success popup). Everything the app shows ("Display …") and every calculation is done by the TASCO Mobility System, so those nodes sit in the system lane. Node IDs follow the lane: `a` for the Car Owner, `s` for the system, `e` for the charging stations. The charging stations are named in general: the system does not distinguish between the stations deployed by TASCO and the partner stations, and treats both through the same interface.
 * Entry: the car owner selects "Xem chi tiết" in the battery health section of S-F01-02 and S-F01-06 opens. The section exists only for electric vehicles, and the link must stay visible in every state of S-F01-02, including Empty and Loading, so that the car owner can open S-F01-06.
