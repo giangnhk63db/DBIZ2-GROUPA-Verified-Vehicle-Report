@@ -4,15 +4,15 @@
 | ----- | ----- |
 | AD ID | AD-UC-3.01 |
 | Use case | UC-3.01 Submit sale request |
-| Feature | F-03 Sell Request & Preliminary Quote |
+| Feature | F-03 Sall Request & Preliminary Quote |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · Tasco Mobility System |
-| Inputs (L3-L5) | Context Diagram · Use Case Diagram (UC-3) · Sequence: Submit Sale Request Sequence Diagram (steps S-9.01, S-9.02) · W1 rows: FR-03-01 (FR-03-01-FE)   |
-| Trigger | Car Owner enters current mileage, desired price and phone number and selects Submit sale request |
-| Preconditions | Car Owner is signed in; the verified report was created for the VIN by UC-1.01 Enter VIN to initialize Report (FR-01-01) |
-| Success end state | A sale request exists and the owner has been told it is being processed (stop1) |
-| Failure end state(s) | Request rejected, an error is returned and no sale request exists (stop2) |
-| FRs covered | FR-03-01 (L2, Must, EARS: create the sale request, trigger the legal status re-check and the packaging; IF the report is not initialized for the VIN, reject and display an error). L3 in W1: FR-03-01-FE only |
+| Inputs (L3-L5) | Context Diagram · Use Case Diagram (UC-3) · Sequence: Submit Sale Request Sequence Diagram ( S-9.01, S-9.02) · W1 rows: FR-03-01 |
+| Trigger | The car owner opens the sale request form S-F01-02 |
+| Preconditions | Car Owner is signed in; the vehicle verified report was created for the VIN by UC-1.01 Enter VIN to initialize Report (FR-01-01) |
+| Success end state | One Sale request in state Created exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started |
+| Failure end state(s) | No sale request is created; the car owner sees why and can correct the input. |
+| FRs covered |FR-03-01 |
 | Business rules applied | none |
 | Version / status | v0.3 · Reviewed |
 | Author | Nguyễn Hương Giang  |
