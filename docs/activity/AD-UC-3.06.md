@@ -14,8 +14,8 @@
 | Failure end state | No report is displayed: the list is empty or cannot be loaded and the staff member closes the popup. |
 | FRs covered | FR-03-06, FR-03-07 |
 | Business rules applied | The list is loaded at most 3 times, 5 seconds apart. Missing or unverified fields display "Chưa xác minh". |
-| Version / status | v1.0 · Review |
-| Author | (team member) |
+| Version / status | v3.0 · Review |
+| Author | Nguyễn Hương Giang |
 
 ## 1. Diagram
 
