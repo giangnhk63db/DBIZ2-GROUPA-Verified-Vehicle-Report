@@ -21,7 +21,6 @@
 
 ```mermaid
 
-```mermaid
 swimlane-beta TB
   subgraph CO["Car Owner"]
     start@{ shape: sm-circ }
@@ -47,7 +46,6 @@ swimlane-beta TB
   d1 -->|"[yes]"| a3 --> s2 --> d2
   d2 -->|"[yes]"| s3 --> m1
   d2 -->|"[no]"| s4 --> o1 --> s5 --> s6 --> stop1
-
 
 ```
 
