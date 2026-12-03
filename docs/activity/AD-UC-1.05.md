@@ -19,7 +19,7 @@
 
 ## 
 
-1. ## **Diagram** 
+## 1. Diagram
 
 ```mermaid
 
@@ -110,7 +110,7 @@ swimlane-beta TB
 - Result & Timeline Update: If the Portal responded and the invoice is valid, it is merged into the vehicle's maintenance history and the updated timeline is displayed; if the Portal responded with an invalid status (or the file was rejected at validation), an error message is shown (popup "Hóa đơn không tồn tại" with Đóng and Chọn tệp khác). An invalid status is a valid response, so it is never retried. After the rejection popup, the car owner either closes it (the flow ends at `stop1`) or chooses another file, which loops back to `m1` (`d_rej`) and the next upload starts again at `a2`, the same as `d_fe` and `d_choice`.
 - Mermaid rendering note: the initial node is named `a_0start` on purpose. The swimlane layout finds loop-back edges with a depth-first search that visits nodes in alphabetical order of their ID, so the search must begin at the initial node. If it begins at another node (for example `a_close`), it reverses forward edges as well and the diagram is drawn upside down. When adding nodes, keep the initial node ID first in alphabetical order, and keep every retry or choose-another-file loop pointing back to a merge node (`m1`, `m3`).
 
-2. ## **Node trace**
+## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 | :---- | :---- | :---- | :---- |
@@ -162,7 +162,7 @@ swimlane-beta TB
 | BR-INV-01 | Invoice Authenticity Cross-Check Rule: After confirmation, invoice data is sent via API to the Electronic Invoice Portal for verification. An invoice is considered valid only if the tax code exists, details match, and the invoice status is not cancelled or replaced on the tax system. If the API call itself fails (no response, timeout, or server error), no validity result exists: the invoice is neither accepted nor rejected, it is not merged, the retry mechanism of BR-RET-03 applies, and once the automatic retries are used up the car owner is notified of the API error and can retry or close. If the Portal returns an invalid status, the invoice is rejected and not merged; the car owner can close the popup or choose another file to upload. | s5, e1, d_api, d3, s6, s7, s8, d_rej |
 | BR-RET-03 | Invoice Portal API Retry & Fallback Rule: When the verification API call to the Electronic Invoice Portal fails (no response within the 5-second timeout of one attempt, server error, or an unreadable response), the system automatically retries up to a maximum of 3 retries (maximum 4 attempts in total: the first attempt and 3 retries), with a 2-second delay between consecutive attempts, sending the same confirmed invoice info each time. The worst case wait for one submission is about 26 seconds (4 attempts of 5 seconds plus 3 waits of 2 seconds). During the retries the invoice is neither accepted nor rejected. If all 4 attempts fail, the system stops retrying, logs the error, shows the Error API popup ("Không kiểm tra được hóa đơn") and keeps the confirmed invoice info. The popup offers two choices: **Thử lại** sends the confirmed info again and starts a new cycle of up to 4 attempts; **Đóng** closes the popup without changing the maintenance history, and the car owner stays on the screen with the confirmed info. A response in which the Portal says the invoice is invalid, fake or unmatched is a successful API response, not an API failure, so it is never retried and goes to the invalid branch (d3). | d_api, s9, s8, d_retry, a_close |
 
-3. ## **Branches and acceptance tests**
+## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
 | :---- | :---- | :---- | :---- |
@@ -188,14 +188,14 @@ swimlane-beta TB
 | d_rej [choose another file] | Error validate BE popup is shown after the Portal returned an invalid status | Car owner chooses Chọn tệp khác | System closes the popup and returns the car owner to the upload step via m1 so the car owner can upload a new file; the next upload starts again at a2 |
 | d_rej [close] | Error validate BE popup is shown after the Portal returned an invalid status | Car owner chooses Đóng | System closes the popup without changing the maintenance history, discards the rejected file, the sheet returns to its Default state (upload tiles), and the flow ends at stop1 |
 
-4. ## **Object states used** ## 
+## 4. Object states used
 
 | Object | States in this diagram | Full state list (all diagrams) |
 | :---- | :---- | :---- |
 | Invoice File | Uploaded -> Stored -> Parsed -> Verified / Rejected (stays Parsed when the API call to the Portal fails, during the retries and after the retries are used up) | Uploaded, Stored, Parsed, Verified, Archived, Rejected |
 | Maintenance Timeline | Consolidated -> Pending Update -> Updated | Initial, Consolidated, Pending Update, Updated, Synced |
 
-5. ## **Screens touched**
+## 5. Screens touched
 
 | Actor action | Screen ID |
 | :---- | :---- |
@@ -221,7 +221,7 @@ swimlane-beta TB
 **Screen state note:** The OCR incomplete / manual entry state is shared by every case where extraction is incomplete (1 to 4 fields missing or invalid, or an unreadable file). Extracted values are pre-filled and missing fields are flagged; the confirm button stays disabled until all 4 fields are provided. The number of pre-filled fields varies with the extraction result, so no separate screen is needed per case. The Error API state is one popup shared by every case where the API call to the Electronic Invoice Portal fails; it shows Thử lại and Đóng after the retries are used up. The screen behind it keeps the confirmed info. The Loading API state is shared by the first attempt, the automatic retries and Thử lại: one continuous state until a result popup appears.
 ## 
 
-6. ## **Open questions** ## 
+## 6. Open questions
 
 | \# | Question | Blocking? | Default applied |
 | :---- | :---- | :---- | :---- |
@@ -240,7 +240,7 @@ swimlane-beta TB
 
 ## 
 
-7. ## **Verification log** ## 
+## 7. Verification log
 
 | Check | Result | By | Date |
 | :---- | :---- | :---- | :---- |
