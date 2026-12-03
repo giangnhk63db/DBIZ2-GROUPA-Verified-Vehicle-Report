@@ -24,7 +24,7 @@ flowchart LR
   S01_02["S-F01-02<br>Vehicle Profile"]
   S01_03["S-F01-03<br>Verified Minimum Mileage"]
   S01_05["S-F01-04<br>Maintenance History"]
-  S01_06["S-F01-06<br>Battery Health (SoH)"]
+  S01_06["S-F01-05<br>Battery Health (SoH)"]
 
   S02_01["S-F02-01<br>Market Price &<br>12-Week Trend"]
 
