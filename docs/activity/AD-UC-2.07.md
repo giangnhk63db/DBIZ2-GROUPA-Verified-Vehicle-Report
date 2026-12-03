@@ -13,7 +13,7 @@
 | Success end state | Each listing that passes all validations is handed to pricing as a cleaned listing |
 | Failure end state(s) | A listing that fails a validation is excluded from pricing |
 | FRs covered | `FR-02-04-BE` |
-| Business rules applied | [NEEDS CLARIFICATION: BR IDs for the 90-day rule, the 'Negotiable' rule and the duplicate rule] |
+| Business rules applied |  |
 | Version / status | v0.5 · Reviewed |
 | Author | [Nguyễn Hà Phương] |
 
