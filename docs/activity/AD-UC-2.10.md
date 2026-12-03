@@ -12,7 +12,7 @@
 | Success end state | Flow 1: the 12 weekly records of the vehicle are saved (a price, or INSUFFICIENT_DATA with the back-calculation flag); if the Car Owner is on screen "Giá thị trường", the success popup is shown. Flow 2: the screen "Giá thị trường" shows the latest price, the confidence level and the 12-week chart |
 | Failure end state(s) | Banner "Đang tính giá thị trường…" while the backfill is not finished; empty message when there is no price or fewer than 12 weekly prices; error popup when the data cannot be read |
 | FRs covered | `FR-02-07-BE`, `FR-02-07-INT`, `FR-02-08-INT`, `FR-02-08-BE`, `FR-02-09-FE`, `FR-02-09-BE`, `FR-02-10-FE`, `FR-02-10-BE` (and `FR-02-01-BE` for the mileage plausibility check of UC-2.03) |
-| Business rules applied | [NEEDS CLARIFICATION: BR IDs] |
+| Business rules applied | |
  status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
