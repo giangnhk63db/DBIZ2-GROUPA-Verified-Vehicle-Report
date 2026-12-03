@@ -8,6 +8,9 @@ One row per use case in the Use Case inventory. Every use case appears, even whe
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | Check verified mileage plausibility & Mileage plausible are missing in the feature list | W1 | Add features in feature list | Nguyễn Hương Giang | Done |
 | 2 | The \[No data\] guard has no counterpart in sequence Figure 16, which only has the alt “Any API gateway fails / All checks succeed”. Add a branch to the sequence?\] | Sequence Diagram | Add an alt for “portal answers without a record” to the sequence | Vũ Hương Ly | Done |
+| 3 | AD-UC-1.05 (file check, XML/OCR, review and manual entry, confirmation, 4 fields, BR-RET-03 retry, Error API popup) has no counterpart in sequence S-02 v2 | Sequence Diagram, W1, traceability | Redraw S-02 v3 from AD-UC-1.05 (S-2.01 to S-2.45); rewrite EARS and L3 of FR-01-05 to FR-01-07; renumber list of messages and traceability |  | Done |
+| 4 | The 4 fields sent to the Electronic Invoice Portal differ between documents (invoice symbol, 3 fields, 4 fields) | Context Diagram, glossary, W1 | Fix the 4 fields of AD-UC-1.05: seller tax code, invoice number, total amount, invoice date (flow-17, glossary, FR-01-06, FR-01-07) |  | Done |
+| 5 | AD-UC-1.06 relies on a background sync of charging sessions and a per-model configuration that no FR covers; FR-01-08 EARS has no cache, retry or minimum-session rule | W1 | Add FR-01-08-INT2 and FR-01-08-BE2, rewrite EARS of FR-01-08; update S-03 message list (S-3.01 to S-3.18) and traceability |  | In progress |
 
 2. **Use cases**
 
@@ -19,8 +22,8 @@ Rule used in this course: draw an activity diagram for every Must use case that 
 | UC-1.02 | View Vehicle Identification | F-01 | Must |  | Review | Pure read-only data retrieval flow. The system fetches data via VETC API and displays information directly on the screen without branching logic or complex exception handling.  |
 | UC-1.03 | View verified Minimum Mileage | F-01 | Must | AD-UC-1.03.md | Review |  |
 | UC-1.04 | View Maintenance & Repair History in Carpla Service | F-01 | Must |  | Review | The function focuses purely on fetching maintenance history data from the Carpla Service system and displaying it in a timeline format, without triggering decision branches or complex business errors  |
-| UC-1.05 | Upload External Maintenance & Repair Invoices  | F-01 | Must | AD-UC-1.05 | Review |  |
-| UC-1.06 | View Battery State of Health (SoH)  | F-01 | Must | AD-UC-1.06 | Review |  |
+| UC-1.05 | Upload External Maintenance & Repair Invoices  | F-01 | Should | AD-UC-1.05 | Review | Priority is Should (W1 FR-01-05), but the diagram is kept: the flow has several decisions, three lanes and an automatic retry. |
+| UC-1.06 | View Battery State of Health (SoH)  | F-01 | Could | AD-UC-1.06 | Review | Priority is Could (W1 FR-01-08), but the diagram is kept: the flow has a cache decision, three lanes and an automatic retry. |
 | UC-1.07 | Refresh Legal Status  | F-01 | Must | AD-UC-1.07 | Review |  |
 | UC-1.08 | View Inspection Status  | F-01 | Must |  | Review | Only involves a single display step; the complex retrieval logic is already covered by UC-1.07.  |
 | UC-1.09 | View Unpaid Traffic Fine Status  | F-01 | Must |  | Review | Only involves a single display step; the complex retrieval logic is already covered by UC-1.07.  |
@@ -50,10 +53,10 @@ Object state lists collected from all diagrams (copy into the data model in DBIZ
 | ----- | ----- |
 | Toll Transaction Data | Initial, Requested, Retrieved, Parsed, Calculated, Failed |
 | History View | Initial, Loading, Displayed, Error |
-| Invoice File | Uploaded, Stored, Parsed, Verified, Flagged, Archived, Rejected |
-| Maintenance Timeline | Initial, Pending Update, Updated, Synced |
+| Invoice File | Uploaded, Stored, Parsed, Verified, Archived, Rejected |
+| Maintenance Timeline | Initial, Consolidated, Pending Update, Updated, Synced |
 | Charging Data | Initial, Requested, Retrieved, Validated, Processed, Failed |
-| Battery Health Report | Initial, Computed, Displayed, Error |
+| Battery Health Report | Initial, Loading, Computed, Displayed, Empty, Error |
 | Weekly Price Record | API\_FAILED, INSUFFICIENT\_DATA, \[success state: name to be fixed in the data model\]  |
 | Vehicle report creating | Created, Not created |
 | Sale request submission | Created, Sending, Sent |
