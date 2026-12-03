@@ -196,7 +196,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | BR-ERR-01 | Partial data fault tolerance: show partial results when one query fails | AD-UC-1.07 |
 | BR-MIL-01 | Mileage plausibility threshold, 2,000 km per year | AD-UC-2.04 |
 | BR-PRI-01 | Marketplace requests contain only make and model; never VIN, plate or owner data | AD-UC-2.05 |
-| BR-RET-01 / 02 | Retry and fallback rules. BR-RET-01 means a VETC retry rule in AD-UC-1.03 and a marketplace retry rule in AD-UC-2.05; BR-RET-02 is the charging data retry rule | AD-UC-1.03, 1.06, 2.05 |
+| BR-RET-01 / 02 / 03 | Retry and fallback rules. BR-RET-01 means a VETC retry rule in AD-UC-1.03 and a marketplace retry rule in AD-UC-2.05; BR-RET-02 is the charging data retry rule; BR-RET-03 is the Electronic Invoice Portal retry rule. BR-RET-02 and BR-RET-03: 4 attempts (first attempt and 3 retries), 5 seconds per attempt, 2 seconds apart | AD-UC-1.03, 1.05, 1.06, 2.05 |
 | SR | Screen Rule: `SR-nnn`, numbered inside one Screen Spec; not unique across specs | Screen Spec |
 | Retry | The system tries an external call again; after the maximum retries the owner sees a popup with "Thử lại" and "Đóng" | BR-RET, Ui-conventions |
 | Timeout | An external system does not answer in time; for a portal it gives status "pending" or "No data" depending on the use case | FR-01-10, FR-03-02 |
