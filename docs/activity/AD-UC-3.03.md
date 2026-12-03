@@ -84,7 +84,6 @@ Reading notes:
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: when the portal answers that the vehicle has no fine, is that "Have data" (empty list) or "No data"?] | No | "Have data": the portal answered. "No data" only means no record or no response. |
-| 2 | [NEEDS CLARIFICATION: Function List gives FR-03-03 priority Should, while the activity index lists UC-3.03 as Must.] | No | Draw the diagram (index priority Must). Align one of the two files. |
 
 ## 7. Verification log
 
