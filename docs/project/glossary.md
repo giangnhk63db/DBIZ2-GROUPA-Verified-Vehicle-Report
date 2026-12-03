@@ -59,7 +59,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Vehicle Inspection Portal | Government portal that returns the inspection status; queried by license plate number and VIN| SyR-10, FR-01-10 |
 | Traffic Fine Lookup Portal | Government portal that returns the traffic fine status; queried by license plate number | SyR-11, FR-01-11 |
 | Secured Transaction Registry Portal | Government portal that returns the mortgage status; queried by VIN | SyR-12, FR-01-12 |
-| Electronic Invoice Lookup Portal | Government portal that confirms whether an invoice is authentic; queried by seller's tax code, invoice type, serial number, invoice number  | SyR-08, FR-01-07 |
+| Electronic Invoice Lookup Portal | Government portal that confirms whether an invoice is authentic; queried by seller tax code, invoice number, total amount and invoice date | SyR-08, FR-01-07 |
 | Lookup portals / the three portals/ government portal | The inspection, traffic fine and secured transaction portals | ADR-006, BR-REF-01 |
 | EV | Electric vehicle | SyR-05 |
 | EV charging stations | Partner and Tasco charging stations; read-only source of charging session data for the battery SoH | CVCA, W0 Table 4 |
@@ -129,7 +129,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | External invoice | A maintenance or repair invoice from outside Carpla Service, uploaded by the owner (PDF, XML or image) | UC-1.05, SyR-06 |
 | OCR | Optical Character Recognition: reading text from an invoice image or PDF | FR-01-06, BR-OCR-01 |
 | Parsing | Reading the fields from an XML invoice | FR-01-06 |
-| Invoice key fields | Seller tax code, invoice symbol, invoice number and total amount: what is sent to the portal to check authenticity | FR-01-06, CVCA |
+| Invoice key fields | Seller tax code, invoice number, total amount and invoice date: extracted or entered by the car owner, confirmed, then sent to the portal to check authenticity (BR-OCR-01, BR-INV-01) | FR-01-06, FR-01-07, AD-UC-1.05 |
 | Invoice authenticity | Result from the Electronic Invoice Lookup Portal; only valid invoices join the maintenance history (BR-INV-01) | FR-01-07 |
 | Manual verification | Owner checks and edits the scanned values when parsing fails or needs review | FR-01-06 |
 | Maintenance timeline | The maintenance history shown to the owner: official Carpla Service records plus valid external invoices | FR-01-04, Activity Index |
