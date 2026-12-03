@@ -17,8 +17,9 @@
 | Version / status | v0.3 · Reviewed |
 | Author | Nguyễn Hương Giang  |
 
-1. ## **Code**
+## 1. Code
 ```mermaid
+
 subgraph CO["Car Owner"]
 start@{ shape: sm-circ }
 m1{" "}
