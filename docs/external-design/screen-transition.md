@@ -96,11 +96,11 @@ flowchart TB
 
 ## Checks
 
-- Every screen in the Screen List appears: yes (11 of 11). The IDs skip S-F01-04, please confirm this is intended.
+- Every screen in the Screen List appears: yes (11 of 11).
 - Every screen reachable from an entry point: yes.
 - No dead ends: yes. Every screen has a "back" arrow or a forward arrow.
 - Usage-flow paths: every arrow of [usage-flow.md](usage-flow.md) has a path (table below).
-- Every use case with a human actor appears on a screen (table "Use case to screen").
+- Every use case with a human actor appears on a screen
 - Use cases triggered by the Weekly timer (UC-2.03 to UC-2.09) run in the background, have no screen and are not drawn.
 - Cross-actor link: when Carpla staff send a quote (S-F03-03), the car owner gets the entry point "Carpla staff sent quote" → S-F03-04.
 - The two actors share no screens, so one diagram per actor works. The car owner side has 9 screens, which is still readable on one diagram.
@@ -124,30 +124,3 @@ flowchart TB
 | Carpla Staff | UC-3.05 to UC-3.06 | Entry "Opens the sale request list in Carpla CRM" → S-F03-02 Sale Request List → S-F03-03 ("Xem xét / Xem") |
 | Carpla Staff | UC-3.06 to UC-3.07 | Same screen: S-F03-03 Sale Request Detail & Preliminary Quote |
 | Carpla Staff | UC-3.07 to UC-3.08 | S-F03-03 → S-F03-02 ("[quote sent] closes success popup"); the car owner then enters through "Carpla staff sent quote" → S-F03-04 |
-
-## Use case to screen
-
-| Use case | Actor | Screen |
-|---|---|---|
-| UC-1.01 Enter VIN to initialize Report | Car Owner | S-F01-01 |
-| UC-1.02 View Vehicle Identification | Car Owner | S-F01-02 |
-| UC-1.03 View Verified Minimum Mileage | Car Owner | S-F01-03 |
-| UC-1.04 View Maintenance & Repair History in Carpla Service | Car Owner | S-F01-05 |
-| UC-1.05 Upload External Maintenance & Repair Invoices | Car Owner | S-F01-05 |
-| UC-1.06 View Battery State of Health (SoH) | Car Owner | S-F01-06 |
-| UC-1.07 Refresh Legal Status | Car Owner | S-F01-02 |
-| UC-1.08 View Inspection Status | Car Owner | S-F01-02 |
-| UC-1.09 View Unpaid Traffic Fine Status | Car Owner | S-F01-02 |
-| UC-1.10 View Mortgage Status | Car Owner | S-F01-02 |
-| UC-2.01 View Market Price | Car Owner | S-F01-02, S-F02-01 |
-| UC-2.02 View 12-Week Price Trend Chart | Car Owner | S-F02-01 |
-| UC-2.03 to UC-2.09 (Weekly timer) | Weekly timer | No screen (background) |
-| UC-2.10 Backfill 12-Week Price History | Car Owner | S-F02-01 (data shown on the trend chart) |
-| UC-3.01 Enter Sale Request Information and Submit | Car Owner | S-F03-01 |
-| UC-3.02 Update Inspection Status | Car Owner | S-F03-01 |
-| UC-3.03 Update Unpaid Traffic Fine Status | Car Owner | S-F03-01 |
-| UC-3.04 Update Mortgage Status | Car Owner | S-F03-01 |
-| UC-3.05 Package and Forward Verified Vehicle Report to Carpla Staff | Car Owner | S-F03-01 (submit), then S-F03-02 for staff |
-| UC-3.06 Review Verified Vehicle Report | Carpla Staff | S-F03-02, S-F03-03 |
-| UC-3.07 Send Preliminary Quote to Car Owner | Carpla Staff | S-F03-03 |
-| UC-3.08 View Preliminary Quote | Car Owner | S-F03-04 |
