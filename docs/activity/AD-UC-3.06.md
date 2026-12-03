@@ -24,7 +24,7 @@ swimlane-beta TB
   subgraph CS["Carpla Staff"]
     start@{ shape: sm-circ }
     a1("Open the sale request list (S-F03-02)")
-    a2("See error popup and choose Retry or Close (FR-03-06-FE)")
+    a2("Display error popup and choose Retry or Close (FR-03-06-FE)")
     a3("Select a request from the list")
     a4("Evaluate the preliminary price from the report")
     stop1@{ shape: fr-circ }
