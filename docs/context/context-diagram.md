@@ -54,7 +54,7 @@ flowchart TB
    P -->|"Verified vehicle report & market price<br/>(identification & vehicle status)"| STAFF
    STAFF -->|"Preliminary quote"| P
 
-   P -->|"Seller tax code, invoice symbol,<br/>invoice number, total amount"| EINV
+   P -->|"Seller tax code, invoice number,<br/>total amount, invoice date"| EINV
    EINV -->|"Invoice authenticity result"| P
 
    P -->|"License plate"| FINE
