@@ -95,7 +95,7 @@ swimlane-beta TB
   m4 --> a3 --> stop1
 ```
 
-**Reading notes:**
+Reading notes:
 
 - File Upload & Validation: The car owner uploads an external invoice file (PDF, XML, or image), and the system validates its format and size before storing it; if invalid, the file is rejected with an error (screen 3), and the car owner either chooses another file, which returns to the upload step via `m1`, or closes the modal (`d_fe`, ends at `stop1`).
 - Extraction (XML vs OCR): The system detects the real file type. XML files are parsed directly from their tags (no OCR needed). PDF and image files go through text extraction or image preprocessing and OCR. In both cases the system extracts and normalizes four key fields: seller tax code, invoice number, total amount, and invoice date.
