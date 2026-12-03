@@ -1,4 +1,4 @@
-# Activity Diagram: AD-UC-3.05 Check mortgage status
+# Activity Diagram: AD-UC-3.04 Update mortgage status
 
 | Field | Value |
 | ----- | ----- |
