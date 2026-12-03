@@ -7,7 +7,7 @@
 | Feature | F-03 Sale Request |
 | Primary actor | Carpla Staff |
 | Lanes | Carpla Staff · Carpla CRM |
-| Inputs (L3-L5) | Context Diagram (Carpla Staff, Carpla CRM) · Use Case Diagram v3 · Sequence: S-10 v3 · W1 rows FR-03-06, FR-03-07 |
+| Inputs (L3-L5) | Context Diagram (Carpla Staff, Carpla CRM) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 rows FR-03-06, FR-03-07 |
 | Trigger | The staff member opens the sale request list in Carpla CRM |
 | Preconditions | The staff member is signed in to Carpla CRM. |
 | Success end state | The staff member has seen the declared information, the verified vehicle report and the market price of one request, and has formed a preliminary price. |
