@@ -115,15 +115,14 @@ Reading notes:
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: after the car owner taps Close on the error popup, does the sale request stay in the system and is the package forwarded later?] | No | The sale request stays Created; the package is not forwarded until the car owner retries. |
-| 2 | [NEEDS CLARIFICATION: the FR says "legal status updates have finished" but the sequence does not display a wait when one portal is slow.] | No | Wait until the three checks have ended (data or "Chưa xác minh"). |
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | To check | | |
+| Renders on mermaid.live | Pass | | |
 | Every decision has guards on all outgoing flows | Pass | | |
 | Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
 | Every FR of UC-3.05 appears in the diagram | Pass (FR-03-05) | | |
-| Lane names match the Context Diagram | To check | | |
+| Lane names match the Context Diagram | Pass | | |
