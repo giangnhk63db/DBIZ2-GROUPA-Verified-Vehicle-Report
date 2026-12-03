@@ -7,7 +7,7 @@
 | Feature | F-03 Sale Request |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram (Car Owner) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 row FR-03-01 |
+| Inputs (L3-L5) | Context Diagram (Car Owner) · Use Case Diagram v3 · Sequence: S-08 v3 · W1 row FR-03-01 |
 | Trigger | The car owner opens the sale request form S-F03-01 |
 | Preconditions | The car owner is signed in and the vehicle report exists for the car. |
 | Success end state | One `Sale request` in state `Created` exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started. |
