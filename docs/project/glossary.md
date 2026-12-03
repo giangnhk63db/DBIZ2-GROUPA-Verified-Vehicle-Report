@@ -191,7 +191,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | BR-FILE-01 | Invoice file format and size | AD-UC-1.05 |
 | BR-OCR-01 | OCR extraction and review | AD-UC-1.05 |
 | BR-INV-01 | Invoice authenticity cross-check | AD-UC-1.05 |
-| BR-SOH-01 to 05 | SoH rules: grade classification, minimum charging sessions, rounding, calculation frequency, success notification trigger | AD-UC-1.06 |
+| BR-SOH-01 to 06 | SoH rules: grade classification, minimum charging sessions, rounding, calculation frequency, success notification trigger, reference parameters (voltage window, new-battery reference, valid session) | AD-UC-1.06 |
 | BR-REF-01 | Query the three legal-status portals in parallel | AD-UC-1.07 |
 | BR-ERR-01 | Partial data fault tolerance: show partial results when one query fails | AD-UC-1.07 |
 | BR-MIL-01 | Mileage plausibility threshold, 2,000 km per year | AD-UC-2.04 |
