@@ -2,7 +2,7 @@
 
 One row per use case in the Use Case inventory. Every use case appears, even when it needs no diagram, so a reader can see that the decision was made on purpose.
 
-1. **Input checks**
+## 1. **Input checks**
 
 | \# | Finding | Source to fix | Action | Owner | Status |
 | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -12,7 +12,7 @@ One row per use case in the Use Case inventory. Every use case appears, even whe
 | 4 | The 4 fields sent to the Electronic Invoice Portal differ between documents (invoice symbol, 3 fields, 4 fields) | Context Diagram, glossary, W1 | Fix the 4 fields of AD-UC-1.05: seller tax code, invoice number, total amount, invoice date (flow-17, glossary, FR-01-06, FR-01-07) | Đinh Thu Thảo | Done |
 | 5 | AD-UC-1.06 relies on a background sync of charging sessions and a per-model configuration that no FR covers; FR-01-08 EARS has no cache, retry or minimum-session rule | W1 | Add FR-01-08-INT2 and FR-01-08-BE2, rewrite EARS of FR-01-08; update S-03 message list (S-3.01 to S-3.18) and traceability | Đinh Thu Thảo | Done |
 
-2. **Use cases**
+## 2. **Use cases**
 
 Rule used in this course: draw an activity diagram for every Must use case that has at least one decision, more than one lane, or a time trigger. A use case that is a single display step gets “not needed” and a one-line reason. A use case has at most one diagram, and one diagram never covers two use cases.
 
