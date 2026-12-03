@@ -1,30 +1,31 @@
-# Activity Diagram: AD-UC-3.01 Submit sale request
+# Activity Diagram: AD-UC-3.01 Submit Sale Request
 
 | Field | Value |
-| ----- | ----- |
+|---|---|
 | AD ID | AD-UC-3.01 |
-| Use case | UC-3.01 Submit sale request |
-| Feature | F-03 Sall Request & Preliminary Quote |
+| Use case | UC-3.01 Submit Sale Request |
+| Feature | F-03 Sale Request |
 | Primary actor | Car Owner |
-| Lanes | Car Owner · Tasco Mobility System |
-| Inputs (L3-L5) | Context Diagram · Use Case Diagram (UC-3) · Sequence: Submit Sale Request Sequence Diagram ( S-9.01, S-9.02) · W1 rows: FR-03-01 |
-| Trigger | The car owner opens the sale request form S-F01-02 |
-| Preconditions | Car Owner is signed in; the vehicle verified report was created for the VIN by UC-1.01 Enter VIN to initialize Report (FR-01-01) |
-| Success end state | One Sale request in state Created exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started |
-| Failure end state(s) | No sale request is created; the car owner sees why and can correct the input. |
-| FRs covered |FR-03-01 |
-| Business rules applied | none |
-| Version / status | v0.3 · Reviewed |
-| Author | Nguyễn Hương Giang  |
+| Lanes | Car Owner · TASCO Mobility System |
+| Inputs (L3-L5) | Context Diagram (Car Owner) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 row FR-03-01 |
+| Trigger | The car owner opens the sale request form S-F03-01 |
+| Preconditions | The car owner is signed in and the vehicle report exists for the car. |
+| Success end state | One `Sale request` in state `Created` exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started. |
+| Failure end state | No sale request is created; the car owner sees why and can correct the input. |
+| FRs covered | FR-03-01 (FR-03-02-FE for the updating banner) |
+| Business rules applied | Declared mileage must not be more than 20% below the verified minimum mileage (FR-03-01-BE2) |
+| Version / status | v1.0 · Review |
+| Author | (team member) |
 
-## 1. Code
+## 1. Diagram
+
+Notation follows the DBIZ2 activity profile. Rendered with `swimlane-beta`, which needs Mermaid 11.16 or later.
 
 ```mermaid
-
 swimlane-beta TB
   subgraph CO["Car Owner"]
     start@{ shape: sm-circ }
-    a1("Open the sale request form (S-F01-01)")
+    a1("Open the sale request form (S-F03-01)")
     m1{" "}
     a2("Enter current mileage, desired price and phone number")
     a3("Tap Submit")
@@ -32,71 +33,77 @@ swimlane-beta TB
   end
   subgraph SYS["TASCO Mobility System"]
     d1{"Input valid?"}
-    s1("Show inline error, keep Submit disabled (FR-03-01-FE)")
+    s1("Display inline error, keep Submit disabled (FR-03-01-FE)")
     s2("Compare declared mileage with verified minimum mileage (FR-03-01-BE2)")
     d2{"Declared mileage more than<br>20% below verified minimum?"}
-    s3("Show mileage error, send nothing (FR-03-01-BE2)")
+    s3("Display mileage error, send nothing (FR-03-01-BE2)")
     s4("Create sale request (FR-03-01-BE)")
-    s5("Start legal status update and packaging, UC-3.02 to UC-3.05 (FR-03-01-BE)")
+    o1["Sale request [Created]"]
+    s5("Display banner: updating legal status (FR-03-02-FE)")
+    s6("Start legal status update and packaging, UC-3.02 to UC-3.05 (FR-03-01-BE)")
   end
   start --> a1 --> m1 --> a2 --> d1
   d1 -->|"[no]"| s1 --> m1
   d1 -->|"[yes]"| a3 --> s2 --> d2
   d2 -->|"[yes]"| s3 --> m1
-  d2 -->|"[no]"| s4 --> s5 --> stop1
-
+  d2 -->|"[no]"| s4 --> o1 --> s5 --> s6 --> stop1
 ```
 
-2. ## **Node trace**
+Reading notes:
+
+- `m1` is a **merge** node. Both error branches return to the data entry through the merge, not directly to the action `a2`.
+- Valid input means: every field filled; mileage digits only; desired price digits only and greater than 0; phone number exactly 10 digits, no space.
+- The legal status update, the packaging and the forwarding are drawn in their own diagrams (AD-UC-3.02 to AD-UC-3.05). This diagram ends when they have been started.
+
+## 2. Node trace
 
 | Node | Kind | Text | Traces to |
-| ----- | ----- | ----- | ----- |
-| a1 | Action | Submit sale request with entering mileage, desired price and phone number | FR-03-01-FE |
-| s1 | Action | Receive sale request for the verified report | FR-03-01-BE |
-| d1 | Decision | Has the report been created for this VIN? | FR-03-01-BE |
-| s2 | Action | Create sale request | FR-03-01-BE |
-| s3 | Action | Notify car owner that the sale request is being processed | FR-03-01- FE |
-| s4 | Action | Reject request and return error | FR-03-01-BE |
+|---|---|---|---|
+| d1 | Decision | Input valid? | FR-03-01 (format rules) |
+| s1 | Action | Display inline error, keep Submit disabled | FR-03-01-FE |
+| s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2 |
+| d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2 |
+| s3 | Action | Display mileage error, send nothing | FR-03-01-BE2 |
+| s4 | Action | Create sale request | FR-03-01-BE |
+| o1 | Object node | Sale request [Created] | FR-03-01-BE (state value) |
+| s5 | Action | Display banner: updating legal status | FR-03-02-FE |
+| s6 | Action | Start legal status update and packaging | FR-03-01-BE |
 
-   ## 
-
-3. ## **Branches and Acceptance tests**
+## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
-| ----- | ----- | ----- | ----- |
-| d1 \[Yes\] | This owner has  created a verified report (created by UC-1.01) | Owner submits mileage, desired price VND, phone  | Sale request is created, owner is told it is being processed, flow ends at stop1 |
-| d1 \[No\] | This owner has not created a verified report  | Owner submits the same three values | Request is rejected, an error is returned, no sale request exists, flow ends at stop2 |
+|---|---|---|---|
+| d1 [no] | the phone number has 9 digits | the car owner enters it | an inline error is displayed, Submit stays disabled and nothing is sent |
+| d1 [yes] → d2 [yes] | the verified minimum mileage is 50.000 km | the car owner declares 39.000 km and taps Submit | no sale request is created and a mileage error is displayed |
+| d1 [yes] → d2 [no] | the verified minimum mileage is 50.000 km and all fields are valid | the car owner declares 45.500 km and taps Submit | one sale request in state Created exists and the updating banner is displayed |
 
-4. ## **Object states used**
+## 4. Object states used
 
-| Object | States in this diagram | Full state list (all diagrams) |
-| ----- | ----- | ----- |
-| Vehicle report creating | Created, Not created | Created, Not created |
+| Object | States that appear in this diagram | Full state list (all diagrams) |
+|---|---|---|
 | Sale request submission | Created | Created, Sending, Sent |
 
-5. ## **Screen touched**
-| **Actor action** | **Screen ID** |
+## 5. Screens touched
+
+| Car owner action | Screen ID |
 |---|---|
-| When the car owner clicks the fixed “Submit sale request” button at the bottom of the Verified Vehicle Report (S-F01-02). The selling form is pre-filled with information from the verified report and updated legal status. The owner only needs to enter the current mileage, desired selling price, and phone number, then click Submit. After submission, the screen displays a success confirmation. | S-F03-01 |
-6. ## **Open question**
+| Open the form, Enter data, Tap Submit | S-F03-01 |
+| Display the updating banner | S-F03-01 (updating state) |
 
-| \# | Question | Blocking? | Default applied |
-| ----- | ----- | ----- | ----- |
-| 1 | \[NEEDS CLARIFICATION: FR-03-01-BE is cited three times (s1, s2, s4) but W1 has only FR-03-01-FE for FR-03-01. Add an FR-03-01-BE row (size, hours)?\] | No | Add the row; integrator re-runs W2 cost |
-| 2 | \[NEEDS CLARIFICATION: The EARS of FR-03-01 says the system displays an error on rejection, but the only FE row describes the button, the form and the processing notification. Does FR-03-01-FE also cover the error display (s4)?\] | No | Yes, extend the FE description |
-| 4 | \[NEEDS CLARIFICATION: The phone number appears in the diagram and the use case list, but neither the EARS nor the FE description of FR-03-01 mentions it (only mileage and desired price). Add it?\] | No | Add to the FE description |
-| 5 | \[NEEDS CLARIFICATION: Are the three inputs validated (empty phone, non-numeric mileage)? No FR and no decision exist for invalid input\] | No | No validation in this release |
+## 6. Open questions
 
-7. ## **Verification**
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | [NEEDS CLARIFICATION: FR-03-01 says an error popup is displayed when the request "cannot be created", but sequence S-09 has no failure branch for "Create sale request".] | No | Not drawn. Only the forwarding failure is drawn (AD-UC-3.05). |
+| 2 | [NEEDS CLARIFICATION: after the mileage error, can the car owner edit and submit again?] | No | Yes: the form stays editable. |
+
+## 7. Verification log
 
 | Check | Result | By | Date |
-| ----- | ----- | ----- | ----- |
-| Renders on mermaid.live | Pass | \[owner\] | \[date\] |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass by reading: d1 has two guards that cover each other | Nguyễn Hương Giang | 2026-11-04 |
-| No action has two incoming flows (merge used instead) | Pass by reading | Nguyễn Hương Giang | 2026-11-04 |
-| Every fork has a join | Pass: no fork in this diagram | Claude draft | 2026-11-04 |
-| Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| Every FR of this use case appears in the diagram | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| AI critic prompt run, findings resolved or logged as open questions | Pass | Nguyễn Hương Giang | 2026-11-04 |
-
+|---|---|---|---|
+| Renders on mermaid.live | To check | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-3.01 appears in the diagram | Pass (FR-03-01) | | |
+| Lane names match the Context Diagram | To check | | |

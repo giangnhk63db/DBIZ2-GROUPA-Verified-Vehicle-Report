@@ -1,23 +1,23 @@
-# Activity Diagram: AD-UC-3.03 Update unpaid traffic fines
+# Activity Diagram: AD-UC-3.03 Update Unpaid Traffic Fine Status
 
 | Field | Value |
-| ----- | ----- |
-| AD ID | AD-UC-3.04 |
-| Use case | UC-3.04 Check unpaid traffic fines |
-| Feature | F-03 Sell Request & Preliminary Quote (W0 Table 2\) |
-| Primary actor | Car Owner · Traffic Fine Lookup Portal |
-| Lanes | Car Owner · Tasco Mobility System · Traffic Fine Lookup Portal |
-| Inputs (L3-L5) | Context Diagram · Use Case Diagram (Figure 7, Sell Request & Preliminary Quote) · Sequence: Figure 16 Submit Sale Request Sequence Diagram (S-9.05, S-9.06) · W1 rows: FR-03-02-BE, FR-03-01-FE · Referenced activity diagrams: AD-UC-3.01   |
-| Trigger | Car Owner submits a sale request (UC-3.01); the system re-checks legal status in real time (UC-3.02 includes this use case) |
-| Preconditions | A sale request is being submitted; the vehicle has a license plate and VIN on its verified report |
-| Success end state | Unpaid fines is returned and used in the report (stop1) |
-| Failure end state(s) | No record: “No data” is inserted in the report (stop2).  |
-| FRs covered | FR-03-02. L3 in W1: FR-03-02-BE only; trigger step FR-03-01-FE belongs to UC-3.01 |
-| Business rules applied | none |
-| Version / status | v0.3 · Reviewed |
-| Author | Nguyễn Hương Giang  |
+|---|---|
+| AD ID | AD-UC-3.03 |
+| Use case | UC-3.03 Update Unpaid Traffic Fine Status |
+| Feature | F-03 Sale Request |
+| Primary actor | TASCO Mobility System (triggered by UC-3.01) |
+| Lanes | TASCO Mobility System · Traffic Fine Lookup Portal |
+| Inputs (L3-L5) | Context Diagram (Traffic Fine Lookup Portal) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 rows FR-03-03 |
+| Trigger | A sale request has been created (UC-3.01). This check runs in parallel with UC-3.02 and UC-3.04. |
+| Preconditions | The sale request exists in state Created. |
+| Success end state | The verified report holds the unpaid traffic fines. |
+| Failure end state | The verified report holds the tag "Chưa xác minh" in the unpaid traffic fine status field; the flow continues. |
+| FRs covered | FR-03-03 |
+| Business rules applied | Each portal is retried at most 3 times. |
+| Version / status | v1.0 · Review |
+| Author | (team member) |
 
-1. ## **Code**
+## 1. Diagram
 
 ```mermaid
 swimlane-beta TB
@@ -41,52 +41,58 @@ swimlane-beta TB
   m1 --> stop1
 ```
 
+Reading notes:
 
-2. ## **Node trace**
+- `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1`, which covers both cases and takes the [no] branch.
+- "Have data" includes the case where the portal answers and the vehicle has fines. How a "no fines" answer is stored is an open question below.
+- The connector is the existing FR-01-11-INT. The updating banner is drawn in AD-UC-3.01.
+
+## 2. Node trace
 
 | Node | Kind | Text | Traces to |
-| ----- | ----- | ----- | ----- |
-| a1 | Action | Submit sale request | FR-03-01-FE |
-| s1 | Action | Query Unpaid fines | FR-03-02-BE |
-| v1 | Action | Look up Unpaid fines | FR-01-11-INT |
-| d1 | Decision | Unpaid fines status data available and API connection? | FR-03-02-BE |
-| s2 | Action | Return Unpaid fines and insert into report | FR-03-02-BE |
-| s3 | Action | Insert “No data” in report | FR-03-02-BE |
+|---|---|---|---|
+| s1 | Action | Query unpaid traffic fines, max 3 tries | FR-03-03-BE |
+| p1 | Action (external lane) | Return unpaid traffic fines | FR-03-03, FR-01-11-INT |
+| d1 | Decision | Portal returned data within 3 tries? | FR-03-03 |
+| s2 | Action | Insert unpaid traffic fines in the report | FR-03-03-BE |
+| o1 | Object node | Unpaid fines [Have data] | FR-03-03 (state value) |
+| s3 | Action | Insert tag "Chưa xác minh" | FR-03-03-BE |
+| o2 | Object node | Unpaid fines [No data] | FR-03-03 (state value) |
 
-3. ## **Branches and Acceptance tests**
+## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
-| ----- | ----- | ----- | ----- |
-| d1 \[Have data\] | Unpaid fines query is sent to the Traffic Fine Lookup Portal (v1) | Traffic Fine Lookup Portal returns the unpaid fines successfully | System returns the unpaid fines and insert into report (s2) and stops at stop1 |
-| d1 \[No data\] | Unpaid fines query is sent to the Traffic Fine Lookup Portal (v1) | Traffic Fine Lookup Portal answers but has no record for the vehicle or connection times out | System inserts “No data” in the report (s3) and stops at stop2 |
+|---|---|---|---|
+| d1 [yes] | the portal answers for the license plate | the sale request is created | the report displays the unpaid traffic fines |
+| d1 [no] | the portal has no record, or does not respond in 3 tries | the sale request is created | the report displays "Chưa xác minh" in the unpaid traffic fine field and the flow continues |
 
-4. ## **Object states used**
+## 4. Object states used
 
-| Object | States in this diagram | Full state list (all diagrams) |
-| ----- | ----- | ----- |
+| Object | States that appear in this diagram | Full state list (all diagrams) |
+|---|---|---|
 | Unpaid fines | Have data, No data | Have data, No data |
 
+## 5. Screens touched
 
-5. ## **Screen touched**
-N/A
+| Action | Screen ID |
+|---|---|
+| Result displayed as a legal badge while and after the update | S-F03-01 (updating state) |
+| Result displayed to staff | S-F03-03 (see AD-UC-3.06) |
 
-6. ## **Open question**
+## 6. Open questions
 
-| \# | Question | Blocking? | Default applied |
-| ----- | ----- | ----- | ----- |
-| 1 | \[NEEDS CLARIFICATION: FR-03-02 is shared by UC-3.02, 3.03, 3.04 and 3.05 and is a single L3 row (4 h). Split per lookup so each use case has its own 'n of n'?\] | No | Keep shared; count 1 of 1 for each use case |
-| 2 | \[NEEDS CLARIFICATION: Does “No data” mean 'no unpaid fines' or 'portal has no record for the plate'? They read differently in the report\] | Yes | Treat as 'portal has no record'; a clear plate returns a value, not No data |
+| # | Question | Blocking? | Default applied |
+|---|---|---|---|
+| 1 | [NEEDS CLARIFICATION: when the portal answers that the vehicle has no fine, is that "Have data" (empty list) or "No data"?] | No | "Have data": the portal answered. "No data" only means no record or no response. |
+| 2 | [NEEDS CLARIFICATION: Function List gives FR-03-03 priority Should, while the activity index lists UC-3.03 as Must.] | No | Draw the diagram (index priority Must). Align one of the two files. |
 
-7. ## **Verification**
+## 7. Verification log
 
 | Check | Result | By | Date |
-| ----- | ----- | ----- | ----- |
-| Renders on mermaid.live | Not run: no browser in this pass. Owner to paste section 1 into mermaid.live | Nguyễn Hương Giang | 2026-11-04 |
-| Every decision has guards on all outgoing flows, no overlap, no gap | Pass by reading: d1 has two guards that cover each other | Nguyễn Hương Giang | 2026-11-04 |
-| No action has two incoming flows (merge used instead) | Pass by reading | Nguyễn Hương Giang | 2026-11-04 |
-| Every fork has a join | Pass: no fork in this diagram | Nguyễn Hương Giang | 2026-11-04 |
-| Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| Every FR of this use case appears in the diagram | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass | Nguyễn Hương Giang | 2026-11-04 |
-| AI critic prompt run, findings resolved or logged as open questions | Pass | Nguyễn Hương Giang | 2026-11-04 |
-
+|---|---|---|---|
+| Renders on mermaid.live | To check | | |
+| Every decision has guards on all outgoing flows | Pass | | |
+| Every fork has a matching join | Pass (no fork) | | |
+| Every system action cites an FR | Pass | | |
+| Every FR of UC-3.03 appears in the diagram | Pass (FR-03-03) | | |
+| Lane names match the Context Diagram | To check | | |
