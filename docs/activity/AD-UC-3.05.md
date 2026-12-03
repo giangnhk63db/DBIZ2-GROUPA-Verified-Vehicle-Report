@@ -21,38 +21,43 @@
 
 ```mermaid
 swimlane-beta TB
-subgraph CO["Car Owner"]
-start@{ shape: sm-circ }
-e1("Submit sale request (AD-UC-3.01)")
-e2("Receive and display car price (FR-03-06)")
-stop1@{ shape: fr-circ }
-stop2@{ shape: fr-circ }
-end
-subgraph TMS["Tasco Mobility System"]
-s00("Update legal status data (AD-UC-3.03, AD-UC-3.04, AD-UC-3.05)")
-s1("Collect verified inspection & status, latest market price and car owner declared mileage, desired price and phone number (FR-03-03-BE)")
-d1{"Market price available?(FR-03-03-BE)"}
-s2("Package verified inspection & status, latest market price and car owner declared mileage, desired price and phone number (FR-03-03-BE)")
-s3("Package verified inspection & status and car owner declared information with price marked as unavailable (FR-03-03-BE)")
-m1{" "}
-d2{"Forward package to Carpla CRM (FR-03-03-BE)"}
-s4("Wait 5 seconds and add 1 to retry count (FR-03-03-BE)")
-s5("Keep sale request as not forwarded for later resending (FR-03-03-BE)")
-s6("Notify car owner that the sale request could not be forwarded (FR-03-06-FE)")
-end
-subgraph CRM["Carpla CRM"]
-c1("Receive packaged verified inspection & status, market price and car owner declared information (FR-03-04)")
-c2("Review, decide price and send to car owner (FR-03-04, FR-03-05)")
-end
-start --> e1 --> s00 --> s1 --> d1
-d1 -->|"Yes"| s2 --> m1
-d1 -->|"No"| s3 --> m1
-m1 --> d2
-d2 -->|"Forwarded"| c1 --> c2 --> e2 --> stop1
-d2 -->|"Forward failed and fewer than 3 retries made"| s4 --> m1
-d2 -->|"Forward failed and 3 retries made"| s5 --> s6 --> stop2
+  subgraph CO["Car Owner"]
+    a1("See success popup, request submitted (FR-03-05-FE)")
+    a2("Read error popup and choose Retry or Close (FR-03-05-FE)")
+    stop1@{ shape: fr-circ }
+    stop2@{ shape: fr-circ }
+  end
+  subgraph SYS["TASCO Mobility System"]
+    start@{ shape: sm-circ }
+    d1{"Latest market price exists?"}
+    s1("Mark the price as unavailable (FR-03-05-BE)")
+    m1{" "}
+    s2("Bundle owner name, mileage, desired price, phone number, verified report and market price (FR-03-05-BE)")
+    o1["Package [Forwarding]"]
+    m2{" "}
+    s3("Forward the package to Carpla CRM (FR-03-05-INT)")
+    d2{"Carpla CRM acknowledged?"}
+    o2["Package [Forwarded]"]
+    d3{"Tried 3 times?"}
+    s4("Wait 5 seconds (FR-03-05-INT)")
+    o3["Package [Unable to forward]"]
+    s5("Show error popup with Retry and Close (FR-03-05-FE)")
+    d4{"Retry or Close?"}
+  end
+  subgraph CRM["Carpla CRM"]
+    c1("Store the package in the sale request list, status 'Chờ báo giá' (FR-03-05-INT)")
+  end
+  start --> d1
+  d1 -->|"[no]"| s1 --> m1
+  d1 -->|"[yes]"| m1
+  m1 --> s2 --> o1 --> m2 --> s3 --> d2
+  d2 -->|"[yes]"| c1 --> o2 --> a1 --> stop1
+  d2 -->|"[no]"| d3
+  d3 -->|"[no]"| s4 --> m2
+  d3 -->|"[yes]"| o3 --> s5 --> a2 --> d4
+  d4 -->|"[Retry]"| m2
+  d4 -->|"[Close]"| stop2
 ```
-
 
 2. ## **Node trace** 
 
