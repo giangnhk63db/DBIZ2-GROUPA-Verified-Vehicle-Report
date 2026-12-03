@@ -3,37 +3,68 @@
 ## 1. Car owner
 
 ```mermaid
+---
+config:
+  layout: elk
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: NETWORK_SIMPLEX
+  flowchart:
+    nodeSpacing: 120
+    rankSpacing: 260
+    padding: 50
+---
 flowchart LR
-  entry(["Car owner signed in to Tasco Mobility"])
-  quote(["Carpla staff sent quote"])
+  entry(["Entry: Car owner signed in<br>to Tasco Mobility"])
+  entry_quote(["Entry: Carpla staff<br>sent quote"])
+
   S00_01["S-F00-01<br>Home"]
-  S01_01["S-F01-01<br>Create Vehicle Report (Enter VIN)"]
+
+  S01_01["S-F01-01<br>Create Vehicle Report<br>(Enter VIN)"]
   S01_02["S-F01-02<br>Vehicle Profile"]
   S01_03["S-F01-03<br>Verified Minimum Mileage"]
   S01_05["S-F01-05<br>Maintenance History"]
   S01_06["S-F01-06<br>Battery Health (SoH)"]
-  S02_01["S-F02-01<br>Market Price & 12-Week Trend"]
+
+  S02_01["S-F02-01<br>Market Price &<br>12-Week Trend"]
+
   S03_01["S-F03-01<br>Submit Sale Request"]
   S03_04["S-F03-04<br>View Preliminary Quote"]
+
   entry --> S00_01
-  S00_01 -->|"Create Verified Vehicle Report"| S01_01
-  S00_01 -->|"selects an existing vehicle"| S01_02
-  S01_01 -->|"[VIN accepted, profile created]"| S01_02
-  S01_01 -->|"back"| S00_01
-  S01_02 -->|"back"| S00_01
-  S01_02 -->|"View details (Minimum mileage)"| S01_03
-  S01_03 -->|"back"| S01_02
-  S01_02 -->|"View all (Maintenance and repair history)"| S01_05
-  S01_05 -->|"back"| S01_02
-  S01_02 -->|"View all (Battery health)"| S01_06
-  S01_06 -->|"back"| S01_02
-  S01_02 -->|"View trend"| S02_01
-  S02_01 -->|"back"| S01_02
-  S01_02 -->|"Submit sale request"| S03_01
-  S03_01 -->|"back"| S01_02
-  S03_01 -->|"[sale request saved] Submit"| S01_02
-  quote -->|"[quote sent]"| S03_04
-  S03_04 -->|"back"| S01_02
+
+  S00_01 -->|"clicks Create Verified<br>Vehicle Report"| S01_01
+  S00_01 -->|"selects an<br>existing vehicle"| S01_02
+  S01_01 -->|"[VIN accepted,<br>profile created]"| S01_02
+  S01_01 -.->|"back"| S00_01
+  S01_02 -.->|"back"| S00_01
+
+  S01_02 -->|"clicks View details<br>(Minimum mileage)"| S01_03
+  S01_03 -.->|"back"| S01_02
+
+  S01_02 -->|"clicks View all<br>(Maintenance and repair history)"| S01_05
+  S01_05 -->|"uploads invoice<br>[timeline updated]"| S01_05
+  S01_05 -.->|"back"| S01_02
+
+  S01_02 -->|"clicks View all<br>(Battery health)"| S01_06
+  S01_06 -.->|"back"| S01_02
+
+  S01_02 -->|"clicks Refresh<br>[legal status updated]"| S01_02
+
+  S01_02 -->|"clicks View trend"| S02_01
+  S02_01 -.->|"back"| S01_02
+
+  S01_02 -->|"clicks Submit<br>sale request"| S03_01
+  S03_01 -.->|"back"| S01_02
+  S03_01 -->|"enters current mileage, desired price,<br>phone number, clicks Submit<br>[sale request saved]"| S01_02
+
+  entry_quote -->|"[quote sent]"| S03_04
+  S03_04 -.->|"back"| S01_02
+
+  classDef screen fill:#f2c9c9,stroke:#8b1a10,stroke-width:2px,color:#000;
+  classDef entryNode fill:#fdf0b8,stroke:#c9a400,stroke-width:2px,color:#000;
+  class S00_01,S01_01,S01_02,S01_03,S01_05,S01_06,S02_01,S03_01,S03_04 screen;
+  class entry,entry_quote entryNode;
 ```
 
 Main task "submit a sale request": S-F00-01 → S-F01-02 → S-F03-01 → success state (returns to S-F01-02). Two screens from the Vehicle Profile.
@@ -45,14 +76,23 @@ In-screen actions (they stay on the same screen, so they are not drawn as arrows
 ## 2. Carpla staff
 
 ```mermaid
-flowchart LR
-  entry(["Opens the sale request list in Carpla CRM"])
+mermaid  
+flowchart TB
+  entry_staff(["Entry: Carpla staff opens the<br>sale request list in Carpla CRM"])
   S03_02["S-F03-02<br>Sale Request List"]
-  S03_03["S-F03-03<br>Sale Request Detail & Preliminary Quote"]
-  entry --> S03_02
-  S03_02 -->|"Xem xét / Xem on a request row"| S03_03
-  S03_03 -->|"back"| S03_02
-  S03_03 -->|"[quote sent] closes success popup"| S03_02
+  S03_03["S-F03-03<br>Sale Request Detail &<br>Preliminary Quote"]
+  exit_staff(["Exit: Carpla CRM"])
+
+  entry_staff -->|"opens the list"| S03_02
+  S03_02 -->|"clicks Xem xét / Xem<br>on a request row"| S03_03
+  S03_03 -.->|"back"| S03_02
+  S03_03 -->|"sends quote,<br>closes success popup"| S03_02
+  S03_02 -.->|"back"| exit_staff
+
+  classDef screen fill:#f2c9c9,stroke:#8b1a10,stroke-width:2px,color:#000;
+  classDef entryNode fill:#fdf0b8,stroke:#c9a400,stroke-width:2px,color:#000;
+  class S03_02,S03_03 screen;
+  class entry_staff,exit_staff entryNode;
 ```
 
 ## Checks
