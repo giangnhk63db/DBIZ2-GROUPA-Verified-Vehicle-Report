@@ -37,15 +37,13 @@ swimlane-beta TB
     d2{"Declared mileage more than<br>20% below verified minimum?"}
     s3("Show mileage error, send nothing (FR-03-01-BE2)")
     s4("Create sale request (FR-03-01-BE)")
-    o1["Sale request [Created]"]
-    s5("Show banner: updating legal status (FR-03-02-FE)")
-    s6("Start legal status update and packaging, UC-3.02 to UC-3.05 (FR-03-01-BE)")
+    s5("Start legal status update and packaging, UC-3.02 to UC-3.05 (FR-03-01-BE)")
   end
   start --> a1 --> m1 --> a2 --> d1
   d1 -->|"[no]"| s1 --> m1
   d1 -->|"[yes]"| a3 --> s2 --> d2
   d2 -->|"[yes]"| s3 --> m1
-  d2 -->|"[no]"| s4 --> o1 --> s5 --> s6 --> stop1
+  d2 -->|"[no]"| s4 --> s5 --> stop1
 
 ```
 
