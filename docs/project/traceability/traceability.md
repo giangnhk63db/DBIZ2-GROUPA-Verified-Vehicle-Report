@@ -5,8 +5,8 @@
 | 01 - Vehicle Report | flow-02 | UC-1.01 | S-1.01 → S-1.04 |  |
 | 01 - Vehicle Report | flow-12, flow-05 | UC-1.02 | S-1.05 → S-1.08 |  |
 | 01 - Vehicle Report | flow-12, flow-05 | UC-1.03 | S-1.09 → S-1.12 |  |
-| 02 - Maintenance & Repair History and Upload External Invoice | flow-13, flow-05 | UC-1.04 | S-2.01 → S-2.04 |  |
-| 02 - Maintenance & Repair History and Upload External Invoice | flow-03, flow-17, flow-18, flow-05 | UC-1.05 | S-2.05 → S-2.11 |  |
+| 02 - Maintenance & Repair History and Upload External Invoice | flow-13, flow-05 | UC-1.04 | S-2.01 → S-2.11 |  |
+| 02 - Maintenance & Repair History and Upload External Invoice | flow-03, flow-17, flow-18, flow-05 | UC-1.05 | S-2.12 → S-2.45 |  |
 | 03 - View Battery State of Health | flow-14, flow-05 | UC-1.06 | S-3.01 → S-3.05 |  |
 | 04 - Refresh Legal Status | flow-04, flow-05 | UC-1.07 | S-4.01, S-4.08, S-4.09 |  |
 | 04 - Refresh Legal Status | flow-23, flow-24 | UC-1.08 | S-4.02 → S-4.03 |  |
