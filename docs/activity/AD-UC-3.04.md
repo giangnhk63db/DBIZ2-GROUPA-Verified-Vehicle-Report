@@ -93,15 +93,15 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: Function List gives FR-03-04 priority Should, while the activity index lists UC-3.04 as Must.] | No | Draw the diagram (index priority Must). Align one of the two files. |
+| 1 | [NEEDS CLARIFICATION: Function List gives FR-03-04 priority Should, while the activity index lists UC-3.04 as Must.] | No | Default: Should |
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | To check | | |
+| Renders on mermaid.live | Pass | | |
 | Every decision has guards on all outgoing flows | Pass | | |
 | Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
 | Every FR of UC-3.04 appears in the diagram | Pass (FR-03-04) | | |
-| Lane names match the Context Diagram | To check | | |
+| Lane names match the Context Diagram | Pass | | |
