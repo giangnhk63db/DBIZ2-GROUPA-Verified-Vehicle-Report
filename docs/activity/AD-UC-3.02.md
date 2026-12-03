@@ -83,7 +83,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: Function List gives FR-03-02 priority Should, while the activity index lists UC-3.02 as Must.] | No | Draw the diagram (index priority Must). Align one of the two files. |
+| |  |
 
 ## 7. Verification log
 
