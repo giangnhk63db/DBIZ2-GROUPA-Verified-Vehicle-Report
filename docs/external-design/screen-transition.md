@@ -111,9 +111,9 @@ flowchart TB
 |---|---|---|
 | Car Owner | UC-1.01 to UC-1.02 | S-F01-01 Create Vehicle Report → S-F01-02 Vehicle Profile ("[VIN accepted, profile created]") |
 | Car Owner | UC-1.02 to UC-1.03 | S-F01-02 → S-F01-03 Verified Minimum Mileage ("View details") |
-| Car Owner | UC-1.02 to UC-1.04 | S-F01-02 → S-F01-05 Maintenance History ("View all") |
-| Car Owner | UC-1.04 to UC-1.05 | Same screen: S-F01-05 (uploads invoice → [timeline updated]) |
-| Car Owner | UC-1.02 to UC-1.06 | S-F01-02 → S-F01-06 Battery Health (SoH) ("View all") |
+| Car Owner | UC-1.02 to UC-1.04 | S-F01-02 → S-F01-04 Maintenance History ("View all") |
+| Car Owner | UC-1.04 to UC-1.05 | Same screen: S-F01-04 (uploads invoice → [timeline updated]) |
+| Car Owner | UC-1.02 to UC-1.06 | S-F01-02 → S-F01-05 Battery Health (SoH) ("View all") |
 | Car Owner | UC-1.02 to UC-1.07 | Same screen: S-F01-02 (Refresh → [legal status updated]) |
 | Car Owner | UC-1.07 to UC-1.08 / UC-1.09 / UC-1.10 | Same screen: S-F01-02 (inspection, unpaid fine and mortgage status are shown in the legal status section) |
 | Car Owner | UC-1.02 to UC-2.01 | Same screen: S-F01-02 (market price summary) |
