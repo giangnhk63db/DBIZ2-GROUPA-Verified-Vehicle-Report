@@ -54,7 +54,7 @@ usecase-beta
 
     CarplaStaff -- UC06
     CarplaStaff -- UC07
-    UC08 -- TASCOSystem
+    UC07 -- TASCOSystem
 ```
 
 The full use case inventory, with features and login rules, is W0 Table 1 in
