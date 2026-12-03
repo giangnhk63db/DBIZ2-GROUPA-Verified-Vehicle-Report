@@ -21,33 +21,33 @@
 
 ```mermaid
 
+```mermaid
 swimlane-beta TB
-subgraph CO["Car Owner"]
-start@{ shape: sm-circ }
-m1{" "}
-a0("Enter current mileage, desired price and phone number (FR-03-01-FE)")
-a1("Select Submit sale request (FR-03-01-FE)")
-d3{"Retry or Close in the error popup? (FR-03-01-FE)"}
-end
-subgraph TMS["Tasco Mobility System"]
-d0{"Do the three inputs pass validation? (FR-03-01-FE)"}
-s0("Show inline error under each invalid field and keep Submit inactive (FR-03-01-FE)")
-m2{" "}
-s1("Receive sale request for the verified report (FR-03-01-BE)")
-d1{"Has the report been created for this VIN? (FR-03-01-BE)"}
-s2("Create sale request (FR-03-01-BE)")
-s3("Show loading state: re-check banner, legal badges as dash, Submit shows sending label (FR-03-01-FE)")
-s4("Reject request and show error popup with Retry and Close (FR-03-01-BE, FR-03-01-FE)")
-stop1@{ shape: fr-circ }
-stop2@{ shape: fr-circ }
-end
-start --> m1 --> a0 --> d0
-d0 -->|"Not pass"| s0 --> m1
-d0 -->|"Pass"| a1 --> m2 --> s1 --> d1
-d1 -->|"Yes"| s2 --> s3 --> stop1
-d1 -->|"No"| s4 --> d3
-d3 -->|"Retry"| m2
-d3 -->|"Close"| stop2
+  subgraph CO["Car Owner"]
+    start@{ shape: sm-circ }
+    a1("Open the sale request form (S-F03-01)")
+    m1{" "}
+    a2("Enter current mileage, desired price and phone number")
+    a3("Tap Submit")
+    stop1@{ shape: fr-circ }
+  end
+  subgraph SYS["TASCO Mobility System"]
+    d1{"Input valid?"}
+    s1("Show inline error, keep Submit disabled (FR-03-01-FE)")
+    s2("Compare declared mileage with verified minimum mileage (FR-03-01-BE2)")
+    d2{"Declared mileage more than<br>20% below verified minimum?"}
+    s3("Show mileage error, send nothing (FR-03-01-BE2)")
+    s4("Create sale request (FR-03-01-BE)")
+    o1["Sale request [Created]"]
+    s5("Show banner: updating legal status (FR-03-02-FE)")
+    s6("Start legal status update and packaging, UC-3.02 to UC-3.05 (FR-03-01-BE)")
+  end
+  start --> a1 --> m1 --> a2 --> d1
+  d1 -->|"[no]"| s1 --> m1
+  d1 -->|"[yes]"| a3 --> s2 --> d2
+  d2 -->|"[yes]"| s3 --> m1
+  d2 -->|"[no]"| s4 --> o1 --> s5 --> s6 --> stop1
+
 
 ```
 
