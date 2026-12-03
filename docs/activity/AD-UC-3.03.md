@@ -2,9 +2,9 @@
 
 | Field | Value |
 | ----- | ----- |
-| AD ID | AD-UC-3.03 |
-| Use case | UC-3.03 Check inspection status |
-| Feature | F-03 Sell Request & Preliminary Quote |
+| AD ID | AD-UC-3.02 |
+| Use case | UC-3.02 Update inspection status |
+| Feature | F-03 Sale Request & Preliminary Quote |
 | Primary actor | Car Owner · Vehicle Inspection Portal |
 | Lanes | Car Owner · Tasco Mobility System · Vehicle Inspection Portal |
 | Inputs (L3-L5) | Context Diagram · Use Case Diagram ( Sell Request & Preliminary Quote) · Sequence Diagram (S-9.03, S-9.04)  · W1 rows: FR-03-02-BE, FR-03-01-FE  · Referenced activity diagrams: AD-UC-3.01 |
