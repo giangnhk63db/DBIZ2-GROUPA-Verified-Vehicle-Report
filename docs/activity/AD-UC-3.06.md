@@ -33,25 +33,25 @@ swimlane-beta TB
   subgraph CRM["Carpla CRM"]
     m1{" "}
     d1{"List loaded within 3 tries?<br>(FR-03-06-BE)"}
-    c2("Display error popup with Retry and Close (FR-03-06-FE)")
+    c1("Display error popup with Retry and Close (FR-03-06-FE)")
     d2{"Retry or Close?"}
     d3{"Any sale request exist?"}
-    c3("Display empty message (FR-03-06-FE)")
-    c4("Display the list, newest first, with owner name, VIN, model, desired price and status (FR-03-06-FE)")
+    c2("Display empty message (FR-03-06-FE)")
+    c3("Display the list, newest first, with owner name, VIN, model, desired price and status (FR-03-06-FE)")
     d4{"All fields present and verified?<br>(FR-03-07-BE)"}
-    c6("Display missing fields as 'Chưa xác minh' with a banner (FR-03-07-FE)")
-    c7("Display the report with complete fields (FR-03-07-FE)")
+    c4("Display missing fields as 'Chưa xác minh' with a banner (FR-03-07-FE)")
+    c5("Display the report with complete fields (FR-03-07-FE)")
     m2{" "}
   end
   start --> a1 --> m1 --> d1
-  d1 -->|"[no]"| c2 --> a2 --> d2
+  d1 -->|"[no]"| c1 --> a2 --> d2
   d2 -->|"[Retry]"| m1
   d2 -->|"[Close]"| stop2
   d1 -->|"[yes]"| d3
-  d3 -->|"[no]"| c3 --> stop2
-  d3 -->|"[yes]"| c4 --> a3 --> d4
-  d4 -->|"[no]"| c6 --> m2
-  d4 -->|"[yes]"| c7 --> m2
+  d3 -->|"[no]"| c2 --> stop2
+  d3 -->|"[yes]"| c3 --> a3 --> d4
+  d4 -->|"[no]"| c4 --> m2
+  d4 -->|"[yes]"| c5 --> m2
   m2 --> a4 --> stop1
 ```
 
@@ -66,14 +66,14 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | d1 | Decision | List loaded within 3 tries? | FR-03-06, FR-03-06-BE |
-| c2 | Action | Display error popup with Retry and Close | FR-03-06-FE |
+| c1 | Action | Display error popup with Retry and Close | FR-03-06-FE |
 | d2 | Decision | Retry or Close? | FR-03-06-FE |
 | d3 | Decision | Any sale request exist? | FR-03-06 |
-| c3 | Action | Display empty message | FR-03-06-FE |
-| c4 | Action | Display the list, newest first | FR-03-06-FE |
+| c2 | Action | Display empty message | FR-03-06-FE |
+| c3 | Action | Display the list, newest first | FR-03-06-FE |
 | d4 | Decision | All fields present and verified? | FR-03-07, FR-03-07-BE |
-| c6 | Action | Display missing fields as "Chưa xác minh" | FR-03-07-FE |
-| c7 | Action | Display the report with complete fields | FR-03-07-FE |
+| c4 | Action | Display missing fields as "Chưa xác minh" | FR-03-07-FE |
+| c5 | Action | Display the report with complete fields | FR-03-07-FE |
 
 ## 3. Branches and acceptance tests
 
@@ -103,8 +103,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: sequence S-09 has no branch for an empty list or a list loading error, but FR-03-06 does.] | No | Drawn as in FR-03-06. Add the two branches to S-09. |
-| 2 | [NEEDS CLARIFICATION: sequence S-09 displays "Chưa xác minh" only for missing fields; the "package complete" branch of FR-03-07 is not drawn.] | No | Drawn as in FR-03-07. |
+|  |  |  |  |
 
 ## 7. Verification log
 
