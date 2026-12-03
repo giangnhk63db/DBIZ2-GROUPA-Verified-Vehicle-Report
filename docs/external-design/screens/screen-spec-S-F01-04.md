@@ -1,19 +1,19 @@
-# Screen Spec: SF-F01-04 Maintenance & Repair History
+# Screen Spec: S-F01-04 Maintenance & Repair History
 
 ## 1. Purpose
 
 | Field | Value |
 | --- | --- |
-| Screen ID | SF-F01-04 |
+| Screen ID | S-F01-04 |
 | Screen name | Maintenance & Repair History (Vietnamese UI title in Top bar: "Bảo dưỡng và sửa chữa"). Includes the Upload invoice sheet (bottom sheet), its result popups and the camera steps |
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.05 |
 | Linked requirements | FR-01-04, FR-01-05, FR-01-06, FR-01-07 (FE, INT, BE), see section 7 |
-| Mockup images | `img/SF-F01-04-default.png`, `img/img-numbered/SF-F01-04-default-numbered.png`, state images of the main screen (PNG), the Upload invoice sheet, its popups and the camera steps (section 2) |
+| Mockup images | `img/S-F01-04-default.png`, `img/img-numbered/S-F01-04-default-numbered.png`, state images of the main screen (PNG), the Upload invoice sheet, its popups and the camera steps (section 2) |
 | Frame width | 360 px |
-| Figma frame | [Vehicle Identification & Status \- SF-F01-04 ](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&p=f&t=jIrF9erJRZuQXgpQ-0) |
+| Figma frame | [Vehicle Identification & Status \- S-F01-04 ](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&p=f&t=jIrF9erJRZuQXgpQ-0) |
 | Status | Reviewed |
 
 **Shown when:** the car owner taps "Xem tất cả" in the section "Bảo dưỡng và sửa chữa" of S-F01-02 Vehicle Profile.
@@ -24,7 +24,7 @@
 
 Default screen, without numbers:
 
-![SF-F01-04](img/SF-F01-04-default.png)
+![S-F01-04](img/S-F01-04-default.png)
 
 Screens with numbered elements, one per state.
 
@@ -32,44 +32,44 @@ Main screen (numbers of section 3.1):
 
 | Default, numbered | Empty, numbered | Loading, numbered | Error API, numbered | Success, numbered |
 | --- | --- | --- | --- | --- |
-| ![SF-F01-04-default-numbered](img/img-numbered/SF-F01-04-default-numbered.png) | ![SF-F01-04-empty-numbered](img/img-numbered/SF-F01-04-empty-numbered.png) | ![SF-F01-04-loading-numbered](img/img-numbered/SF-F01-04-loading-numbered.png) | ![SF-F01-04-error-API-numbered](img/img-numbered/SF-F01-04-error-API-numbered.png) | ![SF-F01-04-success-numbered](img/img-numbered/SF-F01-04-success-numbered.png) |
+| ![S-F01-04-default-numbered](img/img-numbered/S-F01-04-default-numbered.png) | ![S-F01-04-empty-numbered](img/img-numbered/S-F01-04-empty-numbered.png) | ![S-F01-04-loading-numbered](img/img-numbered/S-F01-04-loading-numbered.png) | ![S-F01-04-error-API-numbered](img/img-numbered/S-F01-04-error-API-numbered.png) | ![S-F01-04-success-numbered](img/img-numbered/S-F01-04-success-numbered.png) |
 
 Upload invoice sheet (numbers of section 3.2):
 
 | Upload Invoice Sheet Default, numbered | Upload Invoice Sheet Loading, numbered | Upload Invoice Sheet Error validate FE, numbered | Upload Invoice Sheet OCR incomplete, numbered | Review Invoice Sheet, numbered |
 | --- | --- | --- | --- | --- |
-| ![SF-F01-04-modal-default-numbered](img/img-numbered/SF-F01-04-modal-default-numbered.png) | ![SF-F01-04-modal-loading-numbered](img/img-numbered/SF-F01-04-modal-loading-numbered.png) | ![SF-F01-04-modal-error-validate-FE-numbered](img/img-numbered/SF-F01-04-modal-error-validate-FE-numbered.png) | ![SF-F01-04-modal-ocr-incomplete-numbered](img/img-numbered/SF-F01-04-modal-ocr-incomplete-numbered.png) | ![SF-F01-04-modal-review-numbered](img/img-numbered/SF-F01-04-modal-review-numbered.png) |
+| ![S-F01-04-modal-default-numbered](img/img-numbered/S-F01-04-modal-default-numbered.png) | ![S-F01-04-modal-loading-numbered](img/img-numbered/S-F01-04-modal-loading-numbered.png) | ![S-F01-04-modal-error-validate-FE-numbered](img/img-numbered/S-F01-04-modal-error-validate-FE-numbered.png) | ![S-F01-04-modal-ocr-incomplete-numbered](img/img-numbered/S-F01-04-modal-ocr-incomplete-numbered.png) | ![S-F01-04-modal-review-numbered](img/img-numbered/S-F01-04-modal-review-numbered.png) |
 
 Upload invoice sheet while the confirmed information is checked with the Electronic Invoice Portal (numbers of section 3.2):
 
 | Upload Invoice Sheet Loading API, numbered |
 | --- |
-| ![SF-F01-04-modal-loading-API-numbered](img/img-numbered/SF-F01-04-modal-loading-API-numbered.png) |
+| ![S-F01-04-modal-loading-API-numbered](img/img-numbered/S-F01-04-modal-loading-API-numbered.png) |
 
 Result popups of the sheet and camera steps (numbers of section 3.2):
 
 | Upload Invoice Sheet Error validate BE, numbered | Upload Invoice Sheet Error API, numbered | Upload Invoice Sheet Success, numbered | Camera, numbered | Camera preview, numbered |
 | --- | --- | --- | --- | --- |
-| ![SF-F01-04-modal-error-validate-BE-numbered](img/img-numbered/SF-F01-04-modal-error-validate-BE-numbered.png) | ![SF-F01-04-modal-error-API-numbered](img/img-numbered/SF-F01-04-modal-error-API-numbered.png) | ![SF-F01-04-modal-success-numbered](img/img-numbered/SF-F01-04-modal-success-numbered.png) | ![SF-F01-04-modal-camera-numbered](img/img-numbered/SF-F01-04-modal-camera-numbered.png) | ![SF-F01-04-modal-camerapreview-numbered](img/img-numbered/SF-F01-04-modal-camerapreview-numbered.png) |
+| ![S-F01-04-modal-error-validate-BE-numbered](img/img-numbered/S-F01-04-modal-error-validate-BE-numbered.png) | ![S-F01-04-modal-error-API-numbered](img/img-numbered/S-F01-04-modal-error-API-numbered.png) | ![S-F01-04-modal-success-numbered](img/img-numbered/S-F01-04-modal-success-numbered.png) | ![S-F01-04-modal-camera-numbered](img/img-numbered/S-F01-04-modal-camera-numbered.png) | ![S-F01-04-modal-camerapreview-numbered](img/img-numbered/S-F01-04-modal-camerapreview-numbered.png) |
 
 | Group | State | Image |
 | --- | --- | --- |
-| Main screen | Default | `img/SF-F01-04-default.png` |
-| Main screen | Empty | `img/SF-F01-04-empty.png` |
-| Main screen | Loading | `img/SF-F01-04-loading.png` |
-| Main screen | Error API | `img/SF-F01-04-error-API.png` |
-| Main screen | Success | `img/SF-F01-04-success.png` |
-| Upload invoice sheet | Default | `img/SF-F01-04-modal-default.png` |
-| Upload invoice sheet | Loading | `img/SF-F01-04-modal-loading.png` |
-| Upload invoice sheet | Error validate FE | `img/SF-F01-04-modal-error-validate-FE.png` |
-| Upload invoice sheet | OCR incomplete | `img/SF-F01-04-modal-ocr-incomplete.png` |
-| Upload invoice sheet | Review | `img/SF-F01-04-modal-review.png` |
-| Upload invoice sheet | Loading API | `img/SF-F01-04-modal-loading-API.png` |
-| Upload invoice sheet | Error validate BE (popup) | `img/SF-F01-04-modal-error-validate-BE.png` |
-| Upload invoice sheet | Error API (popup) | `img/SF-F01-04-modal-error-API.png` |
-| Upload invoice sheet | Success (popup) | `img/SF-F01-04-modal-success.png` |
-| Camera steps | Camera | `img/SF-F01-04-modal-camera.png` |
-| Camera steps | Camera preview | `img/SF-F01-04-modal-camerapreview.png` |
+| Main screen | Default | `img/S-F01-04-default.png` |
+| Main screen | Empty | `img/S-F01-04-empty.png` |
+| Main screen | Loading | `img/S-F01-04-loading.png` |
+| Main screen | Error API | `img/S-F01-04-error-API.png` |
+| Main screen | Success | `img/S-F01-04-success.png` |
+| Upload invoice sheet | Default | `img/S-F01-04-modal-default.png` |
+| Upload invoice sheet | Loading | `img/S-F01-04-modal-loading.png` |
+| Upload invoice sheet | Error validate FE | `img/S-F01-04-modal-error-validate-FE.png` |
+| Upload invoice sheet | OCR incomplete | `img/S-F01-04-modal-ocr-incomplete.png` |
+| Upload invoice sheet | Review | `img/S-F01-04-modal-review.png` |
+| Upload invoice sheet | Loading API | `img/S-F01-04-modal-loading-API.png` |
+| Upload invoice sheet | Error validate BE (popup) | `img/S-F01-04-modal-error-validate-BE.png` |
+| Upload invoice sheet | Error API (popup) | `img/S-F01-04-modal-error-API.png` |
+| Upload invoice sheet | Success (popup) | `img/S-F01-04-modal-success.png` |
+| Camera steps | Camera | `img/S-F01-04-modal-camera.png` |
+| Camera steps | Camera preview | `img/S-F01-04-modal-camerapreview.png` |
 
 Each number is the # of the element inventory in section 3. The main screen and the Upload invoice sheet are separate mockups, so their numbers are two different sequences: the main screen uses 1 to 19 elements (section 3.1); the Upload invoice sheet, its popups and the camera steps use 1 to 39 elements (section 3.2). Always read a number together with the element name, for example Upload button (13) on the main screen and Primary action button (13) in the sheet.
 
@@ -282,7 +282,7 @@ This screen has no form on the main screen, so the main screen has no Error vali
 | \# | Question | Blocking? | Status |
 | ----- | ----- | ----- | ----- |
 | 1 | [NEEDS CLARIFICATION: The fetch from Carpla Service (FR-01-04-BE) has no timeout or retry rule of its own (BR-RET-01 is VETC, BR-RET-02 is charging stations). The call to the Electronic Invoice Portal is now covered by BR-RET-03 in AD-UC-1.05.] | No | Open. Default: Same as BR-RET-02, 3 retries after the first attempt, 4 attempts, 2 seconds apart (SR-006). Portal call: BR-RET-03 (SR-014). |
-| 2 | [NEEDS CLARIFICATION: The Camera step and the Camera preview step are not in the Screen List or the Modals table.] | No | Open. Default: They are steps of the Upload invoice sheet inside SF-F01-04. The behaviour when the camera permission is denied is not drawn. |
+| 2 | [NEEDS CLARIFICATION: The Camera step and the Camera preview step are not in the Screen List or the Modals table.] | No | Open. Default: They are steps of the Upload invoice sheet inside S-F01-04. The behaviour when the camera permission is denied is not drawn. |
 | 3 | [NEEDS CLARIFICATION: The Success state card shows a Record title ("Sửa chữa hệ thống điều hòa") and a garage name ("Garage Minh Phát"), but the flow only extracts and confirms four fields (tax code, invoice number, total amount, date).] | No | Open. Default: Taken from the Portal response (seller name, description); fallback title "Hóa đơn bảo dưỡng ngoài". No screen change. Integration team to confirm the Portal returns both values. |
 
 ## Completion checklist
