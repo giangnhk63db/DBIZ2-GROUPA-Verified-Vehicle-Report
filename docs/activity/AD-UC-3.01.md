@@ -92,7 +92,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: FR-03-01 says an error popup is displayed when the request "cannot be created", but sequence S-09 has no failure branch for "Create sale request".] | No | Not drawn. Only the forwarding failure is drawn (AD-UC-3.05). |
+| 1 | [NEEDS CLARIFICATION: FR-03-01 says an error popup is displayed when the request "cannot be created", but sequence S-08 has no failure branch for "Create sale request".] | No | Not drawn. Only the forwarding failure is drawn (AD-UC-3.05). |
 | 2 | [NEEDS CLARIFICATION: after the mileage error, can the car owner edit and submit again?] | No | Yes: the form stays editable. |
 
 ## 7. Verification log
