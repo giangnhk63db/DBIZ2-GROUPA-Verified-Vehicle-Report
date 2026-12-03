@@ -7,7 +7,7 @@
 | Feature | F-03 Sale Request |
 | Primary actor | TASCO Mobility System (triggered by UC-3.01) |
 | Lanes | TASCO Mobility System · Secured Transaction Registry Portal |
-| Inputs (L3-L5) | Context Diagram (Secured Transaction Registry Portal) · Use Case Diagram v3 · Sequence: S-09 v3 · W1 rows FR-03-04 |
+| Inputs (L3-L5) | Context Diagram (Secured Transaction Registry Portal) · Use Case Diagram v3 · Sequence: S-08 v3 · W1 rows FR-03-04 |
 | Trigger | A sale request has been created (UC-3.01). This check runs in parallel with UC-3.02 and UC-3.03. |
 | Preconditions | The sale request exists in state Created. |
 | Success end state | The verified report holds either a red flag with the credit institution, or the indication of no outstanding mortgage. |
