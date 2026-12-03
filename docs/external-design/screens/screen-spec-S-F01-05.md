@@ -1,10 +1,10 @@
-# Screen Spec: S-F01-06 Battery Health (SoH)
+# Screen Spec: S-F01-05 Battery Health (SoH)
 
 ## 1. Purpose
 
 | Field | Value |
 | --- | --- |
-| Screen ID | S-F01-06 |
+| Screen ID | S-F01-05 |
 | Screen name | Battery Health (SoH) (Vietnamese UI title in Top bar: "Sức khỏe pin (SoH)") |
 | Actor | Car Owner (owner of an electric vehicle) |
 | Priority | Could |
@@ -12,9 +12,9 @@
 | Activity diagrams | AD-UC-1.06 (View Battery State of Health (SoH)) |
 | Business rules applied | BR-RET-02, BR-SOH-01, BR-SOH-02, BR-SOH-03, BR-SOH-04, BR-SOH-05, BR-SOH-06 (see AD-UC-1.06) |
 | Linked requirements | FR-01-08 (FE, INT, BE), see section 7 |
-| Mockup images | `img/S-F01-06-default.png`, `img/S-F01-06-default-numbered.png`, five state images (section 2) |
+| Mockup images | `img/S-F01-05-default.png`, `img/S-F01-05-default-numbered.png`, five state images (section 2) |
 | Frame width | 360 px |
-| Figma frame | [Vehicle Identification & Status\- S-F01-06](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&t=jIrF9erJRZuQXgpQ-1) |
+| Figma frame | [Vehicle Identification & Status\- S-F01-05](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&t=jIrF9erJRZuQXgpQ-1) |
 | Status | Needs review after changes (synced with AD-UC-1.06 v0.7) |
 
 **Shown when:** the car owner of an electric vehicle taps "Xem chi tiết" in the section "Sức khỏe pin" of S-F01-02 Vehicle Profile.
@@ -25,21 +25,21 @@
 
 Default screen, without numbers:
 
-![S-F01-06](img/S-F01-06-default.png)
+![S-F01-05](img/S-F01-05-default.png)
 
 Screens with numbered elements, one per state:
 
 | Default, numbered | Empty, numbered | Loading, numbered | Error API, numbered | Success, numbered |
 | --- | --- | --- | --- | --- |
-| ![S-F01-06-default-numbered](img/img-numbered/S-F01-06-default-numbered.png) | ![S-F01-06-empty-numbered](img/img-numbered/S-F01-06-empty-numbered.png) | ![S-F01-06-loading-numbered](img/img-numbered/S-F01-06-loading-numbered.png) | ![S-F01-06-error-API-numbered](img/img-numbered/S-F01-06-error-API-numbered.png) | ![S-F01-06-success-numbered](img/img-numbered/S-F01-06-success-numbered.png) |
+| ![S-F01-05-default-numbered](img/img-numbered/S-F01-05-default-numbered.png) | ![S-F01-05-empty-numbered](img/img-numbered/S-F01-05-empty-numbered.png) | ![S-F01-05-loading-numbered](img/img-numbered/S-F01-05-loading-numbered.png) | ![S-F01-05-error-API-numbered](img/img-numbered/S-F01-05-error-API-numbered.png) | ![S-F01-05-success-numbered](img/img-numbered/S-F01-05-success-numbered.png) |
 
 | State | Image |
 | --- | --- |
-| Default | `img/S-F01-06-default.png` |
-| Empty | `img/S-F01-06-empty.png` |
-| Loading | `img/S-F01-06-loading.png` |
-| Error API | `img/S-F01-06-error-API.png` |
-| Success | `img/S-F01-06-success.png` |
+| Default | `img/S-F01-05-default.png` |
+| Empty | `img/S-F01-05-empty.png` |
+| Loading | `img/S-F01-05-loading.png` |
+| Error API | `img/S-F01-05-error-API.png` |
+| Success | `img/S-F01-05-success.png` |
 
 Each number is the # of the element inventory in section 3. Element 3 (banner) appears only in the Empty and Loading states; elements 12 to 17 (popup) appear only in the Error API and Success states. The white card that holds elements 4 to 11 is a layout container and has no number. All colors, fonts, and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/4f88e331210049e04b7fd420b043700c352bec19/External%20Design/ui-conventions-car-owner.md).
 
