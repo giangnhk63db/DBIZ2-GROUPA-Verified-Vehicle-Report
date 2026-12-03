@@ -1,4 +1,4 @@
-# Activity Diagram: AD-UC-3.03 Check inspection status
+# Activity Diagram: AD-UC-3.02 Update inspection status
 
 | Field | Value |
 | ----- | ----- |
