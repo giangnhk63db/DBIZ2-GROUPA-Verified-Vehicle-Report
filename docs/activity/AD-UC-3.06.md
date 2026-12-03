@@ -35,7 +35,7 @@ swimlane-beta TB
     d1{"List loaded within 3 tries?<br>(FR-03-06-BE)"}
     c2("Display error popup with Retry and Close (FR-03-06-FE)")
     d2{"Retry or Close?"}
-    d3{"Any sale request?"}
+    d3{"Any sale request exist?"}
     c3("Display empty message (FR-03-06-FE)")
     c4("Display the list, newest first, with owner name, VIN, model, desired price and status (FR-03-06-FE)")
     d4{"All fields present and verified?<br>(FR-03-07-BE)"}
@@ -68,7 +68,7 @@ Reading notes:
 | d1 | Decision | List loaded within 3 tries? | FR-03-06, FR-03-06-BE |
 | c2 | Action | Display error popup with Retry and Close | FR-03-06-FE |
 | d2 | Decision | Retry or Close? | FR-03-06-FE |
-| d3 | Decision | Any sale request? | FR-03-06 |
+| d3 | Decision | Any sale request exist? | FR-03-06 |
 | c3 | Action | Display empty message | FR-03-06-FE |
 | c4 | Action | Display the list, newest first | FR-03-06-FE |
 | d4 | Decision | All fields present and verified? | FR-03-07, FR-03-07-BE |
