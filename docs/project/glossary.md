@@ -130,7 +130,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | OCR | Optical Character Recognition: reading text from an invoice image or PDF | FR-01-06, BR-OCR-01 |
 | Parsing | Reading the fields from an XML invoice | FR-01-06 |
 | Invoice key fields | Seller tax code, invoice number, total amount and invoice date: extracted or entered by the car owner, confirmed, then sent to the portal to check authenticity (BR-OCR-01, BR-INV-01) | FR-01-06, FR-01-07, AD-UC-1.05 |
-| Invoice authenticity | Result from the Electronic Invoice Lookup Portal; only valid invoices join the maintenance history (BR-INV-01) | FR-01-07 |
+| Invoice authenticity | Result from the Electronic Invoice Portal; only valid invoices join the maintenance history (BR-INV-01) | FR-01-07 |
 | Manual verification | Owner checks and edits the scanned values when parsing fails or needs review | FR-01-06 |
 | Maintenance timeline | The maintenance history shown to the owner: official Carpla Service records plus valid external invoices | FR-01-04, Activity Index |
 
@@ -254,7 +254,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | `BR-RET-01` | A retry rule | It names two different rules (VETC in AD-UC-1.03, marketplaces in AD-UC-2.05) |
 | `SR-nnn` | Screen Rule inside a Screen Spec | Not unique across specs; always write the screen ID with it |
 | `P-n` | CVCA problem | `P25-P75` percentile range; `P` the system node in the context diagram |
-| `INV` | Invoice service (Architecture) | Electronic Invoice Lookup Portal (CVCA diagram) |
+| `INV` | Invoice service (Architecture) | Electronic Invoice Portal (CVCA diagram) |
 | `CS` | Carpla Service (diagrams) | "Customer service" cost line in W6 |
 | `CT` | Chợ Tốt (sequence diagram) | `CTX`, context flow; `CTA`, call to action |
 | `MM` | Month in `dd/MM/yyyy` | `mm`, minutes (as in `HH:mm`) |
