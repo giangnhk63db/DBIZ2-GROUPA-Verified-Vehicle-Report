@@ -21,25 +21,24 @@
 
 ```mermaid
 swimlane-beta TB
- subgraph CO["Car Owner"]
-start@{ shape: sm-circ }
-a1("submit sale request (AD-UC-3.01)")
-end
-subgraph TMS["Tasco Mobility System"]
-s1("Query unpaid fines (FR-03-02-BE)")
-s2("Return Unpaid fines and insert into report (FR-03-02-BE)")
-s3("Insert #quot;no data#quot; in report (FR-03-02-BE)")
-stop1@{ shape: fr-circ }
-stop2@{ shape: fr-circ }
-end
-subgraph TFLP["Traffic Fine Lookup Portal"]
-v1("Lookup unpaid fines (FR-01-11-INT)")
-d1{"Unpaid fines status data available and API connection? (FR-03-02-BE)"}
-end
-start --> a1 --> s1 --> v1 --> d1
-d1 -->|"Have data"| s2 --> stop1
-d1 -->|"No data or API fail"| s3 --> stop2
-
+  subgraph SYS["TASCO Mobility System"]
+    start@{ shape: sm-circ }
+    s1("Query unpaid traffic fines by license plate, max 3 tries (FR-03-03-BE)")
+    d1{"Portal returned data<br>within 3 tries?"}
+    s2("Insert unpaid traffic fines in the report (FR-03-03-BE)")
+    o1["Unpaid fines [Have data]"]
+    s3("Insert tag 'Chưa xác minh' in the unpaid traffic fine status field (FR-03-03-BE)")
+    o2["Unpaid fines [No data]"]
+    m1{" "}
+    stop1@{ shape: fr-circ }
+  end
+  subgraph TFP["Traffic Fine Lookup Portal"]
+    p1("Return unpaid traffic fines")
+  end
+  start --> s1 --> p1 --> d1
+  d1 -->|"[yes]"| s2 --> o1 --> m1
+  d1 -->|"[no]"| s3 --> o2 --> m1
+  m1 --> stop1
 ```
 
 
