@@ -97,7 +97,5 @@ The data group names are the names Screen Specs use as data sources (Lesson 8).
 | BR-COM-01 | A price is calculated only if at least 30 comparable listings remain after outlier removal and widening up to Level 2; otherwise INSUFFICIENT_DATA. | UC-2.04 |
 | BR-RET-01 | When a marketplace sync fails, the system retries up to 3 times, 6 hours apart, then stops for that marketplace and logs an ERROR with the HTTP status. | UC-2.05 |
 | BR-PRI-01 | Requests to marketplaces contain only the vehicle make and model; VIN, plate and owner information are never sent. | UC-2.05 |
-| BR-2.09-2 | Prices are rounded to the nearest million VND. | UC-2.09 |
-| BR-2.09-3 | Confidence: High = Level 0 and all sources available; Medium = Level 1 or one marketplace missing that week; Low = Level 2. | UC-2.09 |
 | BR-PRC-01 | Prices are rounded to the nearest million VND. | UC-2.09 |
 | BR-CONF-01 | Confidence: High = Level 0 and all sources available; Medium = Level 1 or one marketplace missing that week; Low = Level 2. | UC-2.09 |
