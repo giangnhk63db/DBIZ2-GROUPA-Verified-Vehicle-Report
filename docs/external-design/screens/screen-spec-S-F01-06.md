@@ -123,6 +123,8 @@ The mockup shows the grade Tốt. The grades Trung bình and Thấp use the same
 | FR-01-08-FE | Displays the SoH ring chart (4), SoH value (5), status badge (7), charging sessions (8), comparison with new battery (9), updated date (10), the Loading and Empty banner (3) and the popups (12 to 17). |
 | FR-01-08-INT | Source of the charging session data: the charging stations (TASCO's own and partner stations, handled in the same way). Its failure after retries triggers the Error API state. |
 | FR-01-08-BE | Calculates SoH (source of elements 4, 5, 7, 9) and decides whether it is recalculated or shown from the stored result. |
+| FR-01-08-INT2 | Keeps the charging sessions in the system's records; the recalculation check (SR-009) reads only these records. |
+| FR-01-08-BE2 | Provides V1, V2 and the new-battery reference of the vehicle model used by elements 4, 5, 7, 9 (SR-002). |
 
 ## 8. Responsive and accessibility notes
 
