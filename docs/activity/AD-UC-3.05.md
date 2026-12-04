@@ -13,7 +13,7 @@
 | Success end state | Carpla CRM holds the package of the request; the car owner sees the success popup. |
 | Failure end state | The package is not forwarded; the car owner sees the error popup and closes it. |
 | FRs covered | FR-03-05 (FR-03-05-FE, FR-03-05-BE, FR-03-05-INT) |
-| Business rules applied | Forwarding is tried at most 3 times, 5 seconds apart. A missing market price is marked unavailable, it does not stop the package. |
+| Business rules applied | Forwarding is tried at up to 3 attempts in total, 5 seconds apart. A missing market price is marked unavailable, it does not stop the package. |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
