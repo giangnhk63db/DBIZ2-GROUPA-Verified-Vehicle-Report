@@ -65,11 +65,14 @@ Reading notes:
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| d1 | Decision | Input format valid? | FR-03-01-FE |
+| d1 | Decision | Input valid? | FR-03-01-FE |
 | s1 | Action | Display inline error, keep Submit disabled | FR-03-01-FE |
 | s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2 |
 | d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2 |
+| d3 | Decision | Sale request created? | FR-03-01-BE |
 | s3 | Action | Display mileage error, send nothing | FR-03-01-BE2 |
+| a4 | Action | Choose Retry or Close | FR-03-01-FE |
+| d4 | Decision | Retry or Close? | FR-03-01-FE |
 | s4 | Action | Create sale request | FR-03-01-BE |
 | o1 | Object node | Sale request [Created] | FR-03-01-BE (state value) |
 
@@ -97,8 +100,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| 1 | [NEEDS CLARIFICATION: FR-03-01 says an error popup is displayed when the request "cannot be created", but sequence S-08 has no failure branch for "Create sale request".] | No | Not drawn. Only the forwarding failure is drawn (AD-UC-3.05). |
-| 2 | [NEEDS CLARIFICATION: after the mileage error, can the car owner edit and submit again?] | No | Yes: the form stays editable. |
+|  | None | No | - |
 
 ## 7. Verification log
 
