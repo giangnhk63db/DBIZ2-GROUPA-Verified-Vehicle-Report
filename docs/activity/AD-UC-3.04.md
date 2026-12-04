@@ -10,28 +10,24 @@
 | Inputs (L3-L5) | Context Diagram (Secured Transaction Registry Portal) · Use Case Diagram v3 · Sequence: S-08 v3 · W1 rows FR-03-04 |
 | Trigger | A sale request has been created (UC-3.01). This check runs in parallel with UC-3.02 and UC-3.03. |
 | Preconditions | The sale request exists in state Created. |
-| Success end state | The verified report holds either a red flag with the credit institution, or the indication of no outstanding mortgage. |
+| Success end state | The verified report holds the mortgage status. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the mortgage status field; the flow continues. |
 | FRs covered | FR-03-04 (FR-03-04-FE, FR-03-04-BE) |
-| Business rules applied | Each portal is retried at most 3 times. A mortgaged vehicle always gets a red flag. |
+| Business rules applied | Each portal is queried up to 3 attempts in total |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
 ## 1. Diagram
 
-```mermaid
 swimlane-beta TB
   subgraph SYS["TASCO Mobility System"]
     start@{ shape: sm-circ }
-    s1("Query mortgage status by VIN, max 3 tries (FR-03-04-BE)")
-    d1{"Portal returned data<br>within 3 tries?"}
-    d2{"Vehicle is mortgaged?"}
-    s2("Attach red flag with credit institution (FR-03-04-BE)")
-    o1["Mortgage status [Mortgaged]"]
-    s3("Indicate no outstanding mortgage in the report (FR-03-04-BE)")
-    o2["Mortgage status [No mortgage]"]
-    s4("Insert tag 'Chưa xác minh' in the mortgage status field (FR-03-04-BE)")
-    o3["Mortgage status [No data]"]
+    s1("Query mortgage status by VIN, max 3 attempts (FR-03-04-BE)")
+    d1{"Portal returned data<br>within 3 attempts?"}
+    s2("Insert mortgage status in the report (FR-03-04-BE)")
+    o1["Mortgage status [Have data]"]
+    s3("Insert tag 'Chưa xác minh' in the mortgage status field (FR-03-04-BE)")
+    o2["Mortgage status [No data]"]
     m1{" "}
     stop1@{ shape: fr-circ }
   end
@@ -39,17 +35,14 @@ swimlane-beta TB
     p1("Return mortgage status")
   end
   start --> s1 --> p1 --> d1
-  d1 -->|"[yes]"| d2
-  d1 -->|"[no]"| s4 --> o3 --> m1
-  d2 -->|"[yes]"| s2 --> o1 --> m1
-  d2 -->|"[no]"| s3 --> o2 --> m1
+  d1 -->|"[yes]"| s2 --> o1 --> m1
+  d1 -->|"[no]"| s3 --> o2 --> m1
   m1 --> stop1
-```
 
 Reading notes:
 
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1` and takes the [no] branch.
-- The merge `m1` joins three outcomes. In every case the flow continues, so the sale request is never blocked by this check.
+- The merge `m1` joins two outcomes. In every case the flow continues, so the sale request is never blocked by this check.
 - The connector is the existing FR-01-12-INT. The updating banner and the "—" badge (FR-03-04-FE) are drawn in AD-UC-3.02.
 
 ## 2. Node trace
@@ -71,23 +64,20 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [yes] → d2 [yes] | the registry displays an active mortgage for the VIN | the sale request is created | the report carries a red flag with the credit institution |
-| d1 [yes] → d2 [no] | the registry answers and displays no mortgage | the sale request is created | the report indicates no outstanding mortgage |
-| d1 [no] | the registry has no record, or does not respond in 3 tries | the sale request is created | the report displays "Chưa xác minh" in the mortgage field and the flow continues |
+| d1 [yes] | the Secured Transaction Registry Portal has record, and respond in 3 tries | the sale request is created | the report indicates no outstanding mortgage |
+| d1 [no] | the Secured Transaction Registry Portal has no record, or does not respond in 3 tries | the sale request is created | the report displays "Chưa xác minh" in the mortgage field and the flow continues |
 
 ## 4. Object states used
 
 | Object | States that appear in this diagram | Full state list (all diagrams) |
 |---|---|---|
 | Mortgage status | Mortgaged, No mortgage, No data | No mortgage, Mortgaged, No data |
-| Report | Red flag attached, No outstanding mortgage indicated | Red flag attached, No outstanding mortgage indicated |
 
 ## 5. Screens touched
 
 | Action | Screen ID |
 |---|---|
 | Result displayed as a legal badge while and after the update | S-F03-01 (updating state) |
-| Red flag and tag displayed to staff | S-F03-03 (see AD-UC-3.06) |
 
 ## 6. Open questions
 
