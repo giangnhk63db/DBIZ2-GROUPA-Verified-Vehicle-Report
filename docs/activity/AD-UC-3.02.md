@@ -23,11 +23,12 @@
 swimlane-beta TB
   subgraph SYS["TASCO Mobility System"]
     start@{ shape: sm-circ }
-    s1("Query inspection status by license plate and VIN, max 3 tries (FR-03-02-BE)")
+    s1("Display updating banner and '—' inspection badge on S-F03-01 (FR-03-02-FE)")
+    s2("Query inspection status by license plate and VIN, max 3 tries (FR-03-02-BE)")
     d1{"Portal returned data<br>within 3 tries?"}
-    s2("Insert inspection validity in the report (FR-03-02-BE)")
+    s3("Insert inspection validity in the report (FR-03-02-BE)")
     o1["Inspection status [Have data]"]
-    s3("Insert tag 'Chưa xác minh' in the inspection status field (FR-03-02-BE)")
+    s4("Insert tag 'Chưa xác minh' in the inspection status field (FR-03-02-BE)")
     o2["Inspection status [No data]"]
     m1{" "}
     stop1@{ shape: fr-circ }
@@ -35,9 +36,9 @@ swimlane-beta TB
   subgraph VIP["Vehicle Inspection Portal"]
     p1("Return inspection validity")
   end
-  start --> s1 --> p1 --> d1
-  d1 -->|"[yes]"| s2 --> o1 --> m1
-  d1 -->|"[no]"| s3 --> o2 --> m1
+  start --> s1 --> s2 --> p1 --> d1
+  d1 -->|"[yes]"| s3 --> o1 --> m1
+  d1 -->|"[no]"| s4 --> o2 --> m1
   m1 --> stop1
 ```
 
@@ -45,13 +46,14 @@ Reading notes:
 
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1`, which covers both cases and takes the [no] branch.
 - The merge `m1` joins the two outcomes. In both cases the flow continues, so the sale request is never blocked by this check.
-- The connector is the existing FR-01-10-INT. The updating banner (FR-03-02-FE) is drawn in AD-UC-3.01.
+- The connector is the existing FR-01-10-INT. The updating banner (FR-03-02-FE) is shown by s1 for all three legal status checks, and the "—" badges of the unpaid fines and the mortgage (FR-03-03-FE, FR-03-04-FE) are not drawn again in AD-UC-3.03 and AD-UC-3.04. The banner stays while the three checks are running; when all three have finished, AD-UC-3.05 starts.
 
 ## 2. Node trace
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| s1 | Action | Query inspection status, max 3 tries | FR-03-02-BE |
+| s1 | Action | Display updating banner and "—" inspection badge | FR-03-02-FE |
+| s2 | Action | Query inspection status, max 3 tries | FR-03-02-BE |
 | p1 | Action (external lane) | Return inspection validity | FR-03-02, FR-01-10-INT |
 | d1 | Decision | Portal returned data within 3 tries? | FR-03-02 |
 | s2 | Action | Insert inspection validity in the report | FR-03-02-BE |
@@ -63,6 +65,7 @@ Reading notes:
 
 | Branch | Given | When | Then |
 |---|---|---|---|
+| s1 | the sale request has just been created | the legal status is being updated | the updating banner and the "—" inspection badge are displayed on S-F03-01 |
 | d1 [yes] | the portal holds an inspection record for the car | the sale request is created | the report displays the inspection validity |
 | d1 [no] | the portal has no record, or does not respond in 3 tries | the sale request is created | the report displays "Chưa xác minh" in the inspection field and the flow continues |
 
@@ -83,7 +86,7 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-| |  |
+| 1 | None | No | - |
 
 ## 7. Verification log
 
@@ -93,5 +96,5 @@ Reading notes:
 | Every decision has guards on all outgoing flows | Pass | | |
 | Every fork has a matching join | Pass (no fork) | | |
 | Every system action cites an FR | Pass | | |
-| Every FR of UC-3.02 appears in the diagram | Pass (FR-03-02) | | |
-| Lane names match the Context Diagram | To check | | |
+| Every FR of UC-3.02 appears in the diagram | Pass (FR-03-02-FE, FR-03-02-BE) | | |
+| Lane names match the Context Diagram | Pass | | |
