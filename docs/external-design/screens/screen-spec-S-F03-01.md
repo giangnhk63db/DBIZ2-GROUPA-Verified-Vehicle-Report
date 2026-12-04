@@ -9,8 +9,8 @@
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-03 Sale Request |
-| Activity diagrams | AD-UC-3.01 (submit sale request), AD-UC-3.02, AD-UC-3.03, AD-UC-3.04 (update legal status: inspection, unpaid fines, mortgage), AD-UC-3.06 (package and forward to Carpla CRM) |
-| Linked requirements | FR-03-01 Submit sale request (Must), FR-03-02 Re-check legal status before forwarding (Should), see section 7 |
+| Activity diagrams | AD-UC-3.01 Submit sale request <br> AD-UC-3.02 Update inspection status <br> AD-UC-3.03 Update unpaid traffic fine status <br> AD-UC-3.04 Update mortgage status <br> AD-UC-3.06 Package and forward verified vehicle report and market price to Carpla staff |
+| Linked requirements | FR-03-01 Enter sale request information and submit (Must) <br> FR-03-02 Update inspection status (Should) <br> FR-03-03 Update unpaid traffic fine status (Should) <br> FR-03-04 Update mortgage status (Should) <br> FR-03-05 Package and forward report and market price to Carpla CRM (Must) <br> see section 7|
 | Mockup images | img/S-F03-01-default.png, img/S-F03-01-default-numbered.png, img/S-F03-01-error-validate-fe-numbered.png, five state images (section 2\) |
 | Frame width | 360px |
 | Figma frame | [Verified Vehicle Report \- S-F03-01](https://www.figma.com/design/C0hM92cku1UhbITMOXxvgD/Verified-Vehicle-Report---S-F03-01--S-F03-03--5-states-?node-id=28-118&t=aMNUfKIg1lxemCVq-0), page S-F03-01 |
@@ -143,11 +143,10 @@ This screen is a form, so there is no Empty state.
 
 | \# | Question | Blocking? | Status |
 | ----- | ----- | ----- | ----- |
-| 1 | \[NEEDS CLARIFICATION: FR-03-01 has only the L3 item FR-03-01-FE. The BE work item that creates the sale request is missing from the Function List.\] | No | Open. Default. no new BE item. FR-03-01 has only FR-03-01-FE because opening the form from S-F01-02 needs no BE of its own, and submitting is handled by the chain FR-03-02-BE and FR-03-03-BE. Confirm that storing the `sale_request` (current mileage, desired price, phone number) is part of FR-03-03-BE. |
-| 2 | \[NEEDS CLARIFICATION: after the success popup is closed, which screen does the car owner see? The Figma file also contains S-F03-03: is it the next screen?\] | No | Open. Default: closing the success popup goes to S-F03-03. Later the owner comes back through the button of S-F01-02, which changes to “Xem yêu cầu bán xe” once a request exists. |
-| 3 | \[NEEDS CLARIFICATION: the rule says "digits only", but the hints and examples use dots (45.500, 850.000.000) and the phone example has spaces (0901 234 567\) while the rule says "no space between". Does the textbox add the dots while typing, and is the phone example meant to be 0901234567?\] | No | Open. Default: the user types digits only, the textbox shows the dots for mileage and price |
-| 4 | \[NEEDS CLARIFICATION: when is FE validation triggered (on leaving the field, on typing, or on tap of Submit)? The button is inactive while errors are shown, so empty fields need to be checked before the first tap.\] | No | Open. Default: on leaving the field  |
-| 5 | \[NEEDS CLARIFICATION: what do the legal badges (9, 10, 11\) show when a portal returns "No data" (FR-03-02)? The mockup only defines "—" for loading.\] | No | Open. Default: the car owner’s screen never displays “No data” value. Badges 9, 10, 11 show “—” only while re-checking; after that they return to the last retrieved value in the car owner screen. “No data” is only attached to the vehicle report package sent to Tasco staff. |
+| 1 | \[NEEDS CLARIFICATION: after the success popup is closed, which screen does the car owner see? The Figma file also contains S-F03-03: is it the next screen?\] | No | Open. Default: closing the success popup goes to S-F03-04. Later the owner comes back through the button of S-F01-02, which changes to “Xem yêu cầu bán xe” once a request exists. |
+| 2 | \[NEEDS CLARIFICATION: the rule says "digits only", but the hints and examples use dots (45.500, 850.000.000) and the phone example has spaces (0901 234 567\) while the rule says "no space between". Does the textbox add the dots while typing, and is the phone example meant to be 0901234567?\] | No | Open. Default: the user types digits only, the textbox shows the dots for mileage and price |
+| 3 | \[NEEDS CLARIFICATION: when is FE validation triggered (on leaving the field, on typing, or on tap of Submit)? The button is inactive while errors are shown, so empty fields need to be checked before the first tap.\] | No | Open. Default: on leaving the field  
+| 4 | \[NEEDS CLARIFICATION: what do the legal badges (9, 10, 11\) show when a portal returns "No data" (FR-03-02)? The mockup only defines "—" for loading.\] | No | Open. Default: the car owner’s screen never displays “No data” value. Badges 9, 10, 11 show “—” only while re-checking; after that they return to the last retrieved value in the car owner screen. “No data” is only attached to the vehicle report package sent to Tasco staff. |
 
   ## Completion checklist
 
