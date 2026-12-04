@@ -89,9 +89,9 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | Pass | | |
-| Every decision has guards on all outgoing flows | Pass | | |
-| Every fork has a matching join | Pass (no fork) | | |
-| Every system action cites an FR | Pass | | |
-| Every FR of UC-3.03 appears in the diagram | Pass (FR-03-03) | | |
-| Lane names match the Context Diagram | Pass | | |
+| Renders on mermaid.live | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | 2026-12-04 |
+| Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every FR of UC-3.03 appears in the diagram | Pass (FR-03-03) | Nguyễn Hương Giang | 2026-12-04 |
+| Lane names match the Context Diagram | Pass | Nguyễn Hương Giang | 2026-12-04 |
