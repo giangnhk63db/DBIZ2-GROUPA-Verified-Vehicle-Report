@@ -27,9 +27,9 @@ swimlane-beta TB
     a2("Choose Retry or Close (FR-03-06-FE)")
     a3("Select a request from the list")
     a4("Evaluate the preliminary price from the report")
-    d2{"Retry or Close?"}
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
+    d2{"Retry or Close?"}
   end
   subgraph CRM["Carpla CRM"]
     m1{" "}
