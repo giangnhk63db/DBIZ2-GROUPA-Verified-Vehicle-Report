@@ -9,7 +9,7 @@
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-03 Sale Request |
-| Activity diagrams | AD-UC-3.01 (submit sale request), AD-UC-3.03, AD-UC-3.04, AD-UC-3.05 (legal re-check: inspection, unpaid fines, mortgage), AD-UC-3.06 (package and forward to Carpla CRM). UC-3.02 has no activity diagram yet; its behaviour is the EARS criterion of FR-03-02 |
+| Activity diagrams | AD-UC-3.01 (submit sale request), AD-UC-3.02, AD-UC-3.03, AD-UC-3.04 (update legal status: inspection, unpaid fines, mortgage), AD-UC-3.06 (package and forward to Carpla CRM) |
 | Linked requirements | FR-03-01 Submit sale request (Must), FR-03-02 Re-check legal status before forwarding (Should), see section 7 |
 | Mockup images | img/S-F03-01-default.png, img/S-F03-01-default-numbered.png, img/S-F03-01-error-validate-fe-numbered.png, five state images (section 2\) |
 | Frame width | 360px |
