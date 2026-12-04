@@ -61,7 +61,7 @@ flowchart TB
    FINE -->|"Traffic fine status"| P
 
    P -->|"VIN"| STR
-   STR -->|"Mortgage status:  Mortgaged / No mortgage"| P
+   STR -->|"Mortgage status"| P
 
    P -->|"License plate, VIN"| INSP
    INSP -->|"Inspection status"| P
