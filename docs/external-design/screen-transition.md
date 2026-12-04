@@ -99,7 +99,7 @@ flowchart TB
 - Every screen in the Screen List appears: yes (11 of 11).
 - Every screen reachable from an entry point: yes.
 - No dead ends: yes. Every screen has a "back" arrow or a forward arrow.
-- Usage-flow paths: every arrow of [usage-flow-carpla-owner.md](docs/external-design/screens/usage-flow-carpla-crm.md), [usage-flow-tasco-verified-vehicle-report-system.md](docs/external-design/screens/usage-flow-tasco-verified-vehicle-report-system.md) has a path (table below).
+- Usage-flow paths: every arrow of [usage-flow-carpla-owner.md](docs/external-design/usage-flow-carpla-crm.md), [usage-flow-tasco-verified-vehicle-report-system.md](docs/external-design/usage-flow-tasco-verified-vehicle-report-system.md) has a path (table below).
 - Every use case with a human actor appears on a screen
 - Use cases triggered by the Weekly timer (UC-2.03 to UC-2.09) run in the background, have no screen and are not drawn.
 - Cross-actor link: when Carpla staff send a quote (S-F03-03), the car owner gets the entry point "Carpla staff sent quote" → S-F03-04.
