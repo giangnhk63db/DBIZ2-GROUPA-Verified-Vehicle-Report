@@ -8,9 +8,10 @@ profile from the VIN and sees one verified record of the car: identification, ve
 mileage, maintenance and repair history, battery state of health (electric vehicles only) and legal
 status (inspection, unpaid traffic fines, mortgage). Every week the system collects listings from
 partner marketplaces and shows the owner a market price with a 12-week trend chart, for reference.
-When the owner wants to sell, the system re-checks the legal status, pre-fills the sale request and
-sends the verified report and the market price to Carpla staff, who return a more accurate
+When the owner wants to sell their car, the system updates the legal status, pre-fills the sale request and
+sends the verified report and the market price to Carpla CRM (Carpla Staff system), who return a more accurate
 preliminary quote.
+Besides designing verified vehicle report system, we also design Carpla staff system integrated in Carpla CRM system for staffs to receive, review verified vehicle report and send preliminary quote to the Verified Vehicle Report system integrated in Tasco Mobility system.
 
 This repository holds the **design package only**: requirements, analysis and external design,
 written in DBIZ2. There is no code yet. In DBIZ3 the team and its AI coding agent build the product
