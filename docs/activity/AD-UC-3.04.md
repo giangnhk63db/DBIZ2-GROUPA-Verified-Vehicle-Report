@@ -12,7 +12,7 @@
 | Preconditions | The sale request exists in state Created. |
 | Success end state | The verified report holds the mortgage status. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the mortgage status field; the flow continues. |
-| FRs covered | FR-03-04-BE (FR-03-04-FE is covered in AD-UC-3.02) |
+| FRs covered | FR-03-04 (FR-03-04-FE, FR-03-04-BE) |
 | Business rules applied | Each portal is queried up to 3 attempts in total, 5 seconds apart (FR-03-04-BE). |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
@@ -23,11 +23,12 @@
 swimlane-beta TB
   subgraph SYS["TASCO Mobility System"]
     start@{ shape: sm-circ }
-    s1("Query mortgage status by VIN, max 3 attempts (FR-03-04-BE)")
+    s1("Display updating banner and '—' mortgage badge on S-F03-01 (FR-03-04-FE)")
+    s2("Query mortgage status by VIN, max 3 attempts (FR-03-04-BE)")
     d1{"Portal returned data<br>within 3 attempts?"}
-    s2("Insert mortgage status in the report (FR-03-04-BE)")
+    s3("Insert mortgage status in the report (FR-03-04-BE)")
     o1["Mortgage status [Have data]"]
-    s3("Insert tag 'Chưa xác minh' in the mortgage status field (FR-03-04-BE)")
+    s4("Insert tag 'Chưa xác minh' in the mortgage status field (FR-03-04-BE)")
     o2["Mortgage status [No data]"]
     m1{" "}
     stop1@{ shape: fr-circ }
@@ -35,24 +36,25 @@ swimlane-beta TB
   subgraph STR["Secured Transaction Registry Portal"]
     p1("Return mortgage status")
   end
-  start --> s1 --> p1 --> d1
-  d1 -->|"[yes]"| s2 --> o1 --> m1
-  d1 -->|"[no]"| s3 --> o2 --> m1
+  start --> s1 --> s2 --> p1 --> d1
+  d1 -->|"[yes]"| s3 --> o1 --> m1
+  d1 -->|"[no]"| s4 --> o2 --> m1
   m1 --> stop1
 ```
- 
+
 Reading notes:
  
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1` and takes the [no] branch.
 - "Have data" includes both answers of the portal: the vehicle is mortgaged, or the vehicle is not mortgaged. Only "no record" or "no response" is "No data".
 - The merge `m1` joins the two outcomes. In both cases the flow continues, so the sale request is never blocked by this check.
-- The connector is the existing FR-01-12-INT. The updating banner and the "—" badge (FR-03-04-FE) are drawn in AD-UC-3.02.
+- The connector is the existing FR-01-12-INT. `s1` displays the updating banner and the "—" mortgage badge (FR-03-04-FE). The banner is shared with AD-UC-3.02 and AD-UC-3.03 and stays while the three checks are running.
  
 ## 2. Node trace
  
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| s1 | Action | Query mortgage status, max 3 attempts | FR-03-04-BE |
+| s1 | Action | Display updating banner and "—" mortgage badge | FR-03-04-FE |
+| s2 | Action | Query mortgage status, max 3 attempts | FR-03-04-BE |
 | p1 | Action (external lane) | Return mortgage status | FR-03-04, FR-01-12-INT |
 | d1 | Decision | Portal returned data within 3 attempts? | FR-03-04 |
 | s2 | Action | Insert mortgage status in the report | FR-03-04-BE |
@@ -64,8 +66,8 @@ Reading notes:
  
 | Branch | Given | When | Then |
 |---|---|---|---|
-| d1 [yes] | the registry answers that the vehicle is mortgaged | the sale request is created | the report displays the mortgage status "mortgaged" |
-| d1 [yes] | the registry answers that the vehicle is not mortgaged | the sale request is created | the report displays the mortgage status "not mortgaged" |
+| s1 | the sale request has just been created | the legal status is being updated | the updating banner and the "—" mortgage badge are displayed on S-F03-01 |
+| d1 [yes] | the registry answers that the vehicle is mortgaged | the sale request is created | the report displays the mortgage status "mortgaged" or "not mortgaged" |
 | d1 [no] | the registry has no record, or does not respond in 3 attempts | the sale request is created | the report displays "Chưa xác minh" in the mortgage field and the flow continues |
  
 ## 4. Object states used
@@ -95,5 +97,5 @@ Reading notes:
 | Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | 2026-12-04 |
 | Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | 2026-12-04 |
 | Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-12-04 |
-| Every FR of UC-3.04 appears in the diagram | Pass (FR-03-04-BE; FR-03-04-FE is in AD-UC-3.02) | Nguyễn Hương Giang | 2026-12-04 |
+| Every FR of UC-3.04 appears in the diagram | Pass (FR-03-04-FE, FR-03-04-BE) | Nguyễn Hương Giang | 2026-12-04 |
 | Lane names match the Context Diagram | Pass | Nguyễn Hương Giang | 2026-12-04 |
