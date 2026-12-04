@@ -12,7 +12,7 @@
 | Preconditions | The staff member is signed in to Carpla CRM. |
 | Success end state | The staff member has seen the declared information, the verified vehicle report and the market price of one request, and has formed a preliminary price. |
 | Failure end state | No report is displayed: the list is empty or cannot be loaded and the staff member closes the popup. |
-| FRs covered | FR-03-06, FR-03-07 |
+| FRs covered | FR-03-06 (FR-03-06-FE, FR-03-06-BE), FR-03-07(FR-03-07-FE, FR-03-07-BE) |
 | Business rules applied | The list is loaded at most 3 times, 5 seconds apart. Missing or unverified fields display "Chưa xác minh". |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
@@ -103,15 +103,15 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-|  |  |  |  |
+| | None | No | - |
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | Pass | | |
-| Every decision has guards on all outgoing flows | Pass | | |
-| Every fork has a matching join | Pass (no fork) | | |
-| Every system action cites an FR | Pass | | |
-| Every FR of UC-3.06 appears in the diagram | Pass (FR-03-06, FR-03-07) | | |
-| Lane names match the Context Diagram | Pass | | |
+| Renders on mermaid.live | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | 2026-12-04 |
+| Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every FR of UC-3.06 appears in the diagram | Pass (FR-03-06, FR-03-07) | Nguyễn Hương Giang | 2026-12-04 |
+| Lane names match the Context Diagram | Pass | Nguyễn Hương Giang | 2026-12-04 |
