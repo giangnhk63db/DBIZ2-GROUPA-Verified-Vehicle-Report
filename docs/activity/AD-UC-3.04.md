@@ -50,7 +50,7 @@ Reading notes:
 
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1` and takes the [no] branch.
 - The merge `m1` joins three outcomes. In every case the flow continues, so the sale request is never blocked by this check.
-- The connector is the existing FR-01-12-INT. The updating banner is drawn in AD-UC-3.01.
+- The connector is the existing FR-01-12-INT. The updating banner and the "—" badge (FR-03-04-FE) are drawn in AD-UC-3.02.
 
 ## 2. Node trace
 
