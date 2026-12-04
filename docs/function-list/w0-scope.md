@@ -26,7 +26,7 @@ Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](../context/cvca.md),
 | UC-2.08 | Select Comparable Vehicles | Weekly timer | F-02 | |
 | UC-2.09 | Calculate Market Price and Confidence | Weekly timer | F-02 | |
 | UC-2.10 | Backfill 12-Week Price History | Car Owner | F-02 | |
-| UC-3.01 | Enter Sale Request Information and Submit | Car Owner | F-03 | |
+| UC-3.01 | Submit Sale Request | Car Owner | F-03 | |
 | UC-3.02 | Update Inspection Status | Car Owner | F-03 | |
 | UC-3.03 | Update Unpaid Traffic Fine Status | Car Owner | F-03 | |
 | UC-3.04 | Update Mortgage Status | Car Owner | F-03 | |
