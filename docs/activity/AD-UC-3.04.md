@@ -57,9 +57,9 @@ Reading notes:
 | s2 | Action | Query mortgage status, max 3 attempts | FR-03-04-BE |
 | p1 | Action (external lane) | Return mortgage status | FR-03-04, FR-01-12-INT |
 | d1 | Decision | Portal returned data within 3 attempts? | FR-03-04 |
-| s2 | Action | Insert mortgage status in the report | FR-03-04-BE |
+| s3 | Action | Insert mortgage status in the report | FR-03-04-BE |
 | o1 | Object node | Mortgage status [Have data] | FR-03-04 (state value) |
-| s3 | Action | Insert tag "Chưa xác minh" | FR-03-04-BE |
+| s4 | Action | Insert tag "Chưa xác minh" | FR-03-04-BE |
 | o2 | Object node | Mortgage status [No data] | FR-03-04 (state value) |
  
 ## 3. Branches and acceptance tests
