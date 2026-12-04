@@ -98,7 +98,7 @@ Sources swept, one diagram per pass: Use Case, Sequence, Context, CVCA, Architec
 | FR-03-04-BE | FR-03-04 | BE | Query Secured Transaction Registry Portal through the existing FR-01-12-INT connector (max 3 attempts in total, 5 seconds apart), insert the mortgage status into the report, tag "Chưa xác minh" when no record or no response | S | 4 | Yes | No |
 | FR-03-05-FE | FR-03-05 | FE | Display success popup and error popup (Retry/Close) after forwarding on S-F03-01; closing the success popup opens S-F03-04 | S | 4 | Yes | No |
 | FR-03-05-BE | FR-03-05 | BE | Assemble the package: owner name, current mileage, desired price, phone number, verified report (identification, condition, legal status, maintenance history) and latest market price (marked unavailable if none) | M | 8 | Yes | No |
-| FR-03-05-INT | FR-03-05 | INT | Forward the package to Carpla CRM, retry up to 3 times 5 seconds apart | M | 8 | Yes | Yes |
+| FR-03-05-INT | FR-03-05 | INT | Forward the package to Carpla CRM, retry up to 3 attempts in total (including the first) 5 seconds apart | M | 8 | Yes | Yes |
 | FR-03-06-FE | FR-03-06 | FE | Display S-F03-02 sale request list with loading, empty and error popup states | S | 4 | Yes | No |
 | FR-03-06-BE | FR-03-06 | BE | API: read the sale requests newest first with status, max 3 attempts in total, 5 seconds apart | S | 4 | Yes | No |
 | FR-03-07-FE | FR-03-07 | FE | Display S-F03-03 detailed verified vehicle report including declared info, identification, status and legal status, market price, maintenance table with invoice link, "Chưa xác minh" badges and banner | M | 8 | Yes | No |
