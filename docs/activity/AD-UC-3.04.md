@@ -12,7 +12,7 @@
 | Preconditions | The sale request exists in state Created. |
 | Success end state | The verified report holds either a red flag with the credit institution, or the indication of no outstanding mortgage. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the mortgage status field; the flow continues. |
-| FRs covered | FR-03-04 |
+| FRs covered | FR-03-04 (FR-03-04-FE, FR-03-04-BE) |
 | Business rules applied | Each portal is retried at most 3 times. A mortgaged vehicle always gets a red flag. |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
@@ -93,15 +93,15 @@ Reading notes:
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
-|  | | |  |
+| | None | No | - |
 
 ## 7. Verification log
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | Pass | | |
-| Every decision has guards on all outgoing flows | Pass | | |
-| Every fork has a matching join | Pass (no fork) | | |
-| Every system action cites an FR | Pass | | |
-| Every FR of UC-3.04 appears in the diagram | Pass (FR-03-04) | | |
-| Lane names match the Context Diagram | Pass | | |
+| Renders on mermaid.live | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | 2026-12-04 |
+| Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-12-04 |
+| Every FR of UC-3.04 appears in the diagram | Pass (FR-03-04) | Nguyễn Hương Giang | 2026-12-04 |
+| Lane names match the Context Diagram | Pass | Nguyễn Hương Giang | 2026-12-04 |
