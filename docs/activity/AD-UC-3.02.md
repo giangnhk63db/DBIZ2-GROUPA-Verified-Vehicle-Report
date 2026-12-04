@@ -12,7 +12,7 @@
 | Preconditions | The sale request exists in state Created. |
 | Success end state | The verified report holds the inspection validity. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the inspection status field; the flow continues. |
-| FRs covered | FR-03-02 |
+| FRs covered | FR-03-02 (FR-03-02-FE, FR-03-02-BE) |
 | Business rules applied | Each portal is retried at most 3 times. |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
@@ -56,9 +56,9 @@ Reading notes:
 | s2 | Action | Query inspection status, max 3 tries | FR-03-02-BE |
 | p1 | Action (external lane) | Return inspection validity | FR-03-02, FR-01-10-INT |
 | d1 | Decision | Portal returned data within 3 tries? | FR-03-02 |
-| s2 | Action | Insert inspection validity in the report | FR-03-02-BE |
+| s3 | Action | Insert inspection validity in the report | FR-03-02-BE |
 | o1 | Object node | Inspection status [Have data] | FR-03-02 (state value) |
-| s3 | Action | Insert tag "Chưa xác minh" | FR-03-02-BE |
+| s4 | Action | Insert tag "Chưa xác minh" | FR-03-02-BE |
 | o2 | Object node | Inspection status [No data] | FR-03-02 (state value) |
 
 ## 3. Branches and acceptance tests
@@ -92,7 +92,7 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | To check | Nguyễn Hương Giang | 2026-12-04 |
+| Renders on mermaid.live | Pass | Nguyễn Hương Giang | 2026-12-04 |
 | Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | 2026-12-04 |
 | Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | 2026-12-04 |
 | Every system action cites an FR | Pass | Nguyễn Hương Giang | 2026-12-04 |
