@@ -1,6 +1,6 @@
 # Screen Spec: S-F03-02 Sale Request List
 
-# 1. Purpose
+## 1. Purpose
 
 | Field | Value |
 | ----- | ----- |
