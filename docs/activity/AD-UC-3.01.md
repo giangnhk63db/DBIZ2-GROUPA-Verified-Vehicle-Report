@@ -28,6 +28,7 @@ swimlane-beta TB
     a2("Enter current mileage, desired price and phone number")
     a3("Tap Submit")
     a4("Choose Retry or Close (FR-03-01-FE)")
+    d4{"Retry or Close?"}
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
@@ -41,7 +42,6 @@ swimlane-beta TB
     s4("Create sale request, max 3 tries, 5 seconds apart (FR-03-01-BE)")
     d3{"Sale request created?"}
     s5("Display error popup with Retry and Close (FR-03-01-FE)")
-    d4{"Retry or Close?"}
     o1["Sale request [Created]"]
   end
   start --> a1 --> m1 --> a2 --> d1
