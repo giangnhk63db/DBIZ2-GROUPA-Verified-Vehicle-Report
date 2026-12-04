@@ -12,7 +12,7 @@
 | Preconditions | The sale request exists and the verified report holds the three legal status fields (data or "Chưa xác minh"). |
 | Success end state | Carpla CRM holds the package of the request; the car owner sees the success popup. |
 | Failure end state | The package is not forwarded; the car owner sees the error popup and closes it. |
-| FRs covered | FR-03-05 |
+| FRs covered | FR-03-05 (FR-03-05-FE, FR-03-05-BE, FR-03-05-INT) |
 | Business rules applied | Forwarding is tried at most 3 times, 5 seconds apart. A missing market price is marked unavailable, it does not stop the package. |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
