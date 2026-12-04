@@ -45,7 +45,7 @@ Reading notes:
 
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1`, which covers both cases and takes the [no] branch.
 - "Have data" includes the case where the portal answers and the vehicle has fines. How a "no fines" answer is stored is an open question below.
-- The connector is the existing FR-01-11-INT. The updating banner is drawn in AD-UC-3.01.
+- The connector is the existing FR-01-11-INT. The updating banner and the "—" badge (FR-03-03-FE) are drawn in AD-UC-3.02.
 
 ## 2. Node trace
 
