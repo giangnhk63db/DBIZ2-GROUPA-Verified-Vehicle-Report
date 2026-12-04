@@ -41,10 +41,10 @@ swimlane-beta TB
     d3{"Tried 3 times?"}
     o3["Package [Unable to forward]"]
     s4("Display error popup with Retry and Close (FR-03-05-FE)")
-    d4{"Retry or Close?"}
   end
   subgraph CRM["Carpla CRM"]
     c1("Store the package in the sale request list, status 'Chờ báo giá' (FR-03-05-INT)")
+    d4{"Retry or Close?"}
   end
   start --> d1
   d1 -->|"[no]"| s1 --> m1
