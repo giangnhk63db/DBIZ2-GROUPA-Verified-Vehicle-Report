@@ -30,7 +30,7 @@ Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](../context/cvca.md),
 | UC-3.02 | Update Inspection Status | Car Owner | F-03 | |
 | UC-3.03 | Update Unpaid Traffic Fine Status | Car Owner | F-03 | |
 | UC-3.04 | Update Mortgage Status | Car Owner | F-03 | |
-| UC-3.05 | Package and Forward Verified Vehicle Report to Carpla Staff | Car Owner | F-03 | |
+| UC-3.05 | Package and Forward Verified Vehicle Report and Market Price to Carpla Staff | Car Owner | F-03 | |
 | UC-3.06 | Review Verified Vehicle Report | Carpla Staff | F-03 | |
 | UC-3.07 | Send Preliminary Quote to Car Owner | Carpla Staff | F-03 | |
 | UC-3.08 | View Preliminary Quote | Car Owner | F-03 | |
