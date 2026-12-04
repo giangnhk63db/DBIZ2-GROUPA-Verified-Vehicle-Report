@@ -23,6 +23,7 @@
 swimlane-beta TB
   subgraph CO["Car Owner"]
     a2("Choose Retry or Close (FR-03-05-FE)")
+    d4{"Retry or Close?"}
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
@@ -44,7 +45,6 @@ swimlane-beta TB
   end
   subgraph CRM["Carpla CRM"]
     c1("Store the package in the sale request list, status 'Chờ báo giá' (FR-03-05-INT)")
-    d4{"Retry or Close?"}
   end
   start --> d1
   d1 -->|"[no]"| s1 --> m1
