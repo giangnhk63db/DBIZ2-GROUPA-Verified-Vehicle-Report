@@ -108,7 +108,7 @@ Sources swept, one diagram per pass: Use Case, Sequence, Context, CVCA, Architec
 | FR-03-08-BE2 | FR-03-08 | BE | API: read the stored quote for the quoted state of S-F03-03 | S | 4 | Yes | Yes |
 | FR-03-08-INT | FR-03-08 | INT | Carpla CRM submits the quote to the TASCO Mobility System max 3 attempts in total, 5 seconds apart; TASCO stores the quote and acknowledges | M | 8 | Yes | No |
 | FR-03-09-INT | FR-03-09 | INT | Send push notification to the car owner's device when a quote is stored | M | 8 | Yes | Yes |
-| FR-03-10-FE | FR-03-10 | FE | Display S-F03-04: vehicle card, request card, quote card, waiting banner, status badge, error popup | S | 4 | Yes | No |
+| FR-03-10-FE | FR-03-10 | FE | Display S-F03-04: vehicle card, request card, quote card, waiting banner, status badge, error popup, success popup | S | 4 | Yes | No |
 | FR-03-10-BE | FR-03-10 | BE | API: read the vehicle, the sent request and the quote, max 3 attempts in total, 5 seconds apart | S | 4 | Yes | No |
 
 33 L2 functions, 64 L3 work items, 424 base hours. No row is above the 16-hour ceiling.
