@@ -92,11 +92,11 @@ Sources swept, one diagram per pass: Use Case, Sequence, Context, CVCA, Architec
 | FR-03-01-BE2 | FR-03-01 | BE | Rule: compare declared mileage with verified minimum mileage (reject when more than 20% below) before the request is created | S | 4 | Yes | No |
 | FR-03-02-FE | FR-03-02 | FE | Display updating banner and "—" legal badges on S-F03-01 while the legal status is updated | S | 4 | Yes | No |
 | FR-03-02-BE | FR-03-02 | BE | Query Vehicle Inspection Portal through the existing FR-01-10-INT connector max 3 attempts in total, 5 seconds apart, insert result into report, tag "Chưa xác minh" when no record or no response | S | 4 | Yes | No |
-| FR-03-03-FE | FR-03-03 | FE | Display updating banner and "—" legal badges on S-F03-01 while the legal status is updated | S | 4 | Yes | No |
+| FR-03-03-FE | FR-03-03 | FE | Display updating banner and "—" inspection badges on S-F03-01 while the inspected status is updated | S | 4 | Yes | No |
 | FR-03-03-BE | FR-03-03 | BE | Query Traffic Fine Lookup Portal through the existing FR-01-11-INT connector max 3 attempts in total, 5 seconds apart, insert result into report, tag "Chưa xác minh" when no record or no response | S | 4 | Yes | No |
-| FR-03-04-FE | FR-03-04 | FE | Display updating banner and "—" legal badges on S-F03-01 while the legal status is updated | S | 4 | Yes | No |
+| FR-03-04-FE | FR-03-04 | FE | Display updating banner and "—" unpaid traffic fines badges on S-F03-01 while the unpaid traffic fines status is updated | S | 4 | Yes | No |
 | FR-03-04-BE | FR-03-04 | BE | Query Secured Transaction Registry Portal through the existing FR-01-12-INT connector (max 3 attempts in total, 5 seconds apart), insert the mortgage status into the report, tag "Chưa xác minh" when no record or no response | S | 4 | Yes | No |
-| FR-03-05-FE | FR-03-05 | FE | Display success popup and error popup (Retry/Close) after forwarding on S-F03-01; closing the success popup opens S-F03-04 | S | 4 | Yes | No |
+| FR-03-05-FE | FR-03-05 | FE | Display updating banner and "—" mortgage badges on S-F03-01 while the unpaid traffic fines status is updated. Display success popup and error popup (Retry/Close) after forwarding on S-F03-01; closing the success popup opens S-F03-04 | S | 4 | Yes | No |
 | FR-03-05-BE | FR-03-05 | BE | Assemble the package: owner name, current mileage, desired price, phone number, verified report (identification, condition, legal status, maintenance history) and latest market price (marked unavailable if none) | M | 8 | Yes | No |
 | FR-03-05-INT | FR-03-05 | INT | Forward the package to Carpla CRM, retry up to 3 times 5 seconds apart | M | 8 | Yes | Yes |
 | FR-03-06-FE | FR-03-06 | FE | Display S-F03-02 sale request list with loading, empty and error popup states | S | 4 | Yes | No |
