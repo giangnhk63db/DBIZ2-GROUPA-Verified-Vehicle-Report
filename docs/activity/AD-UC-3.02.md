@@ -45,7 +45,7 @@ swimlane-beta TB
 Reading notes:
 
 - `p1` is the portal's answer. When the portal has no record or does not respond, the flow still reaches `d1`, which covers both cases and takes the [no] branch.
-- The merge `m1` joins the two outcomes. In both cases the flow continues, so the sale request is never blocked by this check.
+- The merge `m1` joins the two outcomes. In both cases the flow continues, so the sale request is never blocked by this updates.
 - The connector is the existing FR-01-10-INT. `s1` displays the updating banner and the "—" inspection badge (FR-03-02-FE). The unpaid traffic fines and mortgage badges FR-03-03-FE and FR-03-04-FE are drawn in AD-UC-3.03 and AD-UC-3.04. The banner is shared by the three updates and stays while they are running; when all three have finished, AD-UC-3.05 starts.
 
 ## 2. Node trace
