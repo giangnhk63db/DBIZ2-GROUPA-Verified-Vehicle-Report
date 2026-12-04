@@ -11,9 +11,9 @@
 | Trigger | The car owner opens the sale request form S-F03-01 |
 | Preconditions | The car owner is signed in and the vehicle report exists for the car. |
 | Success end state | One `Sale request` in state `Created` exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started. |
-| Failure end state | No sale request is created; the car owner sees why and can correct the input. |
+| Failure end state | No sale request is created; the car owner sees why (field error, mileage error or error popup) and can correct the input or close the popup. |
 | FRs covered | FR-03-01 |
-| Business rules applied | Declared mileage must not be more than 20% below the verified minimum mileage (FR-03-01-BE2) |
+| Business rules applied | Declared mileage must not be more than 20% below the verified minimum mileage (FR-03-01-BE2). "Creating the sale request is tried at most 3 times, 5 seconds apart (FR-03-01-BE) |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
@@ -69,11 +69,12 @@ Reading notes:
 | s1 | Action | Display inline error, keep Submit disabled | FR-03-01-FE |
 | s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2 |
 | d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2 |
-| d3 | Decision | Sale request created? | FR-03-01-BE |
 | s3 | Action | Display mileage error, send nothing | FR-03-01-BE2 |
+| s4 | Action | Create sale request, max 3 tries, 5 seconds apart | FR-03-01-BE |
+| d3 | Decision | Sale request created? | FR-03-01-BE |
+| s5 | Action | Display error popup with Retry and Close | FR-03-01-FE |
 | a4 | Action | Choose Retry or Close | FR-03-01-FE |
 | d4 | Decision | Retry or Close? | FR-03-01-FE |
-| s4 | Action | Create sale request | FR-03-01-BE |
 | o1 | Object node | Sale request [Created] | FR-03-01-BE (state value) |
 
 ## 3. Branches and acceptance tests
@@ -83,6 +84,8 @@ Reading notes:
 | d1 [no] | the phone number has 9 digits | the car owner enters it | an inline error is displayed, Submit stays disabled and nothing is sent |
 | d1 [yes] → d2 [yes] | the verified minimum mileage is 50.000 km | the car owner declares 39.000 km and taps Submit | no sale request is created and a mileage error is displayed |
 | d1 [yes] → d2 [no] | the verified minimum mileage is 50.000 km and all fields are valid | the car owner declares 45.500 km and taps Submit | one sale request in state Created exists |
+| d3 [no] → d4 [Retry] | the sale request cannot be created after 3 tries (5 seconds apart) | the car owner taps Retry | the system tries to create the sale request again |
+| d3 [no] → d4 [Close] | the sale request cannot be created after 3 tries (5 seconds apart) | the car owner taps Close | the popup closes and no sale request is created |
 
 ## 4. Object states used
 
@@ -106,9 +109,9 @@ Reading notes:
 
 | Check | Result | By | Date |
 |---|---|---|---|
-| Renders on mermaid.live | Pass | | |
-| Every decision has guards on all outgoing flows | Pass | | |
-| Every fork has a matching join | Pass (no fork) | | |
-| Every system action cites an FR | Pass | | |
-| Every FR of UC-3.01 appears in the diagram | Pass (FR-03-01) | | |
-| Lane names match the Context Diagram | Pass | | |
+| Renders on mermaid.live | Pass | Nguyễn Hương Giang | |
+| Every decision has guards on all outgoing flows | Pass | Nguyễn Hương Giang | |
+| Every fork has a matching join | Pass (no fork) | Nguyễn Hương Giang | |
+| Every system action cites an FR | Pass | Nguyễn Hương Giang | |
+| Every FR of UC-3.01 appears in the diagram | Pass (FR-03-01) | Nguyễn Hương Giang | |
+| Lane names match the Context Diagram | Pass | Nguyễn Hương Giang | |
