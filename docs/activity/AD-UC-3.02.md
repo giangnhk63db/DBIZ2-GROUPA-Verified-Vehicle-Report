@@ -24,7 +24,7 @@ swimlane-beta TB
   subgraph SYS["TASCO Mobility System"]
     start@{ shape: sm-circ }
     s1("Display updating banner and '—' inspection badge on S-F03-01 (FR-03-02-FE)")
-    s2("Query inspection status by license plate and VIN, max 3 tries (FR-03-02-BE)")
+    s2("Query inspection status by license plate and VIN, max 3 attempts (FR-03-02-BE)")
     d1{"Portal returned data<br>within 3 tries?"}
     s3("Insert inspection validity in the report (FR-03-02-BE)")
     o1["Inspection status [Have data]"]
@@ -53,7 +53,7 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | s1 | Action | Display updating banner and "—" inspection badge | FR-03-02-FE |
-| s2 | Action | Query inspection status, max 3 tries | FR-03-02-BE |
+| s2 | Action | Query inspection status, max 3 attempts | FR-03-02-BE |
 | p1 | Action (external lane) | Return inspection validity | FR-03-02, FR-01-10-INT |
 | d1 | Decision | Portal returned data within 3 tries? | FR-03-02 |
 | s3 | Action | Insert inspection validity in the report | FR-03-02-BE |
