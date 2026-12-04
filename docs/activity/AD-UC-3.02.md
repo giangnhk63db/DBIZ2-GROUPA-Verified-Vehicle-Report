@@ -13,7 +13,7 @@
 | Success end state | The verified report holds the inspection validity. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the inspection status field; the flow continues. |
 | FRs covered | FR-03-02 (FR-03-02-FE, FR-03-02-BE) |
-| Business rules applied | Each portal is retried at most 3 times. |
+| Business rules applied | Each portal is queried up to 3 attempts in total, 5 seconds apart (FR-03-02-BE). |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
