@@ -27,6 +27,7 @@ swimlane-beta TB
     a2("Choose Retry or Close (FR-03-06-FE)")
     a3("Select a request from the list")
     a4("Evaluate the preliminary price from the report")
+    d2{"Retry or Close?"}
     stop1@{ shape: fr-circ }
     stop2@{ shape: fr-circ }
   end
@@ -34,7 +35,6 @@ swimlane-beta TB
     m1{" "}
     d1{"List loaded within 3 tries?<br>(FR-03-06-BE)"}
     c1("Display error popup with Retry and Close (FR-03-06-FE)")
-    d2{"Retry or Close?"}
     d3{"Any sale request exist?"}
     c2("Display empty message (FR-03-06-FE)")
     c3("Display the list, newest first, with owner name, VIN, model, desired price and status (FR-03-06-FE)")
