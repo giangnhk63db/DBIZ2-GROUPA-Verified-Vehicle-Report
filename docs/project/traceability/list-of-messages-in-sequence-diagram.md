@@ -156,30 +156,64 @@
 | SEQ: S-7.19 | 07 - 12-week Backfill and 180-day Sync | [Sufficient sample] Save the price record with the back-calculation flag (displayed as “Estimated”) | Market Price Service | Weekly Price DB |  |
 | SEQ: S-7.20 | 07 - 12-week Backfill and 180-day Sync | Backfill completed | Market Price Service | Verified Vehicle Report |  |
 | SEQ: S-7.21 | 07 - 12-week Backfill and 180-day Sync | Display the market price and 12-week price trend chart | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-8.01 | 08 - Stop Tracking | Delete the vehicle or mark it as sold | Car Owner | Verified Vehicle Report |  |
-| SEQ: S-8.02 | 08 - Stop Tracking | Request to stop price tracking | Verified Vehicle Report | Market Price Service |  |
-| SEQ: S-8.03 | 08 - Stop Tracking | Remove the vehicle from the weekly job | Market Price Service | Market Price Service |  |
-| SEQ: S-8.04 | 08 - Stop Tracking | Confirm request | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-8.05 | 08 - Stop Tracking | Market price tracking has been stopped | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-9.01 | 09 - Submit Sale Request | Enter desired price, current ODO and phone number | Car Owner | TASCO Mobility System |  |
-| SEQ: S-9.02 | 09 - Submit Sale Request | Click Submit sale request | Car Owner | TASCO Mobility System |  |
-| SEQ: S-9.03 | 09 - Submit Sale Request | [par: UC-3.03] Query plate/VIN | TASCO Mobility System | Vehicle Inspection Portal |  |
-| SEQ: S-9.04 | 09 - Submit Sale Request | [par: UC-3.03] Inspection validity | Vehicle Inspection Portal | TASCO Mobility System |  |
-| SEQ: S-9.05 | 09 - Submit Sale Request | [par: UC-3.04] Query unpaid fines | TASCO Mobility System | Traffic Fine Lookup Portal |  |
-| SEQ: S-9.06 | 09 - Submit Sale Request | [par: UC-3.04] Fine status | Traffic Fine Lookup Portal | TASCO Mobility System |  |
-| SEQ: S-9.07 | 09 - Submit Sale Request | [par: UC-3.05] Query mortgage status | TASCO Mobility System | Secured Transaction Registry Portal |  |
-| SEQ: S-9.08 | 09 - Submit Sale Request | [par: UC-3.05] Mortgage status | Secured Transaction Registry Portal | TASCO Mobility System |  |
-| SEQ: S-9.09 | 09 - Submit Sale Request | [Any API gateway fails] Block submit and show error | TASCO Mobility System | Car Owner |  |
-| SEQ: S-9.10 | 09 - Submit Sale Request | [All checks succeed – vehicle mortgaged] Attach Red Flag to report | TASCO Mobility System | TASCO Mobility System |  |
-| SEQ: S-9.11 | 09 - Submit Sale Request | [All checks succeed] Bundle desired price, current ODO, phone number and verified vehicle report (identification & status) | TASCO Mobility System | TASCO Mobility System |  |
-| SEQ: S-9.12 | 09 - Submit Sale Request | [All checks succeed] Forward data package | TASCO Mobility System | Carpla CRM |  |
-| SEQ: S-9.13 | 09 - Submit Sale Request | [All checks succeed] Request submitted successfully | TASCO Mobility System | Car Owner |  |
-| SEQ: S-10.01 | 10 - Staff Review and Car Owner Preliminary Quote | Open internal system | Carpla Staff | Carpla CRM |  |
-| SEQ: S-10.02 | 10 - Staff Review and Car Owner Preliminary Quote | Show Verified Report (Identification & Legal status), desired price, market price, current ODO and phone number | Carpla CRM | Carpla Staff |  |
-| SEQ: S-10.03 | 10 - Staff Review and Car Owner Preliminary Quote | Evaluate maintenance, fines, mortgage, price | Carpla Staff | Carpla Staff |  |
-| SEQ: S-10.04 | 10 - Staff Review and Car Owner Preliminary Quote | Input suggested quote range | Carpla Staff | Carpla CRM |  |
-| SEQ: S-10.05 | 10 - Staff Review and Car Owner Preliminary Quote | Submit preliminary quote | Carpla CRM | TASCO Mobility System |  |
-| SEQ: S-10.06 | 10 - Staff Review and Car Owner Preliminary Quote | Push notification | TASCO Mobility System | Car Owner |  |
-| SEQ: S-10.07 | 10 - Staff Review and Car Owner Preliminary Quote | Open app and view quote | Car Owner | TASCO Mobility System |  |
-| SEQ: S-10.08 | 10 - Staff Review and Car Owner Preliminary Quote | Display preliminary quote | TASCO Mobility System | Car Owner |  |
-| SEQ: S-10.09 | 10 - Staff Review and Car Owner Preliminary Quote | Decide to accept and book Physical Inspection at showroom | Car Owner | Car Owner |  |
+| SEQ: S-8.01 | 08 - Submit Sale Request | Enter current ODO, desired price and phone number | Car Owner | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.02 | 08 - Submit Sale Request | [Input not valid] Display FE validate error and keep Submit disabled | TASCO Mobility System | Car Owner | UC-3.01 |
+| SEQ: S-8.03 | 08 - Submit Sale Request | [Input valid] Click Submit sale request | Car Owner | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.04 | 08 - Submit Sale Request | [Input valid] Validate declared ODO against verified minimum mileage | TASCO Mobility System | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.05 | 08 - Submit Sale Request | [Declared mileage is more than 20% below the verified minimum mileage] Display BE validate error, nothing is sent | TASCO Mobility System | Car Owner | UC-3.01 |
+| SEQ: S-8.06 | 08 - Submit Sale Request | [Declared mileage valid] Create sale request (up to 3 attempts in total, 5 seconds apart) | TASCO Mobility System | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.07 | 08 - Submit Sale Request | [Sale request cannot be created after 3 attempts] Display error popup with Retry and Close | TASCO Mobility System | Car Owner | UC-3.01 |
+| SEQ: S-8.08 | 08 - Submit Sale Request | [Car owner taps Retry] Tap Retry | Car Owner | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.09 | 08 - Submit Sale Request | [Car owner taps Retry] Create sale request again (up to 3 attempts in total, 5 seconds apart) | TASCO Mobility System | TASCO Mobility System | UC-3.01 |
+| SEQ: S-8.10 | 08 - Submit Sale Request | [Sale request created] Display banner updating legal status (inspection, unpaid traffic fines, mortgage) | TASCO Mobility System | Car Owner | UC-3.01 |
+| SEQ: S-8.11 | 08 - Submit Sale Request | [Sale request created] Query inspection status | TASCO Mobility System | Vehicle Inspection Portal | UC-3.02 |
+| SEQ: S-8.12 | 08 - Submit Sale Request | [Portal returns data] Inspection validity | Vehicle Inspection Portal | TASCO Mobility System | UC-3.02 |
+| SEQ: S-8.13 | 08 - Submit Sale Request | [Portal returns data] Insert inspection status in report | TASCO Mobility System | TASCO Mobility System | UC-3.02 |
+| SEQ: S-8.14 | 08 - Submit Sale Request | [No record or no response] Insert tag "Chưa xác minh" in inspection status field in report | TASCO Mobility System | TASCO Mobility System | UC-3.02 |
+| SEQ: S-8.15 | 08 - Submit Sale Request | [Sale request created] Query unpaid traffic fine status | TASCO Mobility System | Traffic Fine Lookup Portal | UC-3.03 |
+| SEQ: S-8.16 | 08 - Submit Sale Request | [Portal returns data] Unpaid traffic fines | Traffic Fine Lookup Portal | TASCO Mobility System | UC-3.03 |
+| SEQ: S-8.17 | 08 - Submit Sale Request | [Portal returns data] Insert unpaid traffic fines in report | TASCO Mobility System | TASCO Mobility System | UC-3.03 |
+| SEQ: S-8.18 | 08 - Submit Sale Request | [No record or no response] Insert tag "Chưa xác minh" in unpaid traffic fine status field in report | TASCO Mobility System | TASCO Mobility System | UC-3.03 |
+| SEQ: S-8.19 | 08 - Submit Sale Request | [Sale request created] Query mortgage status | TASCO Mobility System | Secured Transaction Registry Portal | UC-3.04 |
+| SEQ: S-8.20 | 08 - Submit Sale Request | [Portal returns data] Mortgage status | Secured Transaction Registry Portal | TASCO Mobility System | UC-3.04 |
+| SEQ: S-8.21 | 08 - Submit Sale Request | [Portal returns data] Insert mortgage status in report | TASCO Mobility System | TASCO Mobility System | UC-3.04 |
+| SEQ: S-8.22 | 08 - Submit Sale Request | [No record or no response] Insert tag "Chưa xác minh" in mortgage status field in report | TASCO Mobility System | TASCO Mobility System | UC-3.04 |
+| SEQ: S-8.23 | 08 - Submit Sale Request | [Sale request created] Retrieve latest market price | TASCO Mobility System | TASCO Mobility System | UC-3.05 |
+| SEQ: S-8.24 | 08 - Submit Sale Request | [No market price exists] Mark the price as unavailable in market price field in report | TASCO Mobility System | TASCO Mobility System | UC-3.05 |
+| SEQ: S-8.25 | 08 - Submit Sale Request | [Sale request created] Bundle owner name, current ODO, desired price, phone number, verified vehicle report and market price | TASCO Mobility System | TASCO Mobility System | UC-3.05 |
+| SEQ: S-8.26 | 08 - Submit Sale Request | [Sale request created] Forward data package (up to 3 attempts in total, 5 seconds apart) | TASCO Mobility System | Carpla CRM | UC-3.05 |
+| SEQ: S-8.27 | 08 - Submit Sale Request | [Forwarding fails after 3 attempts] Display error popup with Retry and Close | TASCO Mobility System | Car Owner | UC-3.05 |
+| SEQ: S-8.28 | 08 - Submit Sale Request | [Car owner taps Retry] Tap Retry | Car Owner | TASCO Mobility System | UC-3.05 |
+| SEQ: S-8.29 | 08 - Submit Sale Request | [Car owner taps Retry] Forward data package again (up to 3 attempts in total, 5 seconds apart) | TASCO Mobility System | Carpla CRM | UC-3.05 |
+| SEQ: S-8.30 | 08 - Submit Sale Request | [Forwarded] Package stored with status "Chờ báo giá" | Carpla CRM | TASCO Mobility System | UC-3.05 |
+| SEQ: S-8.31 | 08 - Submit Sale Request | [Forwarded] Display success popup, request submitted | TASCO Mobility System | Car Owner | UC-3.05 |
+| SEQ: S-9.01 | 09 - Staff Review and Car Owner Preliminary Quote | Open sale request list | Carpla Staff | Carpla CRM | UC-3.06 |
+| SEQ: S-9.02 | 09 - Staff Review and Car Owner Preliminary Quote | [Cannot load the list after max 3 attempts, 5 seconds apart] Display error popup with Retry and Close | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.03 | 09 - Staff Review and Car Owner Preliminary Quote | [Staff taps Retry] Tap Retry | Carpla Staff | Carpla CRM | UC-3.06 |
+| SEQ: S-9.04 | 09 - Staff Review and Car Owner Preliminary Quote | [Staff taps Retry] Load the list again | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.05 | 09 - Staff Review and Car Owner Preliminary Quote | [No sale request] Display empty message | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.06 | 09 - Staff Review and Car Owner Preliminary Quote | [List loaded] Display list of requests, newest first, with owner name, VIN, vehicle model, desired price and status | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.07 | 09 - Staff Review and Car Owner Preliminary Quote | [List loaded] Select a request | Carpla Staff | Carpla CRM | UC-3.06 |
+| SEQ: S-9.08 | 09 - Staff Review and Car Owner Preliminary Quote | [Package complete] Display car owner declared info (name of owner, phone, ODO, desired price), verified vehicle report (identification, condition, legal status) and market price with complete fields | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.09 | 09 - Staff Review and Car Owner Preliminary Quote | [Field missing or not verified] Display the same report, missing fields display "Chưa xác minh" with a banner | Carpla CRM | Carpla Staff | UC-3.06 |
+| SEQ: S-9.10 | 09 - Staff Review and Car Owner Preliminary Quote | [List loaded] Evaluate preliminary price based on packaged report | Carpla Staff | Carpla Staff | UC-3.06 |
+| SEQ: S-9.11 | 09 - Staff Review and Car Owner Preliminary Quote | [Request already quoted] Display read-only report and price quoted, no button to enter preliminary quote | Carpla CRM | Carpla Staff | UC-3.07 |
+| SEQ: S-9.12 | 09 - Staff Review and Car Owner Preliminary Quote | [No quote yet] Input lowest price and highest price | Carpla Staff | Carpla CRM | UC-3.07 |
+| SEQ: S-9.13 | 09 - Staff Review and Car Owner Preliminary Quote | [Input not valid] Display FE validate error, nothing is sent | Carpla CRM | Carpla Staff | UC-3.07 |
+| SEQ: S-9.14 | 09 - Staff Review and Car Owner Preliminary Quote | [Input valid] Click Send quote | Carpla Staff | Carpla CRM | UC-3.07 |
+| SEQ: S-9.15 | 09 - Staff Review and Car Owner Preliminary Quote | [Input valid] Store quote and set request status in request list to "Đã gửi báo giá" | Carpla CRM | Carpla CRM | UC-3.07 |
+| SEQ: S-9.16 | 09 - Staff Review and Car Owner Preliminary Quote | [Input valid] Submit preliminary quote (after max 3 attempts, 5 seconds apart) | Carpla CRM | TASCO Mobility System | UC-3.07 |
+| SEQ: S-9.17 | 09 - Staff Review and Car Owner Preliminary Quote | [Submit fails after max 3 retries] Display error popup with Retry and Close | Carpla CRM | Carpla Staff | UC-3.07 |
+| SEQ: S-9.18 | 09 - Staff Review and Car Owner Preliminary Quote | [Staff taps Retry] Tap Retry | Carpla Staff | Carpla CRM | UC-3.07 |
+| SEQ: S-9.19 | 09 - Staff Review and Car Owner Preliminary Quote | [Staff taps Retry] Submit preliminary quote again (after max 3 attempts, 5 seconds apart) | Carpla CRM | TASCO Mobility System | UC-3.07 |
+| SEQ: S-9.20 | 09 - Staff Review and Car Owner Preliminary Quote | [Staff taps Close] Revert request status to "Chờ báo giá" | Carpla CRM | Carpla CRM | UC-3.07 |
+| SEQ: S-9.21 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Store quote | TASCO Mobility System | TASCO Mobility System | UC-3.07 |
+| SEQ: S-9.22 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Quote stored | TASCO Mobility System | Carpla CRM | UC-3.07 |
+| SEQ: S-9.23 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Display success popup, on close return to the list | Carpla CRM | Carpla Staff | UC-3.07 |
+| SEQ: S-9.24 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Push notification | TASCO Mobility System | Car Owner | UC-3.07 |
+| SEQ: S-9.25 | 09 - Staff Review and Car Owner Preliminary Quote | Open app and tap Xem yêu cầu bán xe (or close the success popup of S-F03-01) | Car Owner | TASCO Mobility System | UC-3.08 |
+| SEQ: S-9.26 | 09 - Staff Review and Car Owner Preliminary Quote | Display vehicle and sent request | TASCO Mobility System | Car Owner | UC-3.08 |
+| SEQ: S-9.27 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote has been sent] Display price range, sent time and badge Đã có báo giá | TASCO Mobility System | Car Owner | UC-3.08 |
+| SEQ: S-9.28 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote not sent yet] Display waiting banner and dash instead of the price | TASCO Mobility System | Car Owner | UC-3.08 |
+| SEQ: S-9.29 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote arrives while the car owner is on the screen] Display success popup Đã nhận báo giá | TASCO Mobility System | Car Owner | UC-3.08 |
+| SEQ: S-9.30 | 09 - Staff Review and Car Owner Preliminary Quote | [System cannot read the quote after max 3 attempts, 5 seconds apart] Display error popup with Retry and Close | TASCO Mobility System | Car Owner | UC-3.08 |
