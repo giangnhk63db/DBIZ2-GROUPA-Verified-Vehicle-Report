@@ -1,7 +1,5 @@
 # Screen Spec: S-F03-04 View preliminary quote
- 
-## 1. Purpose
- 
+
 | Field | Value |
 | ----- | ----- |
 | Screen ID | S-F03-04 |
@@ -16,6 +14,8 @@
 | Figma frame | [Verified Vehicle Report \- S-F03-01 and S-F03-04](https://www.figma.com/design/C0hM92cku1UhbITMOXxvgD/Verified-Vehicle-Report---S-F03-01--S-F03-03--5-states-?node-id=28-314&t=wpsxsdbmviJiQl5m-0), page S-F03-04|
 | Status | Reviewed |
  
+## 1. Purpose
+
 **Shown when:** the car owner taps the fixed bottom button "Xem yêu cầu bán xe" of S-F01-02 (this button replaces "Gửi yêu cầu bán xe" once a sale request exists), or closes the success popup of S-F03-01 right after sending the request. The screen shows the vehicle, the request that the car owner sent and the preliminary quote from Carpla, or a waiting message when the quote has not been sent yet.
  
 **The user leaves this screen when:** the car owner goes back to S-F01-02 with the Back arrow of the Top bar.
