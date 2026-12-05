@@ -24,15 +24,16 @@
 
 ![S-F03-01](img/S-F03-01-default.png)
 
-| Default, numbered | Loading, numbered | Error validate FE, numbered | Error API, numbered | Success, numbered |
-| ----- | ----- | ----- | ----- | ----- |
-| ![S-F03-01-default-number](img/img-numbered/S-F03-01-default-numbered.png) | ![S-F03-01-loading-number](img/img-numbered/S-F03-01-loading-numbered.png) | ![S-F03-01-error-validate-FE-number](img/img-numbered/S-F03-01-error-validate-FE-numbered.png) | ![S-F03-01-error-API-number](img/img-numbered/S-F03-01-error-API-numbered.png) | ![S-F03-01-success-number](img/img-numbered/S-F03-01-success-numbered.png) |
+| Default, numbered | Loading, numbered | Error validate FE, numbered | Error validate BE, numbered | Error API, numbered | Success, numbered |
+| ----- | ----- | ----- | ----- | ----- || ----- |
+| ![S-F03-01-default-number](img/img-numbered/S-F03-01-default-numbered.png) | ![S-F03-01-loading-number](img/img-numbered/S-F03-01-loading-numbered.png) | ![S-F03-01-error-validate-FE-number](img/img-numbered/S-F03-01-error-validate-FE-numbered.png) | ![S-F03-01-error-validate-BE-number](img/img-numbered/S-F03-01-error-BE-numbered.png) | ![S-F03-01-error-API-number](img/img-numbered/S-F03-01-error-API-numbered.png) || ![S-F03-01-success-number](img/img-numbered/S-F03-01-success-numbered.png) |
 
 | State | Image |
 | ----- | ----- |
 | Default | `img/S-F03-01-default.png` |
 | Loading | `img/S-F03-01-loading.png` |
-| Error (validateFE) | `img/S-F03-01-error-validate-FE.png` |
+| Error (validate FE) | `img/S-F03-01-error-validate-FE.png` |
+| Error (validate BE) | `img/S-F03-01-error-validate-BE.png` |
 | Error API | `img/S-F03-01-error-API.png` |
 | Success | `img/S-F03-01-success.png` |
 
