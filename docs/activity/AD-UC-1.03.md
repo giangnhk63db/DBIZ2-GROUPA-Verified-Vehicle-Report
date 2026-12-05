@@ -13,7 +13,7 @@
 | Success end state | Toll station history is successfully retrieved, parsed, distance calculated, and displayed on UI |
 | Failure end state(s) | Connection timeout or API failure exceeds max 3 retries, leading to an error notification |
 | FRs covered | FR-01-03-FE, FR-01-03-BE, FR-01-03-INT |
-| Business rules applied | BR-RET-01 (VETC Integration Retry Rule) |
+| Business rules applied | BR-RET-01 |
 | Version / status | v0.3 · Reviewed |
 | Author | Đinh Thu Thảo |
 
