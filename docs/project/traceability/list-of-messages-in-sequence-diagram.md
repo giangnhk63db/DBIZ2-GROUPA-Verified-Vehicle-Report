@@ -26,7 +26,7 @@
 | SEQ: S-2.10 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
 | SEQ: S-2.11 | 02 - Maintenance & Repair History and Upload External Invoice | Retry, new cycle | Car Owner | TASCO Mobility System | [Thử lại] |
 | SEQ: S-2.12 | 02 - Maintenance & Repair History and Upload External Invoice | Tap "Tải hóa đơn lên", sheet opens | Car Owner | TASCO Mobility System | UC-1.05 |
-| SEQ: S-2.13 | 02 - Maintenance & Repair History and Upload External Invoice | Choose a file, or take a photo | Car Owner | TASCO Mobility System | loop m1 |
+| SEQ: S-2.13 | 02 - Maintenance & Repair History and Upload External Invoice | Choose a file, or take a photo | Car Owner | TASCO Mobility System | loop until the car owner confirms a valid file (AD-UC-1.05 m1) |
 | SEQ: S-2.14 | 02 - Maintenance & Repair History and Upload External Invoice | Check file type and size | TASCO Mobility System | TASCO Mobility System | BR-FILE-01 |
 | SEQ: S-2.15 | 02 - Maintenance & Repair History and Upload External Invoice | Show Error validate FE inline error | TASCO Mobility System | Car Owner | [file invalid] |
 | SEQ: S-2.16 | 02 - Maintenance & Repair History and Upload External Invoice | Choose another file | Car Owner | TASCO Mobility System | [Chọn tệp khác / Remove file] |
