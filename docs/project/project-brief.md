@@ -44,8 +44,8 @@ Measures agreed with the client are in [the CVCA](/docs/context/cvca.md) (stakeh
 
 | When | Milestone | What the client sees |
 | ----- | ----- | ----- |
-| After Lesson 4 | Senior Meeting: project scope confirmation | CVCA, Context Diagram, Use Case Diagram, Sequence Diagrams, architecture |
-| After Lesson 6 | Midterm | Function List, cost and capital budgeting (W0 to W6) |
-| After Lesson 8 | Senior Meeting: Final Package Review | Activity diagrams, usage flow, screens and Screen Specs |
+| After Lesson 4 | Senior Meeting: project scope confirmation | CVCA, Context Diagram, Use Case Diagram, Sequence Diagrams |
+| After Lesson 6 and Guest Lecture | Midterm | Function List, cost and capital budgeting (W0 to W6) |
+| After Lesson 8 and Workshop | Senior Meeting: Final Package Review | Activity diagrams, usage flow, screens and Screen Specs, architecture |
 
 The whole folder is handed to DBIZ3, where the team builds the product with AI coding agents.  
