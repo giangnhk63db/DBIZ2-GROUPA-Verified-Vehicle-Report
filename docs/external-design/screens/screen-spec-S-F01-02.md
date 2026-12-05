@@ -1,14 +1,17 @@
 # Screen Spec: S-F01-02 Vehicle Profile
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Screen ID | S-F01-02 |
-| Screen name | Vehicle Profile (Vietnamese UI title: "Hồ sơ xe") |
+| Screen name | Vehicle Profile (Vietnamese UI title in Top bar: "Hồ sơ xe"). Includes inline legal verification breakdown and result/error popups; triggers external invoice upload sheet (S-F01-04-modal-*) |
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.03, AD-UC-1.05, AD-UC-1.06, AD-UC-1.07 (entered after AD-UC-1.01) |
-| Mockup image | img/S-F01-02-default.png |
+| Linked requirements | FR-01-01 to FR-01-13, FR-02-09, FR-03-01, FR-03-10 (FE, INT, BE), see section 7 |
+| Mockup images | img/S-F01-02-default.png, img/img-numbered/S-F01-02-default-numbered.png, state images of the main screen (Empty, Loading) and its result/error popups (PNG, section 2) |
+| Frame width | 360 px |
+| Figma frame | [Vehicle Identification & Status \- S-F01-02](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status) |
 | Status | Reviewed |
 
 ## 1. Purpose
@@ -16,7 +19,6 @@
 **Shown when:** A signed-in Car Owner submits a valid 17-character VIN on S-F01-01 and dismisses the "Đã tạo báo cáo xe" confirmation popup to view the newly initialized Verified vehicle report, or opens an existing vehicle card on the Home screen (S-F00-01).
 
 **The user leaves this screen when:** The Car Owner taps the top-bar back button (S-F00-01), taps "Xem chi tiết" on the mileage card (S-F01-03), taps "Xem tất cả" on the maintenance card (S-F01-04), taps "Xem chi tiết" on the EV battery card (S-F01-05), taps "Xem xu hướng" on the market price card (S-F02-01), or taps the fixed bottom primary CTA ("Gửi yêu cầu bán xe" $\rightarrow$ S-F03-01, or "Xem yêu cầu bán xe" $\rightarrow$ S-F03-04 once a sale request exists under Feature F-03).
-
 ## 2. Mockup
 
 ![S-F01-02](img/S-F01-02-default.png)
