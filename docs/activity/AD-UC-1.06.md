@@ -14,7 +14,7 @@
 | Alternative end state | `stop4`: fewer than 3 valid charging sessions (or no configured reference for the vehicle model), SoH is not calculated and the Empty state is displayed |
 | Failure end state(s) | `stop2`: the charging station data retrieval fails on all 4 attempts (first attempt and 3 retries), the error popup is shown, and the car owner closes it with "Đóng"; the card keeps "—" in all values. If the car owner chooses "Thử lại" instead, the flow does not end: it loops back to `s_load` and a new cycle of up to 4 attempts starts |
 | FRs covered | FR-01-08-FE, FR-01-08-BE, FR-01-08-INT. Used as inputs, not drawn as actions: FR-01-08-INT2 (background sync of the charging sessions read by `d0`), FR-01-08-BE2 (per-model V1, V2 and new-battery reference read by `d2` and `s3`) |
-| Business rules applied | BR-RET-02 (Telemetry Data Retry & Fallback Rule) · BR-SOH-01 (SoH Grade Classification Rule) · BR-SOH-02 (Minimum Charging Sessions Rule) · BR-SOH-03 (SoH Rounding Rule) · BR-SOH-04 (SoH Calculation Frequency & Update Rule) · BR-SOH-05 (SoH Success Notification Trigger Rule) · BR-SOH-06 (SoH Reference Parameters Rule) |
+| Business rules applied | BR-RET-02 · BR-SOH-01 · BR-SOH-02 · BR-SOH-03 · BR-SOH-04 · BR-SOH-05 · BR-SOH-06 |
 | Version / status | v0.7 · Reviewed |
 | Author | Đinh Thu Thảo |
 
