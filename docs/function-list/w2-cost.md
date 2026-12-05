@@ -1,4 +1,4 @@
-# W2 Costing and roll-up: 
+# W2 Costing and roll-up: Verified Vehicle Report
 Fully derived from the W1 function list (`w1-function-list.md`), the effective priorities in the W4_Prioritization sheet (no priority changes are recorded there yet, so they equal the initial priorities) and the class Parameters:
 
 - Person-hours = base hours x AI leverage factor + base hours x verification factor.
