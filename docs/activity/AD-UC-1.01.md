@@ -13,7 +13,7 @@
 | Success end state | 17-character VIN is successfully validated, backend existence is confirmed, a new digital vehicle profile (Verified vehicle report) is initialized in the database, and confirmation popup "Đã tạo báo cáo xe" (Vehicle profile created) is displayed before proceeding to S-F01-02 |
 | Failure end state(s) | VIN initialization is rejected due to invalid character format/length (Error validate FE), non-existent VIN ("Không tìm thấy thông tin xe"), or database/system connection failure ("Lỗi kết nối hệ thống"), returning the user to the input state |
 | FRs covered | FR-01-01-FE, FR-01-01-BE |
-| Business rules applied | BR-VFVR-01: A valid VIN must contain exactly 17 uppercase alphanumeric characters (A-Z excluding I, O, Q, and 0-9) and pass backend existence and checksum validation before initializing a Verified vehicle report |
+| Business rules applied | BR-VFVR-01 |
 | Version / status | v1.0 · Reviewed |
 | Author | Nguyễn Danh Quang |
 
@@ -80,6 +80,12 @@ Reading notes:
 | s6 | Action | Initialize digital vehicle profile (Verified vehicle report) in database | FR-01-01-BE |
 | s7 | Action | Display confirmation popup: title "Đã tạo báo cáo xe", body "Đã khởi tạo báo cáo xe cho số VIN <vehicle.vin>. Hồ sơ phương tiện đã sẵn sàng." | FR-01-01-FE |
 | m1 | Merge | Control node merging format validation failure (s2), connection error (s4), and VIN existence failure (s5) paths | N/A (Control Node) |
+
+**Business rule description**
+
+| Rule ID | Description | Applied Node |
+| :--- | :--- | :--- |
+| BR-VFVR-01 | A VIN must have exactly 17 alphanumeric characters and must not contain the letters I, O or Q; otherwise the system rejects it and shows a format error. | d1 |
 
 ## 3. Branches and acceptance tests
 
