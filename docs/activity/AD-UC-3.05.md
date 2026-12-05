@@ -63,7 +63,7 @@ Reading notes:
 - `m1` merges the two market price outcomes. `m2` is the merge in front of the forward action: the first attempt, the automatic retry after 5 seconds and the manual Retry all enter through it.
 - The 5-second wait between tries is part of the action `s3`, not a separate node. Automatic attempts stop after 3 tries (`d3`). Manual Retry starts a new round of up to 3 tries.
 - "Close" in the error popup ends the flow without forwarding. How the package is sent later is an open question below.
-- Closing the success popup opens S-F03-04 (see section 5).
+- Closing the success popup opens S-F01-02 (see section 5).
 
 ## 2. Node trace
 
@@ -108,7 +108,7 @@ Reading notes:
 | Action | Screen ID |
 |---|---|
 | Display success popup, Display error popup, Choose Retry or Close | S-F03-01 (success and error popup) |
-| Close the success popup | S-F03-01, then opens S-F03-04 |
+| Close the success popup | S-F03-01, then opens S-F01-02 |
 
 ## 6. Open questions
 
