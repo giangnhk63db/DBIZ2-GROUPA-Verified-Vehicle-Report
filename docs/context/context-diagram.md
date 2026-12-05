@@ -40,7 +40,7 @@ flowchart TB
    NEXTGEN -->|"Used-car listing data<br/>(Brand, model; Manufacturing year, mileage, price;<br/>Posting date, listing status, removal date)"| P
    CHOTOT -->|"Used-car listing data<br/>(Brand, model; Manufacturing year, mileage, price;<br/>Posting date, listing status, removal date)"| P
 
-   OWNER -->|"Sell request<br/>(mileage, phone number, desired price)"| P
+   OWNER -->|"Sale request<br/>(mileage, phone number, desired price)"| P
    OWNER -->|"VIN"| P
    OWNER -->|"External invoice (optional)"| P
    OWNER -->|"Refresh request"| P
@@ -50,7 +50,7 @@ flowchart TB
    P -->|"Preliminary quote"| OWNER
    P -->|"Market price & 12-week price chart"| OWNER
 
-   P -->|"Sell request<br/>(mileage, phone number, desired price)"| STAFF
+   P -->|"Sale request<br/>(mileage, phone number, desired price)"| STAFF
    P -->|"Verified vehicle report & market price<br/>(identification & vehicle status)"| STAFF
    STAFF -->|"Preliminary quote"| P
 
@@ -90,7 +90,7 @@ flowchart TB
 | Charging session data | EV charging stations (read only) | EV charging stations |
 | Used-car listings | TASCO Mobility System (cached copy) | Nextgen Việt Nam, Chợ Tốt |
 | Vehicle lookup and refresh requests, external invoice | TASCO Mobility System | Car Owner |
-| Sell requests | TASCO Mobility System | Car Owner |
+| Sale requests | TASCO Mobility System | Car Owner |
 | Preliminary quotes | TASCO Mobility System | Carpla Staff |
 | Invoice authenticity result | Electronic invoice portal (read only) | Electronic invoice portal |
 | Traffic fine status | Traffic fine lookup portal (read only) | Traffic fine lookup portal |
