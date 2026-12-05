@@ -6,16 +6,16 @@ Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](/docs/context/cvca.m
 
 | Use case ID | Use case name | Primary actor | Assigned feature | Login required |
 |---|---|---|---|---|
-| UC-1.01 | Enter VIN to initialize Report | Car Owner | F-01 | |
-| UC-1.02 | View Vehicle Identification | Car Owner | F-01 | |
-| UC-1.03 | View Verified Minimum Mileage | Car Owner | F-01 | |
-| UC-1.04 | View Maintenance & Repair History in Carpla Service | Car Owner | F-01 | |
-| UC-1.05 | Upload External Maintenance & Repair Invoices | Car Owner | F-01 | |
-| UC-1.06 | View Battery State of Health (SoH) | Car Owner | F-01 | |
-| UC-1.07 | Refresh Legal Status | Car Owner | F-01 | |
-| UC-1.08 | View Inspection Status | Car Owner | F-01 | |
-| UC-1.09 | View Unpaid Traffic Fine Status | Car Owner | F-01 | |
-| UC-1.10 | View Mortgage Status | Car Owner | F-01 | |
+| UC-1.01 | Enter VIN to initialize Report | Car Owner | F-01 | Yes |
+| UC-1.02 | View Vehicle Identification | Car Owner | F-01 | Yes |
+| UC-1.03 | View Verified Minimum Mileage | Car Owner | F-01 | Yes |
+| UC-1.04 | View Maintenance & Repair History in Carpla Service | Car Owner | F-01 | Yes |
+| UC-1.05 | Upload External Maintenance & Repair Invoices | Car Owner | F-01 | Yes |
+| UC-1.06 | View Battery State of Health (SoH) | Car Owner | F-01 | Yes |
+| UC-1.07 | Refresh Legal Status | Car Owner | F-01 | Yes |
+| UC-1.08 | View Inspection Status | Car Owner | F-01 | Yes |
+| UC-1.09 | View Unpaid Traffic Fine Status | Car Owner | F-01 | Yes |
+| UC-1.10 | View Mortgage Status | Car Owner | F-01 | Yes |
 | UC-2.01 | View Market Price | Car Owner | F-02 | |
 | UC-2.02 | View 12-Week Price Trend Chart | Car Owner | F-02 | |
 | UC-2.03 | Check Verified Mileage Plausibility | Weekly timer | F-02 | |
