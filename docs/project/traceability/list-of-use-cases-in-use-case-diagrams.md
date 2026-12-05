@@ -23,10 +23,10 @@
 | UC-2.09 | 02 - Market Price | Calculate Market Price and Confidence | - | - |  |  |
 | UC-2.10 | 02 - Market Price | Backfill 12-Week Price History | - | VETC | extend UC-2.06<br>include UC-2.07,08,09 |  |
 | UC-3.01 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Submit Sale Request | Car Owner | - | include UC-3.02,03,04,05 |  |
-| UC-3.02 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Inspection Status | - | Vehicle Inspection Portal |  | Included by UC-3.01 |
-| UC-3.03 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Unpaid Traffic Fine Status | - | Traffic Fine Lookup Portal |  | Included by UC-3.01 |
-| UC-3.04 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Mortgage Status | - | Secured Transaction Registry Portal |  | Included by UC-3.01 |
-| UC-3.05 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Package & Forward Verified Vehicle Report and Market Price to Carpla Staff | - | Carpla CRM |  | Included by UC-3.01 |
+| UC-3.02 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Inspection Status | - | Vehicle Inspection Portal | Included by UC-3.01 |  |
+| UC-3.03 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Unpaid Traffic Fine Status | - | Traffic Fine Lookup Portal | Included by UC-3.01 |  |
+| UC-3.04 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Mortgage Status | - | Secured Transaction Registry Portal | Included by UC-3.01 |  |
+| UC-3.05 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Package & Forward Verified Vehicle Report and Market Price to Carpla Staff | - | Carpla CRM | Included by UC-3.01 |  |
 | UC-3.06 | 03B - Review & Quote (Carpla CRM) | Review Verified Vehicle Report | Carpla Staff | - |  |  |
 | UC-3.07 | 03B - Review & Quote (Carpla CRM) | Send Preliminary Quote to Car Owner | Carpla Staff | TASCO Mobility System |  |  |
 | UC-3.08 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | View Preliminary Quote | Car Owner | - |  |  |
