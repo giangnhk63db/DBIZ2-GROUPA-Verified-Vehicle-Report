@@ -103,8 +103,6 @@ Reading notes:
 
 ## **6\. Open questions**
 
-## 6. Open questions
-
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
 | 1 | S-6.20 gives mileage ±20% and a minimum of ±10,000 km for Level 0. Is the actual mileage window the greater of 20% and 10,000 km, or a different rule? The same question applies to ±40% and ±20,000 km at Level 2 (affects s1, s4) | No | Diagram keeps both values as written in S-06; read as the greater of the two until confirmed |
