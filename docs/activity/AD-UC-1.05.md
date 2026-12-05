@@ -7,7 +7,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System · Electronic Invoice Portal |
-| Inputs (L3-L5) | Context Diagram v1 (flow-03, flow-17, flow-18, flow-05) · Use Case Diagram v2 · Sequence: S-02 v3 (messages S-2.12 to S-2.45) · W1 rows (FR-01-05-FE, FR-01-05-FE2, FR-01-05-BE, FR-01-06-BE, FR-01-07-INT, FR-01-07-BE) · Screens: S-F01-05 (11 states: sheet, popups, camera steps) |
+| Inputs (L3-L5) | Context Diagram v1 (flow-03, flow-17, flow-18, flow-05) · Use Case Diagram v2 · Sequence: S-02 v3 (messages S-2.12 to S-2.45) · W1 rows (FR-01-05-FE, FR-01-05-FE2, FR-01-05-BE, FR-01-06-BE, FR-01-07-INT, FR-01-07-BE) · Screens: S-F01-04 (11 states: sheet, popups, camera steps) |
 | Trigger | Car owner selects upload external maintenance and repair invoice |
 | Preconditions | Vehicle profile exists in the system and car owner is authenticated |
 | Success end state | `stop1` (via `s6`): External invoice file is successfully validated, parsed (or manually completed by the car owner), cross-checked, and merged into the vehicle maintenance history timeline |
@@ -199,24 +199,24 @@ Reading notes:
 
 | Actor action | Screen ID |
 | :---- | :---- |
-| Open maintenance history and select upload invoice (a1) | S-F01-02 -> S-F01-05 (Upload invoice modal, screen 1 Default) |
-| Choose a file or take a photo, then upload it (a2) | S-F01-05 (Upload invoice sheet Default, screen 1: Take photo tile or Choose file tile; Camera and Camera preview steps for a photo) -> S-F01-05 (Loading, screen 2) |
-| Reject invalid file and show error (s1) | S-F01-05 (Error validate FE, screen 3) |
-| Choose another file or close after file rejection (d_fe) | S-F01-05 (Error validate FE, screen 3): Chọn tệp khác goes to S-F01-05 (Upload invoice modal); closing the modal goes to S-F01-02 |
-| Display extracted data on edit and confirmation screen (s4) | S-F01-05 (Review, edit and confirmation, screen 5) |
-| Review and edit extracted invoice info if needed (a_edit) | S-F01-05 (Review, edit and confirmation, screen 5) |
-| Choose to confirm or retake photo (d_rev) | S-F01-05 (Review, screen 5): Xác nhận và tải lên goes to the Loading API state; Chụp lại goes to S-F01-05 (Camera step) |
-| Notify OCR failure or missing fields and open manual entry screen, keep any extracted values (s_ocr) | S-F01-05 (OCR incomplete, screen 4) |
-| Choose to enter manually or choose another file (d_choice) | S-F01-05 (OCR incomplete, screen 4) -> S-F01-05 (Upload invoice modal) if "choose another file" |
-| Fill in missing fields or enter all invoice info manually, then confirm (a_manual) | S-F01-05 (OCR incomplete, screen 4) |
-| Send invoice info via API to verify with Electronic Invoice Portal (s5) | S-F01-05 (Loading API state: fields read-only, Đang xử lý… button, Close sheet disabled) |
-| Reject invoice and show error message (s7) | S-F01-05 (Error validate BE popup, screen 6) |
-| Wait 2 seconds, then retry (s9) | S-F01-05 (Loading API state, one continuous state during all retries, spec SR-015) |
-| Max 3 retries exceeded: log error, notify API error and keep confirmed invoice info (s8) | S-F01-05 (Error API popup, screen 7) |
-| Choose to close or choose another file after rejection (d_rej) | S-F01-05 (Error validate BE popup, screen 6): Đóng closes the popup; Chọn tệp khác goes to S-F01-05 (Upload invoice modal) |
-| Choose to retry or close (d_retry) | S-F01-05 (Error API popup, screen 7): Thử lại sends the confirmed info again and starts a new cycle (shows the Loading API state again); Đóng goes to a_close |
-| Close the Error API popup and stay on the screen with the confirmed info (a_close) | S-F01-05 (Review or OCR incomplete screen behind the popup, screen 5 or 4) |
-| See success popup and updated maintenance timeline, or error message (a3) | S-F01-05 (Success popup, screen 8) -> S-F01-02 on success; S-F01-05 (screen 3 or 6) on rejection |
+| Open maintenance history and select upload invoice (a1) | S-F01-02 -> S-F01-04 (Upload invoice modal, screen 1 Default) |
+| Choose a file or take a photo, then upload it (a2) | S-F01-04 (Upload invoice sheet Default, screen 1: Take photo tile or Choose file tile; Camera and Camera preview steps for a photo) -> S-F01-05 (Loading, screen 2) |
+| Reject invalid file and show error (s1) | S-F01-04 (Error validate FE, screen 3) |
+| Choose another file or close after file rejection (d_fe) | S-F01-04 (Error validate FE, screen 3): Chọn tệp khác goes to S-F01-05 (Upload invoice modal); closing the modal goes to S-F01-02 |
+| Display extracted data on edit and confirmation screen (s4) | S-F01-04 (Review, edit and confirmation, screen 5) |
+| Review and edit extracted invoice info if needed (a_edit) | S-F01-04 (Review, edit and confirmation, screen 5) |
+| Choose to confirm or retake photo (d_rev) | S-F01-04 (Review, screen 5): Xác nhận và tải lên goes to the Loading API state; Chụp lại goes to S-F01-04 (Camera step) |
+| Notify OCR failure or missing fields and open manual entry screen, keep any extracted values (s_ocr) | S-F01-04 (OCR incomplete, screen 4) |
+| Choose to enter manually or choose another file (d_choice) | S-F01-04 (OCR incomplete, screen 4) -> S-F01-04 (Upload invoice modal) if "choose another file" |
+| Fill in missing fields or enter all invoice info manually, then confirm (a_manual) | S-F01-04 (OCR incomplete, screen 4) |
+| Send invoice info via API to verify with Electronic Invoice Portal (s5) | S-F01-04 (Loading API state: fields read-only, Đang xử lý… button, Close sheet disabled) |
+| Reject invoice and show error message (s7) | S-F01-04 (Error validate BE popup, screen 6) |
+| Wait 2 seconds, then retry (s9) | S-F01-04 (Loading API state, one continuous state during all retries, spec SR-015) |
+| Max 3 retries exceeded: log error, notify API error and keep confirmed invoice info (s8) | S-F01-04 (Error API popup, screen 7) |
+| Choose to close or choose another file after rejection (d_rej) | S-F01-04 (Error validate BE popup, screen 6): Đóng closes the popup; Chọn tệp khác goes to S-F01-05 (Upload invoice modal) |
+| Choose to retry or close (d_retry) | S-F01-04 (Error API popup, screen 7): Thử lại sends the confirmed info again and starts a new cycle (shows the Loading API state again); Đóng goes to a_close |
+| Close the Error API popup and stay on the screen with the confirmed info (a_close) | S-F01-04 (Review or OCR incomplete screen behind the popup, screen 5 or 4) |
+| See success popup and updated maintenance timeline, or error message (a3) | S-F01-04 (Success popup, screen 8) -> S-F01-02 on success; S-F01-04 (screen 3 or 6) on rejection |
 
 **Screen state note:** The OCR incomplete / manual entry state is shared by every case where extraction is incomplete (1 to 4 fields missing or invalid, or an unreadable file). Extracted values are pre-filled and missing fields are flagged; the confirm button stays disabled until all 4 fields are provided. The number of pre-filled fields varies with the extraction result, so no separate screen is needed per case. The Error API state is one popup shared by every case where the API call to the Electronic Invoice Portal fails; it shows Thử lại and Đóng after the retries are used up. The screen behind it keeps the confirmed info. The Loading API state is shared by the first attempt, the automatic retries and Thử lại: one continuous state until a result popup appears.
 ## 
