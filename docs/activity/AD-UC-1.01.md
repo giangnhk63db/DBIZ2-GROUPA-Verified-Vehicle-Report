@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| AD ID | `AD-UC-1.01` |
-| Use case | `UC-1.01 Enter VIN to initialize Report` |
-| Feature | `F-01 Vehicle Identification & Status` |
+| AD ID | AD-UC-1.01 |
+| Use case | UC-1.01 Enter VIN to initialize Report |
+| Feature | F-01 Vehicle Identification & Status |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System |
-| Inputs (L3-L5) | Context Diagram v1 · Use Case Diagram v1 · Sequence: `S-01` (`UC-1.01`) · W1 rows (`FR-01-01-FE`, `FR-01-01-BE`) |
-| Trigger | Car Owner selects `"Tạo báo cáo xe"` (`Create Verified Vehicle Report`) and enters a 17-character VIN |
-| Preconditions | User is on the system home screen (`S-F00-01`) and is authenticated |
-| Success end state | 17-character VIN is successfully validated, backend existence is confirmed, a new digital vehicle profile (`Verified vehicle report`) is initialized in the database, and confirmation popup `"Đã tạo báo cáo xe"` (`Vehicle profile created`) is displayed before proceeding to `S-F01-02` |
-| Failure end state(s) | VIN initialization is rejected due to invalid character format/length (`Error validate FE`), non-existent VIN (`"Không tìm thấy thông tin xe"`), or database/system connection failure (`"Lỗi kết nối hệ thống"`), returning the user to the input state |
-| FRs covered | `FR-01-01-FE`, `FR-01-01-BE` |
-| Business rules applied | `BR-VFVR-01` |
+| Inputs (L3-L5) | Context Diagram v1 · Use Case Diagram v1 · Sequence: S-01 (UC-1.01) · W1 rows (FR-01-01-FE, FR-01-01-BE) |
+| Trigger | Car Owner selects "Tạo báo cáo xe" (Create Verified Vehicle Report) and enters a 17-character VIN |
+| Preconditions | User is on the system home screen (S-F00-01) and is authenticated |
+| Success end state | 17-character VIN is successfully validated, backend existence is confirmed, a new digital vehicle profile (Verified vehicle report) is initialized in the database, and confirmation popup "Đã tạo báo cáo xe" (Vehicle profile created) is displayed before proceeding to S-F01-02 |
+| Failure end state(s) | VIN initialization is rejected due to invalid character format/length (Error validate FE), non-existent VIN ("Không tìm thấy thông tin xe"), or database/system connection failure ("Lỗi kết nối hệ thống"), returning the user to the input state |
+| FRs covered | FR-01-01-FE, FR-01-01-BE |
+| Business rules applied | BR-VFVR-01 |
 | Version / status | v1.0 · Reviewed |
 | Author | Nguyễn Danh Quang |
 
@@ -129,9 +129,3 @@ Reading notes:
 | AI critic prompt run, findings resolved or logged as open questions | Pass | Nguyễn Danh Quang | 2026-12-05 |
 
 ---
-
-Template source: DBIZ2 Lesson 7, VJCBI College - FTU. Notation: OMG UML 2.5.1, Clause 15.
-Position: the black-box activity diagram of a use case (MBSE Grid cell "Use Cases", item 2), the cell
-left open in Prof. Seki's Lesson 4. The inside of the system stays in the Lesson 4 sequence diagrams.
-Structure aligned with the DBIZ3 Spec Document, section 4 (Flows), so the file can be linked from a
-module spec without rewriting.
