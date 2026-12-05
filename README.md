@@ -21,7 +21,7 @@ from these files.
 read sections 1 to 7 before any task and follow them. Abbreviations and project terms are explained
 in [glossary.md](docs/project/glossary.md); read it once, and look terms up there instead of guessing.
  
-## At a glance
+## Overview
  
 | | |
 |---|---|
@@ -30,7 +30,6 @@ in [glossary.md](docs/project/glossary.md); read it once, and look terms up ther
 | Actors with screens | Car Owner (mobile, Tasco Mobility app); Carpla Staff (web, Carpla CRM) |
 | Features | 3: F-01 Vehicle Passport, F-02 Market Price, F-03 Sell Request & Preliminary Quote |
 | Size of the design | 28 use cases, 9 sequence diagrams, 6 ADRs, 33 functions (L2) split into 64 work items (L3), 17 activity diagrams, 11 screens, 10 Screen Specs |
-| Estimate (W2, W5) | Must only 197.2 person-hours; Must + Should 280.8 (the figure given to the client); full scope 373.0 |
 | Language | Documents in English; Car Owner interface text in Vietnamese |
 | Status | Design package for hand-over to DBIZ3. Gaps are listed in section 7 |
  
