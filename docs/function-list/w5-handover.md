@@ -4,8 +4,8 @@
 
 | Scenario | Person-hours | Cost (VND) | Role in the sensitivity analysis |
 |---|---|---|---|
-| Pessimistic — Must only | 197.2 | 56.560.000 | Lowest investment, lowest benefit |
-| Base — Must + Should | 280.8 | 79.440.000 | The client figure; base cash flow for NPV |
+| Pessimistic — Must only | 206.4 | 59.320.000 | Lowest investment, lowest benefit |
+| Base — Must + Should | 293.4 | 83.220.000 | The client figure; base cash flow for NPV |
 | Optimistic — full scope | 373.0 | 106.900.000 | If the Could pool is never consumed |
 
 The three MoSCoW tiers are the three scenarios; no invented plus-or-minus 20%.
@@ -21,7 +21,7 @@ The three MoSCoW tiers are the three scenarios; no invented plus-or-minus 20%.
 | Verification factor — precise / vague | 0.15 / 0.4 | Class parameter |
 | Hours per function point | 3 | Class parameter — used only for the cross-check |
 | Team capacity (person-hours) | 300 person-hours | 5 people x 12 weeks x 5 h |
-| Money contingency on the Must set | 10% = 5.656.000 VND | Covers estimation error only. Do NOT add 20% on top of the Could pool — same buffer twice. |
+| Money contingency on the Must set | 10% = 5.932.000 VND | Covers estimation error only. Do NOT add 20% on top of the Could pool — same buffer twice. |
 
 ## 3. tasks.md seed (effective priority Must)
 
@@ -32,6 +32,7 @@ Risk order: 1 = INT (external services), 2 = BE, 3 = FE. The riskiest rows start
 | FR-01-02-INT | INT | 4.6 | 1 |
 | FR-01-03-INT | INT | 9.2 | 1 |
 | FR-01-10-INT | INT | 11.2 | 1 |
+| FR-01-11-INT | INT | 9.2 | 1 |
 | FR-01-12-INT | INT | 9.2 | 1 |
 | FR-02-02-INT1 | INT | 18.4 | 1 |
 | FR-02-02-INT2 | INT | 18.4 | 1 |
@@ -62,7 +63,7 @@ Risk order: 1 = INT (external services), 2 = BE, 3 = FE. The riskiest rows start
 | FR-03-06-FE | FE | 2.0 | 3 |
 | FR-03-07-FE | FE | 4.0 | 3 |
 
-Must set: 32 L3 rows, 197.2 person-hours.
+Must set: 33 L3 rows, 206.4 person-hours.
 
 ## 4. Open questions for the client
 N/A
