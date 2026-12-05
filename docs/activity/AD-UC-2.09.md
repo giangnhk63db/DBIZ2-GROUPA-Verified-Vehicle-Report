@@ -100,10 +100,7 @@ m1 --> s6 --> stop1
 | Confidence | Low, Medium, High | Low, Medium, High (stored); Thấp, Trung bình, Cao (shown) |
 
 ## 5. Screens touched
-
-| Actor action | Screen ID |
-|---|---|
-| (none: system-initiated) | |
+N/A
 
 
 ## **6\. Open questions**
