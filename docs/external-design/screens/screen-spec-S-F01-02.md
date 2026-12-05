@@ -186,5 +186,3 @@ There are no text input fields directly on the base screen (S-F01-02 is read-onl
 
 ---
 
-Template source: DBIZ3 Session 4 Screen Spec template (VJCBI College - FTU, 2026), adopted
-unchanged in structure for DBIZ2 Lesson 8, with Feature and Activity diagram fields added.
