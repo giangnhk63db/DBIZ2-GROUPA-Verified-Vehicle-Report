@@ -21,7 +21,7 @@ Screen ID pattern: S-\<feature\>-\<nn\>, for example S-F01-02 is the second scre
 
 | Modal | Opened from screen | Purpose | Note |
 | ----- | ----- | ----- | ----- |
-| Error notification (Validate FE)  | S-F01-01, S-F01-05, S-F03-01, S-F03-03 | Tells the user that the input failed the client-side check (wrong format, missing or invalid field). The user fixes the input and retries. No request is sent to the server. | Error notification (FE) displays in the format in-line; right below the field  |
+| Error notification (Validate FE)  | S-F01-01, S-F01-04, S-F03-01, S-F03-03 | Tells the user that the input failed the client-side check (wrong format, missing or invalid field). The user fixes the input and retries. No request is sent to the server. | Error notification (FE) displays in the format in-line; right below the field  |
 | Error notification (Validate BE / API) | S-F01-01, S-F01-03, S-F01-04, S-F01-05, S-F03-01, S-F03-02, S-F03-03, S-F03-04 | Tells the user that the system or an external service could not complete the request: either the service rejected the input (Validate BE, e.g. invoice not confirmed by the Portal on S-F01-04) or the call failed after the maximum retries (Error API, e.g. charging stations on S-F01-05, forwarding to Carpla CRM on S-F03-01, reading the list on S-F03-02, sending the quote on S-F03-03, reading the quote on S-F03-04). Shows a message and a Retry or Close button. | Error notification displays in the format popups |
 | Success notification  | S-F01-01, S-F01-04, S-F01-05, S-F03-01, S-F03-03, S-F03-04 | Confirms that the system completed successfully and saved the action. Shows a message and a Close button. | Success notification displays in the format popups |
 
