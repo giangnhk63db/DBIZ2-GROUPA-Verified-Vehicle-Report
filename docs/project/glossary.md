@@ -1,8 +1,7 @@
 # Glossary: Verified Vehicle Report
 
 Every abbreviation and project-specific term used in this repository, with what it means **here**.
-Terms are grouped by topic and sorted by usage; use your editor's search to find one. Paths are
-relative to `Docs/` unless they start with `README` or `GLOSSARY`.
+Terms are grouped by topic and sorted by usage; use your editor's search to find one. 
 
 **How to use this file**
 
@@ -10,12 +9,10 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 - Do not introduce a synonym for a defined term. If a term has two spellings in the repository, the
   one marked "use" is the one to write.
 - When a new term or abbreviation enters any file, add one row here in the same change.
-- Section 9 lists look-alikes that cause mistakes. Read it once.
 
 **Contents:** The terms used in this project is clarified in this file and divided into 11 groups to explain<br>1 Course and project · 2 Organisations, partners, systems · 3 Vehicle and domain ·
 4 Market price · 5 Invoices · 6 Analysis and design method · 7 Requirements, rules and IDs ·
-8 Screens and UI · 9 Look-alikes · 10 Estimation and finance ·
-11 Vietnamese interface terms
+8 Screens and UI  · 9 Estimation and finance ·
 
 ---
 
@@ -72,7 +69,7 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Term | Stands for / meaning | Where used |
 |---|---|---|
 | VIN | Vehicle Identification Number: exactly 17 uppercase letters and digits, never I, O or Q. The only way a vehicle enters the system (BR-VFVR-01) | UC-1.01, FR-01-01 |
-| Vehicle profile / vehicle record / Verified vehicle report| The digital record created from a VIN; the Vehicle Profile screen is S-F01-02.<br>The digital record includes the vehicle identification, vehicle status (minimum mileage, battery state of health (SoH),maintenance and repair history, inspection status, unpaid traffic fine status, mortgage status), market price and trend.<br>This consolidated record will also be sent to Carpla staff for preliminary quote | SyR-01, Screen List |
+|  Verified vehicle report| The digital record created from a VIN; the Vehicle Profile screen is S-F01-02.<br>The digital record includes the vehicle identification, vehicle status (minimum mileage, battery state of health (SoH),maintenance and repair history, inspection status, unpaid traffic fine status, mortgage status), market price and trend.<br>This consolidated record will also be sent to Carpla staff for reviewing and deciding preliminary quote | SyR-01, Screen List |
 | License plate | Vehicle registration plate; the key for the traffic fine query and one key for the inspection query | FR-01-10, FR-01-11 |
 | ODO | Odometer reading in km | FR-01-03 |
 | Verified minimum mileage | The lowest mileage the system can prove, computed from VETC toll passage history (sum of distances between consecutive stations, BR-DIST-01). Shown as "verified minimum ODO" | UC-1.03, FR-01-03 |
@@ -87,9 +84,9 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Unpaid traffic fines | Traffic violations with a penalty that is not yet paid | FR-01-11 |
 | Mortgage status | Whether the car is mortgaged (credit institution, loan amount, active or released) | FR-01-12, CVCA |
 | Refresh | The owner's action that re-queries the three portals in parallel (BR-REF-01) | UC-1.07 |
-| Re-check legal status | The same three queries run automatically by the system when a sale request is submitted | UC-3.02, FR-03-02 |
+| Updates legal status | The same three queries run automatically by the system when a sale request is submitted | UC-3.02, FR-03-02 |
 | "No data" | Legal status result when a portal has no record or does not answer; the request is still forwarded | FR-03-02, Activity Index |
-| Sale request (use) / sell request | A request from the Car Owner to sell the car to Carpla, with current mileage, desired price and phone number. Both spellings occur; "sale request" is the form in UC and FR names | UC-3.01, SyR-21 |
+| Sale request  | A request from the Car Owner to sell the car to Carpla, with current mileage, desired price and phone number. Both spellings occur; "sale request" is the form in UC and FR names | UC-3.01, SyR-21 |
 | Preliminary quote | Price range that Carpla staff send back for a sale request; "more accurate" than before because it rests on the verified report | StR-04, UC-3.08 |
 | Package | The verified report plus the latest market price, made available to Carpla staff (UC-3.06) | FR-03-03 |
 | Pre-filled form / automatically filled selling form | The sale request form filled from the vehicle record; the owner only adds mileage, desired price and phone number | StR-03, SyR-20 |
@@ -139,31 +136,31 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Term | Stands for / meaning | Where used |
 |---|---|---|
 | CVCA | Customer Value Chain Analysis: stakeholders and what flows between them (money, information, goods or services), drawn before the system is designed | Context/CVCA.md |
-| Value flow edge labels | `$` money, `i:` information, `goods:` or `service:` goods or services | CVCA |
+| Value flow labels | `$` money, `i:` information, `goods:` or `service:` goods or services | CVCA |
 | Context Diagram | The system as one black box with the entities around it and every flow across the boundary | Context/Context Diagram.md |
 | CTX: flow-nn | One flow of the context diagram | list-of-flow-context-diagram.md |
 | Boundary | The line between the system and the outside; data groups "crossing the boundary" are listed in the context diagram file | Context Diagram |
-| P (in the CVCA) | Problem number, P-1 to P-5. In the context diagram `P` is the process node, the system itself | CVCA, Context Diagram |
+| P in the CVCA | Problem number, P-1 to P-5. | CVCA |
 | StR | Stakeholder Requirement: "a stakeholder shall be able to ...", from a problem | CVCA section 4 |
 | SyR | System Requirement: "the system shall ...", from an StR | Architecture section 1 |
 | UC | Use case: one goal of an actor, `UC-f.nn` | W0, Use Case Diagram |
-| UC-0.xx | The four overview use cases of the Overview diagram (create report, view identification and status, view market price, request sale). Not in W0 Table 1 | Use Case Diagram overview |
+| UC-0.xx | The four overview use cases of the Overview diagram. | Use Case Diagram overview |
 | Actor | A person or system that starts a use case or takes part in it (Car Owner, Carpla staff, weekly timer, external systems) | Use Case Diagram |
 | `<<include>>` / `<<extend>>` | Use case relations: the included use case always runs; the extending one runs only under a condition. AI Log #1 explains why UC-2.06 extends UC-2.10 | Use Case Diagram |
 | `usecase-beta` | Mermaid diagram type used for use case diagrams | README section 6 |
-| SD | Sequence Diagram: how the parts talk for one use case; files `S-01` to `S-10`, messages `S-X.YY` | Sequence Diagram |
-| SEQ | Prefix of "Source trace" cells in W1 and Screen Specs that cite sequence messages | W1 |
+| SD | Short for sequence diagram, which describes how the parts talk for one use case; files `S-01` to `S-10`, messages `S-X.YY` | Sequence Diagram |
+| SEQ | Short for sequence, prefix of "Source trace" cells in W1 and Screen Specs that cite sequence messages | W1 |
 | Participant | One lifeline in a sequence diagram (see section 10 for its short names) | Sequence Diagram |
 | AD | Activity Diagram: behaviour of one use case, with branches and objects; `AD-UC-f.nn` | Activity Diagram |
 | Swimlane / lane | Part of an AD that belongs to one actor or system (for example Car Owner, TASCO Mobility System) | Activity Diagram |
 | `swimlane-beta` | Mermaid diagram type used for activity diagrams | README section 6 |
-| s / d / f nodes | In an AD table: `s` action, `d` decision, `f` fork (parallel branches) | AD files |
-| Object state | State of a data object across an AD (for example Invoice File: Uploaded, Stored, Parsed, Verified); collected in Activity Index | Activity Index |
-| Activity Index | One row per use case: has a diagram or why not | Activity Diagram |
+| s / d / f nodes | In an activity diagram table: `s` action, `d` decision, `f` fork (parallel branches) | AD files |
+| Object state | State of a data object across an activity diagram; collected all in Activity Index | Activity Index |
+| Activity Index | One row per use case: has a diagram or why not. Overview document of all activity diagrams | Activity Diagram |
 | Usage flow | The order in which one actor uses the use cases, with the screens for each step | External Design |
 | Architecture layers | Presentation layer, Business layer, Data access layer; plus external systems | Architecture section 3 |
 | ADR | Architecture Decision Record: one decision with context, decision and consequences. Accepted ADRs are not rewritten | Architecture/adr |
-| Traceability | The chain from problem to screen and the table that maps context flow to use case to sequence message | README section 4, traceability.md |
+| Traceability | The chain from problem to screen and the table that maps context flow to use case to sequence message, and maps screen to activity diagram to functions to sequence messages to use cases  | README section 4, traceability.md |
 | Source trace | W1 column that lists the UC, CTX flow and sequence messages behind a function | W1 |
 | Mermaid | Text-based diagram language used for all diagrams; renders in GitHub or on mermaid.live | README section 6 |
 | `TB` / `LR` | Mermaid layout direction: top to bottom, left to right | diagram code |
@@ -186,23 +183,11 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | EARS precise? | W1 column: whether the criterion is precise enough to test; vague criteria cost more verification time | W1, W2 |
 | Hidden work? | W1 column: technical work the client does not see (for example credentials, rate limits, aggregation) | W1 |
 | BR | Business Rule: `BR-<TOPIC>-nn`, owned by an AD. Topics in use: COM, DIST, ERR, FILE, INV, MIL, OCR, PRI, REF, RET, SOH, VFVR | AD files |
-| BR-VFVR-01 | VIN format: 17 uppercase alphanumeric characters, no I, O, Q | AD-UC-1.01 |
-| BR-DIST-01 | Minimum travel distance: accumulate distances between consecutive toll stations | AD-UC-1.03 |
-| BR-FILE-01 | Invoice file format and size | AD-UC-1.05 |
-| BR-OCR-01 | OCR extraction and review | AD-UC-1.05 |
-| BR-INV-01 | Invoice authenticity cross-check | AD-UC-1.05 |
-| BR-SOH-01 to 06 | SoH rules: grade classification, minimum charging sessions, rounding, calculation frequency, success notification trigger, reference parameters (voltage window, new-battery reference, valid session) | AD-UC-1.06 |
-| BR-REF-01 | Query the three legal-status portals in parallel | AD-UC-1.07 |
-| BR-ERR-01 | Partial data fault tolerance: show partial results when one query fails | AD-UC-1.07 |
-| BR-MIL-01 | Mileage plausibility threshold, 2,000 km per year | AD-UC-2.04 |
-| BR-PRI-01 | Marketplace requests contain only make and model; never VIN, plate or owner data | AD-UC-2.05 |
-| BR-RET-01 / 02 / 03 | Retry and fallback rules. BR-RET-01 means a VETC retry rule in AD-UC-1.03 and a marketplace retry rule in AD-UC-2.05; BR-RET-02 is the charging data retry rule; BR-RET-03 is the Electronic Invoice Portal retry rule. BR-RET-02 and BR-RET-03: 4 attempts (first attempt and 3 retries), 5 seconds per attempt, 2 seconds apart | AD-UC-1.03, 1.05, 1.06, 2.05 |
-| SR | Screen Rule: `SR-nnn`, numbered inside one Screen Spec; not unique across specs | Screen Spec |
 | Retry | The system tries an external call again; after the maximum retries the owner sees a popup with "Thử lại" and "Đóng" | BR-RET, Ui-conventions |
 | Timeout | An external system does not answer in time; for a portal it gives status "pending" or "No data" depending on the use case | FR-01-10, FR-03-02 |
 | API | Application Programming Interface: how the system calls an external system or its own back end | W1 |
 | PDF / XML / JPG / PNG | Invoice file formats accepted (PDF, XML, images); PNG and JPG also name the screen images | FR-01-05, Screen/img |
-| HTTP status | Code returned by a partner API, written to the ERROR log on a failed sync | FR-02-02 |
+| HTTP status | Code to recognize responses for HTTP request sent | FR-02-02 |
 | Database / Vehicle Report database | The single data store of the system; also holds invoice files (ADR-005); shown as `DB` | Architecture, ADR-005 |
 
 ## 8. Screens and UI
@@ -216,13 +201,14 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Element inventory | Table of every element of a screen with its number, type and behaviour. The element names are the component names | Screen Spec section 3 |
 | Numbered image | A state image with numbers on the elements (`*-numbered.png`); numbers match the `#` column of the inventory | Screen/img/img-numbered |
 | UI | User interface | Ui-conventions |
-| UI conventions | Language, formats, components, messages and design tokens of one actor's screens | External Design |
+| UI conventions | Language, formats, components, messages and design tokens for screens | External Design |
 | Design token | A named value (colour, font, spacing, corner) that screens use instead of raw values | Ui-conventions section 6 |
 | HEX / `#RRGGBB` | Colour written in hexadecimal, for example `#E4E6EB` | Ui-conventions, Screen Spec |
 | CSS px | Pixel unit of the interface; frame width and tap targets are given in px | Ui-conventions |
 | Screen state | For example Default, Loading, Empty, Success, Error-API, Error-validate-FE, Error-validate-BE. Each state is named after its mockup frame | Screen Spec, AI Log #4 |
-| FE validation / Validate FE | Check in the app before anything is sent; the error shows inline below the field | Ui-conventions section 4 |
-| BE error / Validate BE / Error-API | The system or an external service failed after the maximum retries; the error shows as a popup | Ui-conventions section 4 |
+| FE validation / Validate FE | Check format by FE before anything is sent and checked in BE or DB; the error shows inline below the field | Ui-conventions section 4 |
+|  BE validation/ Validate BE | After the FE check format successfully, the request is sent to system and database and check logic or existence in DB | Ui-conventions section 4 |
+|  Error API | The system or an external service failed after the maximum retries; the error shows as a popup | Ui-conventions section 4 |
 | Inline error | Error text right below the field | Ui-conventions |
 | Popup | Overlay for a system error or a success message, always with a close button | Ui-conventions |
 | Modal | Overlay used for the Upload invoice sheet and for error and success notifications; never for navigation | Ui-conventions, Screen List |
@@ -234,35 +220,8 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Status badge | Icon plus text for legal status or request status; never colour alone | Ui-conventions |
 | Figma frame | A drawn state of a screen in the team's design file; the images in `Screen/img/` are exports | Screen Spec |
 | WCAG 2.2 AA | Web Content Accessibility Guidelines level AA: minimum contrast (4.5:1 for body text), non-colour cues and tap target sizes | Ui-conventions section 5 |
-| Dates and times | `dd/MM/yyyy` and `HH:mm` (24-hour). `MM` is month, `mm` is minutes | Ui-conventions section 2 |
-| VND / ₫ | Vietnamese dong; dots for thousands, symbol after the number: `850.000.000 ₫` | Ui-conventions section 2 |
-| triệu | Million (dong); the unit on the 12-week chart axis, for example "850 triệu" | Ui-conventions section 2 |
-| "—" (long dash) | Placeholder shown in place of a value that is loading, empty or unavailable | Ui-conventions |
-| Price range format | `820.000.000 – 860.000.000 ₫`: en dash, unit once at the end | Ui-conventions section 2 |
 
-## 9. Look-alikes
-
-| Looks like | Is | And is different from |
-|---|---|---|
-| `StR-nn` | Stakeholder Requirement | `STR` in the context diagram and architecture drawings: Secured Transaction Registry Portal |
-| `S-nn` | A sequence diagram file (`S-06`) | `S-X.YY` a message inside it (`S-6.16`); `S-Fxx-nn` a screen (`S-F02-01`) |
-| `SD`, `SEQ` | Sequence diagram; the prefix of sequence references in a trace cell | `S-nn` files and `S-X.YY` messages themselves |
-| `L2`, `L3` | Function levels in W1 | Lesson 2, Lesson 3 (`L1` to `L8`); Level 0/1/2 of the widening rule |
-| `S`, `M`, `L` | Work item sizes (4, 8, 16 hours) | `S-` as a prefix of IDs; `L` for Lesson |
-| `FR-02-05` | L2 function "Calculate the confidence" | `FR-02-05-BE`, the L3 work item that belongs to `FR-02-03` (see README section 7) |
-| `FE`, `BE` | Front end, back end | "Validate FE" and "Validate BE", names of error states |
-| `BR-RET-01` | A retry rule | It names two different rules (VETC in AD-UC-1.03, marketplaces in AD-UC-2.05) |
-| `SR-nnn` | Screen Rule inside a Screen Spec | Not unique across specs; always write the screen ID with it |
-| `P-n` | CVCA problem | `P25-P75` percentile range; `P` the system node in the context diagram |
-| `INV` | Invoice service (Architecture) | Electronic Invoice Portal (CVCA diagram) |
-| `CS` | Carpla Service (diagrams) | "Customer service" cost line in W6 |
-| `CT` | Chợ Tốt (sequence diagram) | `CTX`, context flow; `CTA`, call to action |
-| `MM` | Month in `dd/MM/yyyy` | `mm`, minutes (as in `HH:mm`) |
-| Sale request / sell request | The same thing | Use "sale request" |
-| TASCO / Tasco | The same company | Use `TASCO` in system names, `Tasco` in prose |
-| Report / Passport | Verified Vehicle Report (product) and Vehicle Passport (feature F-01) | The title of `CVCA.md` still says "Verified Vehicle Passport" |
-
-## 10. Estimation and finance 
+## 9. Estimation and finance 
 
 | Term | Stands for / meaning | Where used |
 |---|---|---|
@@ -295,35 +254,3 @@ relative to `Docs/` unless they start with `README` or `GLOSSARY`.
 | Payback period | Time until cumulative net cash flow turns positive | W6 |
 | Market penetration rate | Share of maximum revenue capacity reached each year | W6 |
 
-## 11. Vietnamese interface terms
-
-The Car Owner interface is Vietnamese only (`Ui-conventions-car-owner.md`). Terms that appear in
-the design documents:
-
-| Vietnamese | English meaning |
-|---|---|
-| Tạo báo cáo xe | Create vehicle report: the primary button of S-F01-01 |
-| Gửi yêu cầu bán xe | Submit sale request |
-| Xem chi tiết | View details: link on a Section card |
-| Xem tất cả | View all: link on a Section card |
-| Thử lại | Retry: button in a system error popup |
-| Đóng | Close |
-| Hủy | Cancel |
-| Mẫu xe | Vehicle model |
-| Chưa xác minh | Not verified: badge |
-| Đã xác thực | Verified: badge |
-| Tốt / Trung bình / Thấp | Good / Average / Low: the three SoH grades (80% or more; 65% to below 80%; below 65%) |
-| Thế chấp / Đang thế chấp | Mortgage / Currently mortgaged |
-| Phạt nguội | Traffic fine issued after the fact from camera or record evidence, not on the spot; the label of the unpaid-fines status |
-| Không có | None: badge value for no fine or no mortgage |
-| Tuần 01 | Week 01: label on the x-axis of the 12-week chart |
-| bạn | "you" (informal): how the interface addresses the Car Owner |
-| Làm mới | Refresh: secondary button that triggers a VETC sync (S-F01-03) or parallel legal status query (S-F01-02) |
-| Số km đã đi | Verified minimum mileage: section card header on S-F01-02 and S-F01-03 |
-| Lịch sử qua trạm VETC | VETC toll passage history: screen title of S-F01-03 |
-| Lượt ra / Lượt vào | Exit pass / Entry pass: toll station direction badges on S-F01-03 |
-| Đồng bộ gần nhất | Last synced: prefix of the VETC synchronization timestamp on S-F01-03 |
-| Tải hóa đơn lên | Upload invoice: secondary button on S-F01-02 that opens the S-F01-04 upload sheet |
-| Đăng kiểm | Vehicle inspection: legal status label on S-F01-02 |
-| Còn hạn / Hết hạn | Valid / Expired: vehicle inspection status badges on S-F01-02 |
-| Màu sơn | Paint color: vehicle identification field on S-F01-02 |
