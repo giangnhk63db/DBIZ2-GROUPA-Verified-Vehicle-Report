@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| AD ID | `AD-UC-2.08` |
-| Use case | `UC-2.08 Select Comparable Vehicles` |
-| Feature | `F-02 Market Price`|
+| AD ID | AD-UC-2.08 |
+| Use case | UC-2.08 Select Comparable Vehicles |
+| Feature | F-02 Market Price|
 | Primary actor | none: invoked by UC-2.04 (weekly run, per vehicle) and UC-2.10 (per backfill week) |
 | Lanes | TASCO Mobility System  |
-| Inputs (L3-L5) | Context Diagram  · Use Case Diagram  · Sequence: `S-06`  and `S-07` · Architecture/ADR:  · FR-02-03, FR-02-05, FR-02-06 |
+| Inputs (L3-L5) | Context Diagram  · Use Case Diagram  · Sequence: S-06  and S-07 · Architecture/ADR:  · FR-02-03, FR-02-05, FR-02-06 |
 | Trigger | UC-2.04 reaches the comparable-selection step of the weekly run, or UC-2.10 reaches it for a backfill week (AD-UC-2.10, s5) |
 | Preconditions | Cleaned listings (UC-2.07) and the vehicle's verified minimum mileage and manufacturing year, found plausible by UC-2.03, are available |
 | Success end state | At least 30 comparable listings, with the comparison level, are passed to price calculation |
 | Failure end state(s) | INSUFFICIENT_DATA is recorded and the run stops (fewer than 30 listings after Level 2). On screen S-F02-01 this is the Empty state (weekly run) or a week without a price in the chart (backfill) |
-| FRs covered | `FR-02-03-BE`, `FR-02-05-BE`, `FR-02-06-BE` |
-| Business rules applied | `BR-COM-01` |
+| FRs covered | FR-02-03-BE, FR-02-05-BE, FR-02-06-BE |
+| Business rules applied | BR-COM-01 |
 | Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
