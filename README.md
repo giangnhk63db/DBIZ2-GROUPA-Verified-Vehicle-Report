@@ -79,7 +79,7 @@ docs/
   project/                         Lessons 1-2   project-brief.md, ai-log.md, glossary.md
      traceability/                 Lessons 3-4   list-of-flows-in-context-diagram.md,
                                                  list-of-use-cases-in-use-case-diagrams.md,
-                                                 list-of-messages-in-sequence-diagram.md,
+                                                 list-of-messages-in-sequence-diagrams.md,
                                                  traceability.md
   context/                         Lesson 3      cvca.md, context-diagram.md
   use-case/                Lesson 4      overview-verified-vehicle-report-system-use-case-diagram.md,
@@ -149,7 +149,7 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Feature | `F-nn` | F-01 | W0 Table 2 |
 | Function (L2) | `FR-<ff>-<nn>` | FR-01-02 | W1 |
 | Work item (L3) | `FR-<ff>-<nn>-FE`, `-BE` or `-INT`, with a digit when one function has several of the same layer | FR-01-02-INT, FR-02-02-INT1 | W1 |
-| Sequence diagram | `S-nn` (file) and `S-X.YY` (message) | S-01, S-1.03 | `list-of-messages-in-sequence-diagram.md` |
+| Sequence diagram | `S-nn` (file) and `S-X.YY` (message) | S-01, S-1.03 | `list-of-messages-in-sequence-diagrams.md` |
 | Activity diagram | `AD-UC-<f.nn>` | AD-UC-1.05 | `docs/activity/` |
 | Business rule | `BR-<TOPIC>-nn` | BR-VFVR-01, BR-SOH-02 | the business rules is aggregated in table W0 |
 | Screen | `S-F<ff>-<nn>` (`S-F00-nn` = shared) | S-F01-02 | Screen List |
