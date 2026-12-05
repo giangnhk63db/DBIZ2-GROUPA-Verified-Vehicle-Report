@@ -2,7 +2,7 @@
 
 | CTX: flow-No. | Direction | From | To | Flow label |
 |---|---|---|---|---|
-| CTX: flow-01 | Owner → System | Car Owner | TASCO Mobility | Sell request (mileage, phone number, desired price) |
+| CTX: flow-01 | Owner → System | Car Owner | TASCO Mobility | Sale request (mileage, phone number, desired price) |
 | CTX: flow-02 | Owner → System | Car Owner | TASCO Mobility | VIN |
 | CTX: flow-03 | Owner → System | Car Owner | TASCO Mobility | External invoice (optional) |
 | CTX: flow-04 | Owner → System | Car Owner | TASCO Mobility | Refresh request |
