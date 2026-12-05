@@ -11,7 +11,7 @@
 | Linked requirements | FR-01-03 (FE, INT, BE), see section 7 |
 | Mockup images | `img/S-F01-03-default.png`, `img/img-numbered/S-F01-03-default-numbered.png`, state images of the main screen (Empty, Loading) and its VETC sync result/error popups (PNG, section 2) |
 | Frame width | 360 px |
-| Figma frame | [Vehicle Identification & Status \- S-F01-03](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status) |
+| Figma frame | [Vehicle Identification & Status \- S-F01-03](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=60-2&p=f&t=qgcJXgckJwsZmzvg-0) |
 | Status | Reviewed |
 
 ## 1. Purpose
