@@ -22,13 +22,11 @@
 | UC-2.08 | 02 - Market Price | Select Comparable Vehicles | - | - |  |  |
 | UC-2.09 | 02 - Market Price | Calculate Market Price and Confidence | - | - |  |  |
 | UC-2.10 | 02 - Market Price | Backfill 12-Week Price History | - | VETC | extend UC-2.06<br>include UC-2.07,08,09 |  |
-| UC-2.11 | 02 - Market Price | Stop Market Price Tracking | Car Owner | - |  |  |
-| UC-3.01 | 03 - Sell Request & Preliminary Quote | Submit Sale Request | Car Owner | - | include UC-3.02,06 |  |
-| UC-3.02 | 03 - Sell Request & Preliminary Quote | Re-check Legal Status | - | - | include UC-3.03,04,05 |  |
-| UC-3.03 | 03 - Sell Request & Preliminary Quote | Check Inspection Status | - | Vehicle Inspection Portal |  |  |
-| UC-3.04 | 03 - Sell Request & Preliminary Quote | Check Unpaid Traffic Fine Status | - | Traffic Fine Lookup Portal |  |  |
-| UC-3.05 | 03 - Sell Request & Preliminary Quote | Check Mortgage Status | - | Secured Transaction Registry Portal |  |  |
-| UC-3.06 | 03 - Sell Request & Preliminary Quote | Package & Forward Verified Report and Market Price to Carpla Staff | - | - |  |  |
-| UC-3.07 | 03 - Sell Request & Preliminary Quote | Review Verified Report | Carpla Staff | - |  |  |
-| UC-3.08 | 03 - Sell Request & Preliminary Quote | Send Preliminary Quote to Car Owner | Carpla Staff | - |  |  |
-| UC-3.09 | 03 - Sell Request & Preliminary Quote | View Preliminary Quote | Car Owner | - |  |  |
+| UC-3.01 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Submit Sale Request | Car Owner | - | include UC-3.02,03,04,05 |  |
+| UC-3.02 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Inspection Status | - | Vehicle Inspection Portal |  | Included by UC-3.01 |
+| UC-3.03 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Unpaid Traffic Fine Status | - | Traffic Fine Lookup Portal |  | Included by UC-3.01 |
+| UC-3.04 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Update Mortgage Status | - | Secured Transaction Registry Portal |  | Included by UC-3.01 |
+| UC-3.05 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | Package & Forward Verified Vehicle Report and Market Price to Carpla Staff | - | Carpla CRM |  | Included by UC-3.01 |
+| UC-3.06 | 03B - Review & Quote (Carpla CRM) | Review Verified Vehicle Report | Carpla Staff | - |  |  |
+| UC-3.07 | 03B - Review & Quote (Carpla CRM) | Send Preliminary Quote to Car Owner | Carpla Staff | TASCO Mobility System |  |  |
+| UC-3.08 | 03A - Request Sale & View Preliminary Quote (Car Owner System) | View Preliminary Quote | Car Owner | - |  |  |
