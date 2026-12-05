@@ -59,10 +59,10 @@
 | SEQ: S-2.43 | 02 - Maintenance & Repair History and Upload External Invoice | Show Error API popup "Không kiểm tra được hóa đơn" | TASCO Mobility System | Car Owner | [API failed after 4 attempts] |
 | SEQ: S-2.44 | 02 - Maintenance & Repair History and Upload External Invoice | Close popup | Car Owner | TASCO Mobility System | [Đóng] |
 | SEQ: S-2.45 | 02 - Maintenance & Repair History and Upload External Invoice | Retry, new cycle | Car Owner | TASCO Mobility System | [Thử lại] |
-| SEQ: S-3.01 | 03 - View Battery State of Health | Select "Xem chi tiết" in "Sức khỏe pin" on S-F01-02, S-F01-04 opens | Car Owner | TASCO Mobility System |  |
+| SEQ: S-3.01 | 03 - View Battery State of Health | Select "Xem chi tiết" in "Sức khỏe pin" on S-F01-02, S-F01-05 opens | Car Owner | TASCO Mobility System |  |
 | SEQ: S-3.02 | 03 - View Battery State of Health | Check stored sessions and stored result, recalculation needed? | TASCO Mobility System | TASCO Mobility System |  |
 | SEQ: S-3.03 | 03 - View Battery State of Health | Display cached SoH in Default state, no Loading, no popup | TASCO Mobility System | Car Owner |  |
-| SEQ: S-3.04 | 03 - View Battery State of Health | Display Loading state on S-F01-04 | TASCO Mobility System | Car Owner |  |
+| SEQ: S-3.04 | 03 - View Battery State of Health | Display Loading state on S-F01-05 | TASCO Mobility System | Car Owner |  |
 | SEQ: S-3.05 | 03 - View Battery State of Health | Request charging session logs and battery metrics | TASCO Mobility System | Electric Vehicle Charging Stations |  |
 | SEQ: S-3.06 | 03 - View Battery State of Health | Return logs and data, or timeout after 5 seconds, or error | Electric Vehicle Charging Stations | TASCO Mobility System |  |
 | SEQ: S-3.07 | 03 - View Battery State of Health | Wait 2 seconds, then retry | TASCO Mobility System | TASCO Mobility System |  |
