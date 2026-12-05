@@ -103,6 +103,14 @@ Reading notes:
 | s4 | Action | Aggregate results & update Verified Vehicle Report | FR-01-13-BE |
 | s5 | Action | Display latest legal status on "Tình trạng pháp lý" card | FR-01-13-FE |
 
+**Business rule description**
+
+| Rule ID | Description | Applied Node |
+| :--- | :--- | :--- |
+|BR-REF-01 | When refreshing legal status, the system queries the Inspection, Traffic Fine and Secured Transaction portals in parallel | f1 |
+| BR-ERR-01 | If one portal fails or times out, the system logs the error, skips it and still shows the data from the other portals | c2, c3, c4 |
+
+
 ## 3. Branches and acceptance tests
 
 | Branch | Given | When | Then |
