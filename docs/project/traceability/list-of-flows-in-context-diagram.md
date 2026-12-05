@@ -1,4 +1,4 @@
-# List of flows in context diagram:
+# List of flows in context diagram: Verified Vehicle Report
 
 | CTX: flow-No. | Direction | From | To | Flow label |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | CTX: flow-06 | System → Owner | TASCO Mobility | Car Owner | Pre-filled Carpla quote form |
 | CTX: flow-07 | System → Owner | TASCO Mobility | Car Owner | Preliminary quote |
 | CTX: flow-08 | System → Owner | TASCO Mobility | Car Owner | Market price & 12-week price chart |
-| CTX: flow-09 | System → Staff | TASCO Mobility | Carpla Staff | Sell request (mileage, phone number, desired price) |
+| CTX: flow-09 | System → Staff | TASCO Mobility | Carpla Staff | Sale request (mileage, phone number, desired price) |
 | CTX: flow-10 | System → Staff | TASCO Mobility | Carpla Staff | Verified vehicle report & market price (identification & vehicle status) |
 | CTX: flow-11 | Staff → System | Carpla Staff | TASCO Mobility | Preliminary quote |
 | CTX: flow-12 | TASCO → System | VETC | TASCO Mobility | Identification data & toll passage history |
