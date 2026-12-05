@@ -1,14 +1,17 @@
 # Screen Spec: S-F01-03 Verified Minimum Mileage
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Screen ID | S-F01-03 |
-| Screen name | Verified Minimum Mileage (Vietnamese UI title: "Lịch sử qua trạm VETC") |
+| Screen name | Verified Minimum Mileage (Vietnamese UI title in Top bar: "Lịch sử qua trạm VETC"). Includes VETC synchronization loading state, empty toll passage state, and sync result/error popups |
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.03 |
-| Mockup image | img/S-F01-03-default.png |
+| Linked requirements | FR-01-03 (FE, INT, BE), see section 7 |
+| Mockup images | img/S-F01-03-default.png, img/img-numbered/S-F01-03-default-numbered.png, state images of the main screen (Empty, Loading) and its VETC sync result/error popups (PNG, section 2) |
+| Frame width | 360 px |
+| Figma frame | [Vehicle Identification & Status \- S-F01-03](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status) |
 | Status | Reviewed |
 
 ## 1. Purpose
