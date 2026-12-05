@@ -49,24 +49,27 @@ Rule used in this course: draw an activity diagram for every Must use case that 
 
 Object state lists collected from all diagrams (copy into the data model in DBIZ3):
 
-| Object | States |
-| ----- | ----- |
-| Toll Transaction Data | Initial, Requested, Retrieved, Parsed, Calculated, Failed |
-| History View | Initial, Loading, Displayed, Error |
-| Invoice File | Uploaded, Stored, Parsed, Verified, Archived, Rejected |
-| Maintenance Timeline | Initial, Consolidated, Pending Update, Updated, Synced |
-| Charging Data | Initial, Requested, Retrieved, Validated, Processed, Failed |
-| Battery Health Report | Initial, Loading, Computed, Displayed, Empty, Error |
-| Weekly Price Record | API\_FAILED, INSUFFICIENT\_DATA, \[success state: name to be fixed in the data model\]  |
-| Vehicle report creating | Created, Not created |
-| Sale request submission | Created, Sending, Sent |
-| Inspection status | Have data, No data |
-| Unpaid fines | Have data, No data |
-| Mortgage status | No mortgage, Mortgaged, No data |
-| Report  | Red flag attached, No outstanding mortgage indicated |
-| Package forwarded | Forwarding, Forwarded,  Unable to  forward |
-| Market price  | No data, Have data |
-| Verified Vehicle Report | Initialized, Validating, Completed, Expired  |
-| Legal Status Updated | Empty, Outdated, Updating, Updated  |
-| External Portal Query  | Pending, Sent, Responded, Timeout, Error  |
-
+| Object | States | Activity Diagram |
+| ----- | ----- | ----- |
+| Verified Vehicle Report | Initialized, Validating, Completed, Outdated, Refreshing, Updated, Expired | AD-UC-1.01, AD-UC-1.07 |
+| Toll Transaction Data | Initial, Requested, Retrieved, Parsed, Calculated, Failed | AD-UC-1.03 |
+| History View | Initial, Loading, Displayed, Error | AD-UC-1.03 |
+| Invoice File | Uploaded, Stored, Parsed, Verified, Archived, Rejected | AD-UC-1.05 |
+| Maintenance Timeline | Initial, Consolidated, Pending Update, Updated, Synced | AD-UC-1.05 |
+| Charging Data | Initial, Requested, Retrieved, Validated, Processed, Failed | AD-UC-1.06 |
+| Battery Health Report | Initial, Loading, Computed, Displayed, Empty, Error | AD-UC-1.06 |
+| Consolidated Legal Record | Empty, Outdated, Refreshing, Aggregated, Partially Aggregated | AD-UC-1.07 |
+| External Portal Query (Inspection / Fine / Secured Transaction) | Pending, Sent, Responded, Timeout, Error | AD-UC-1.07 |
+| Weekly Price Record | API\_FAILED, INSUFFICIENT\_DATA, saved, saved with back-calculation flag \[final state names to be fixed in the data model\] | AD-UC-2.04, AD-UC-2.07 to AD-UC-2.10 |
+| Status returned by Market Price Service (S-05) | OK, Calculating, Error API, INSUFFICIENT\_DATA, previous record | AD-UC-2.07 to AD-UC-2.10 |
+| Listing | cleaned, excluded | AD-UC-2.07 |
+| Comparison level | Level 0, Level 1, Level 2 | AD-UC-2.08 |
+| Confidence | Low, Medium, High (stored); Thấp, Trung bình, Cao (shown) | AD-UC-2.09, AD-UC-2.10 |
+| Screen state of S-F02-01 | Default, Empty, Loading, Error (API), Success | AD-UC-2.10 |
+| Sale request submission | Created, Sending, Sent | AD-UC-3.01 |
+| Inspection status | Have data, No data | AD-UC-3.02 |
+| Unpaid fines | Have data, No data | AD-UC-3.03 |
+| Mortgage status | Have data (mortgaged or not mortgaged), No data | AD-UC-3.04 |
+| Package forwarded | Forwarding, Forwarded, Unable to forward | AD-UC-3.05 |
+| Market price | Have data, No data | AD-UC-3.05 |
+| Sale request (status in the list) | Chờ báo giá, Đã gửi báo giá | AD-UC-3.06 |
