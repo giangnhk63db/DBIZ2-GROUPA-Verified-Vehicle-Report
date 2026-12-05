@@ -41,7 +41,7 @@ Screens with numbered elements, one per state:
 | Error API | `img/S-F01-05-error-API.png` |
 | Success | `img/S-F01-05-success.png` |
 
-Each number is the # of the element inventory in section 3. Element 3 (banner) appears only in the Empty and Loading states; elements 12 to 17 (popup) appear only in the Error API and Success states. The white card that holds elements 4 to 11 is a layout container and has no number. All colors, fonts, and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/4f88e331210049e04b7fd420b043700c352bec19/External%20Design/ui-conventions-car-owner.md).
+Each number is the # of the element inventory in section 3. Element 3 (banner) appears only in the Empty and Loading states; elements 12 to 17 (popup) appear only in the Error API and Success states. The white card that holds elements 4 to 11 is a layout container and has no number. All colors, fonts, and corners come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
 
 ## 3. Element inventory
 
