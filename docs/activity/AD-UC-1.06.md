@@ -37,7 +37,7 @@ swimlane-beta TB
  subgraph SYS["TASCO Mobility System"]
    d0{"Recalculation needed?"}
    s6("Display cached SoH, Default state, no popup (FR-01-08-FE)")
-   s_load("Display Loading state on S-F01-06 (FR-01-08-FE)")
+   s_load("Display Loading state on S-F01-05 (FR-01-08-FE)")
    s_load2("Display Loading state again on S-F01-06 (FR-01-08-FE)")
    m1{" "}
    s1("Request charging session data (FR-01-08-BE)")
@@ -171,7 +171,7 @@ Reading notes:
 | 1 | Standard time interval delay between automated retry requests, and the timeout of one attempt? | No | 2-second delay between consecutive retries and 5-second timeout per attempt, shown in the diagram as action s4 and in BR-RET-02 (same values as BR-RET-03 in AD-UC-1.05) |
 | 2 | Where do the synced charging sessions come from, and does the sync hold the detailed logs? | No | A background sync outside this use case stores the session summary; d0 reads only the stored records; s1 requests the detailed logs only when recalculation is needed |
 | 3 | Should the Empty state (stop4) be treated as a success variant or a failure variant in the use case end states? | No | Treated as an alternative end state, separate from the success and failure end states |
-| 4 | Where is the Loading state shown while SoH is recalculated: on S-F01-02 or on S-F01-06? | No (for the diagram), needed before build | On S-F01-06, right after the screen opens (s_load). S-F01-02 only navigates and must keep the "Xem chi tiết" link visible in every state |
+| 4 | Where is the Loading state shown while SoH is recalculated: on S-F01-02 or on S-F01-05? | No (for the diagram), needed before build | On S-F01-05, right after the screen opens (s_load). S-F01-02 only navigates and must keep the "Xem chi tiết" link visible in every state |
 | 5 | What are the voltage values V1 and V2 of the standard window, and where does the charging time of a new battery (the denominator of the SoH formula) come from? | No | Defined by BR-SOH-06: both are configured per vehicle model, and the new-battery reference comes from the manufacturer's battery specification. The configured values themselves are entered by the system administrator, not fixed in this document |
 | 6 | BR-RET-02 had no timeout per attempt, while BR-RET-03 has 5 seconds. | No | A 5-second timeout per attempt was added to BR-RET-02, so both rules have the same shape (3 retries, 2 seconds apart, 5 seconds per attempt, about 26 seconds worst case). Confirm the value with the integration team |
 
