@@ -1,17 +1,17 @@
 # Activity Diagram: AD-UC-2.10 Backfill 12-Week Price History
 | Field | Value |
 |---|---|
-| AD ID | `AD-UC-2.10` |
-| Use case | `UC-2.10 Backfill 12-Week Price History` (Use case list, Table 1); also carries the display behaviour of UC-2.01 and UC-2.02 |
-| Feature | `F-02 Market Price` (W0 Table 2) |
+| AD ID | AD-UC-2.10 |
+| Use case | UC-2.10 Backfill 12-Week Price History (Use case list, Table 1); also carries the display behaviour of UC-2.01 and UC-2.02 |
+| Feature | F-02 Market Price (W0 Table 2) |
 | Primary actor | Car Owner |
 | Lanes | Car Owner · TASCO Mobility System (name to be checked against Figure 3). No external lane: every validation runs in the system; VETC and the marketplaces only supply data |
-| Inputs (L3-L5) | Context Diagram · Use Case Diagram  · Sequence: `S-07` and `S-05`  · Architecture/ADR: · FR-02-07 to FR-02-10 · Screen spec `S-F02-01` |
+| Inputs (L3-L5) | Context Diagram · Use Case Diagram  · Sequence: S-07 and S-05  · Architecture/ADR: · FR-02-07 to FR-02-10 · Screen spec S-F02-01 |
 | Trigger | Flow 1: the Car Owner adds a new vehicle. Flow 2: the Car Owner clicks "Xem xu hướng" in the "Market data" section of S-F01-02 |
 | Preconditions | The car owner can add a vehicle; the vehicle's model can be identified; the system can access the historical marketplace listings and the relevant weekly checkpoints |
 | Success end state | Flow 1: the 12 weekly records of the vehicle are saved (a price, or INSUFFICIENT_DATA with the back-calculation flag); if the Car Owner is on screen "Giá thị trường", the success popup is shown. Flow 2: the screen "Giá thị trường" shows the latest price, the confidence level and the 12-week chart |
 | Failure end state(s) | Banner "Đang tính giá thị trường…" while the backfill is not finished; empty message when there is no price or fewer than 12 weekly prices; error popup when the data cannot be read |
-| FRs covered | `FR-02-07-BE`, `FR-02-07-INT`, `FR-02-08-INT`, `FR-02-08-BE`, `FR-02-09-FE`, `FR-02-09-BE`, `FR-02-10-FE`, `FR-02-10-BE` (and `FR-02-01-BE` for the mileage plausibility check of UC-2.03) |
+| FRs covered | FR-02-07-BE, FR-02-07-INT, FR-02-08-INT, FR-02-08-BE, FR-02-09-FE, FR-02-09-BE, FR-02-10-FE, FR-02-10-BE (and FR-02-01-BE for the mileage plausibility check of UC-2.03) |
 | Business rules applied | |
  status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
