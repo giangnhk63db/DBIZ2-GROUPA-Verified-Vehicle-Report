@@ -42,6 +42,11 @@ usecase-beta
     CarOwner -- UC09
     CarOwner -- UC10
 
+    UC05 ..> : extend UC04
+    UC07 ..> : include UC10
+    UC07 ..> : include UC08
+    UC07 ..> : include UC09
+
     UC02 -- VETC
     UC03 -- VETC
     UC04 -- CarplaService
@@ -50,11 +55,6 @@ usecase-beta
     UC08 -- InspectionPortal
     UC09 -- TrafficFinePortal
     UC10 -- SecuredRegistry
-
-    UC05 ..> : extend UC04
-    UC07 ..> : include UC08
-    UC07 ..> : include UC09
-    UC07 ..> : include UC10
 
 ```
 The full use case inventory, with features and login rules, is W0 Table 1 in
