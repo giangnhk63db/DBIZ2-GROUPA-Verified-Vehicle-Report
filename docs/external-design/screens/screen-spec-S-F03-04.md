@@ -16,7 +16,7 @@
  
 ## 1. Purpose
 
-**Shown when:** the car owner taps the fixed bottom button "Xem yêu cầu bán xe" of S-F01-02 (this button replaces "Gửi yêu cầu bán xe" once a sale request exists), or closes the success popup of S-F03-01 right after sending the request. The screen shows the vehicle, the request that the car owner sent and the preliminary quote from Carpla, or a waiting message when the quote has not been sent yet.
+**Shown when:** the car owner taps the fixed bottom button "Xem yêu cầu bán xe" of S-F01-02 (this button replaces "Gửi yêu cầu bán xe" once a sale request exists). The screen shows the vehicle, the request that the car owner sent and the preliminary quote from Carpla, or a waiting message when the quote has not been sent yet.
  
 **The user leaves this screen when:** the car owner goes back to S-F01-02 with the Back arrow of the Top bar.
  
@@ -73,7 +73,7 @@ This screen is read-only: it has no Input, Date time, Upload or Security element
 | State | What the user sees | Trigger |
 | ----- | ----- | ----- |
 | Default | Badge "Đã có báo giá" (3); vehicle card (4 to 7); request card (8 to 12); quote card with the price range (14) and the sent time (15). No banner and no popup. | The car owner opens the screen, the sale request exists, Carpla has sent the quote and the data is loaded |
-| Empty  | Not used. | The screen opens only from the button "Xem yêu cầu bán xe" of S-F01-02 or after the success popup of S-F03-01, and both exist only after a sale request has been sent, so the car owner never opens this screen without a request |
+| Empty  | Not used. | The screen opens only from the button "Xem yêu cầu bán xe" of S-F01-02, which exists only after a sale request has been sent, so the car owner never opens this screen without a request |
 | Loading (waiting for Carpla) | Banner (3) at the top of the content. Vehicle card and request card are filled.  The quote card shows "—" (14) and the text "Chưa có báo giá từ Tasco" (15).  | The car owner opens the screen, the sale request exists but Carpla has not sent a quote yet (FR-03-10: waiting banner), or the data is being fetched |
 | Error  (API) | Error popup (16 to 19\) with warning icon, title "Chưa lấy được báo giá", message, button "Thử lại" and button "Đóng" (and X). Behind it the quote area shows "—" (14) and the text (15); the content cannot be used while the popup is open. | The system could not get the quote data from the server after 3 attempts in total, 5 seconds apart (FR-03-10) |
 | Success | Success popup (16, 17, 19\) with check icon, title "Đã nhận báo giá", the message and button "Đóng" (and X). Behind it the badge (3), the price range (14) and the sent time (15) are filled. | The quote is received while the car owner is on this screen |
@@ -94,7 +94,7 @@ The other elements are read-only and have no interaction.
 | Rule ID | Rule | Source |
 | :---- | :---- | :---- |
 | SR-001 | The screen is read-only. It shows the vehicle, the sale request that the car owner sent and the preliminary quote that Carpla staff sent; the car owner cannot change any of them here. | FR-03-10 |
-| SR-002 | The screen opens only when a sale request exists (from the button "Xem yêu cầu bán xe" of S-F01-02, or after the success popup of S-F03-01). Therefore there is no Empty state. | FR-03-10 |
+| SR-002 | The screen opens only when a sale request exists (from the button "Xem yêu cầu bán xe" of S-F01-02). Therefore there is no Empty state. | FR-03-10 |
 | SR-003 | The quote card has two modes.  Quote sent: the price range and the sent time.  Quote not sent: "—" and the text "Chưa có báo giá từ Tasco", and the banner (element 3\) tells that the request is waiting for Carpla. | FR-03-10 |
 | SR-004 | Waiting is shown as a Banner, not a popup. The banner has no button and disappears when the quote is available. While the quote is not available, the quote shows "—". | FR-03-10, ui-conventions §4 |
 | SR-005 | A system error is shown as a popup only after 3 attempts in total, 5 seconds apart (FR-03-10), with the buttons "Thử lại" and "Đóng". The popup buttons only retry or close the popup; they do not open another screen. | ui-conventions §3, §4 |
