@@ -20,7 +20,7 @@ Cut by lowering priority, never by lowering effort. Every change names its rule.
 | F-01 | FR-01-08 | View Battery State of Health | Could | Could |  | 37.4 | 11.020.000 |
 | F-01 | FR-01-09 | Trigger Refresh Legal Status | Must | Must |  | 2.0 | 400.000 |
 | F-01 | FR-01-10 | Check Inspection Status | Must | Must |  | 11.2 | 3.360.000 |
-| F-01 | FR-01-11 | Check Unpaid Traffic Fine Status | Should | Should |  | 9.2 | 2.760.000 |
+| F-01 | FR-01-11 | Check Unpaid Traffic Fine Status | Must | Must |  | 9.2 | 2.760.000 |
 | F-01 | FR-01-12 | Check Mortgage Status | Must | Must |  | 9.2 | 2.760.000 |
 | F-01 | FR-01-13 | Display updated comprehensive legal status | Must | Must |  | 5.4 | 1.420.000 |
 | F-02 | FR-02-01 | Calculate weekly market price | Must | Must |  | 3.4 | 1.020.000 |
