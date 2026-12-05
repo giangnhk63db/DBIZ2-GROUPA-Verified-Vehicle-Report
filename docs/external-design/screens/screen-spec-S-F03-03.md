@@ -11,7 +11,7 @@
 | Linked requirements | FR-03-07 Review verified vehicle report (Must), FR-03-08 Send preliminary quote (Should), see section 7 |
 | Mockup images | img/S-F03-03-default.png, img/img-numbered/S-F03-03-default-numbered.png, and six other state images (section 2) |
 | Frame width | 1280px |
-| Figma frame | [Verified Vehicle Report \- S-F03-03](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=52-2), page S-F03-03 |
+| Figma frame | [Verified Vehicle Report \- S-F03-02 and S-F03-03](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=52-2), page S-F03-03 |
 | Status | Reviewed |
 
 ## 1. Purpose
