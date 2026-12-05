@@ -131,4 +131,4 @@ N/A
 | Every FR of this use case appears in the diagram | 1 of 1 (FR-02-04) | Nguyễn Hà Phương | 2026-11-30 |
 | Lane names match the Context Diagram and the use case actors; no Web App, API or database lanes | Open: lane name (Q1) | Nguyễn Hà Phương| 2026-11-30 |
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Order and rules match S-06 (S-6.12 to S-6.15) and S-07 (S-7.14, S-7.15); d0 not in the sequences (Q2) | Nguyễn Hà Phương | 2026-11-30 |
-| AI critic prompt run, findings resolved or logged as open questions | Run; findings in section 6 | Nguyễn Hà Phương | 2026-11-30 |
+| AI critic prompt run, findings resolved or logged as open questions | Draft self-check completed; independent critic review remains outstanding | Nguyễn Hà Phương | 2026-11-30 |
