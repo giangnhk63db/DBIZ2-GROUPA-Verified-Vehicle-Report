@@ -16,7 +16,7 @@ Cut by lowering priority, never by lowering effort. Every change names its rule.
 | F-01 | FR-01-04 | View Maintenance and Repair History in Carpla Service | Must | Must |  | 5.4 | 1.420.000 |
 | F-01 | FR-01-05 | Upload External Maintenance and Repair Invoices | Should | Should |  | 11.4 | 2.620.000 |
 | F-01 | FR-01-06 | Extract invoice data via OCR or parsing | Could | Could |  | 13.6 | 4.080.000 |
-| F-01 | FR-01-07 | Cross check invoice authenticity with Electronic Invoice Portal | Could | Could |  | 12.6 | 3.780.000 |
+| F-01 | FR-01-07 | Cross check invoice authenticity with Electronic Invoice Portal | Should | Should |  | 12.6 | 3.780.000 |
 | F-01 | FR-01-08 | View Battery State of Health | Could | Could |  | 37.4 | 11.020.000 |
 | F-01 | FR-01-09 | Trigger Refresh Legal Status | Must | Must |  | 2.0 | 400.000 |
 | F-01 | FR-01-10 | Check Inspection Status | Must | Must |  | 11.2 | 3.360.000 |
