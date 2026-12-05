@@ -12,7 +12,7 @@
 | Activity diagrams | AD-UC-1.06 (View Battery State of Health (SoH)) |
 | Business rules applied | BR-RET-02, BR-SOH-01, BR-SOH-02, BR-SOH-03, BR-SOH-04, BR-SOH-05, BR-SOH-06 (see AD-UC-1.06) |
 | Linked requirements | FR-01-08 (FE, INT, BE), see section 7 |
-| Mockup images | `img/S-F01-05-default.png`, `img/S-F01-05-default-numbered.png`, five state images (section 2) |
+| Mockup images | `img/S-F01-05-default.png`, `img/img-numbered/S-F01-05-default-numbered.png`, five state images (section 2) |
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status\- S-F01-05](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&t=jIrF9erJRZuQXgpQ-1) |
 | Status | Reviewed |
