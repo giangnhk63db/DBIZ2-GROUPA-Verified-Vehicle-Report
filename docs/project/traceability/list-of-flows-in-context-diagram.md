@@ -11,7 +11,7 @@
 | CTX: flow-07 | System → Owner | TASCO Mobility | Car Owner | Preliminary quote |
 | CTX: flow-08 | System → Owner | TASCO Mobility | Car Owner | Market price & 12-week price chart |
 | CTX: flow-09 | System → Staff | TASCO Mobility | Carpla Staff | Sale request (mileage, phone number, desired price) |
-| CTX: flow-10 | System → Staff | TASCO Mobility | Carpla Staff | Verified vehicle report & market price (identification & vehicle status) |
+| CTX: flow-10 | System → Staff | TASCO Mobility | Carpla Staff | Verified vehicle report (vehicle identification & status) & market price |
 | CTX: flow-11 | Staff → System | Carpla Staff | TASCO Mobility | Preliminary quote |
 | CTX: flow-12 | TASCO → System | VETC | TASCO Mobility | Identification data & toll passage history |
 | CTX: flow-13 | TASCO → System | Carpla Service | TASCO Mobility | Maintenance & repair history |
