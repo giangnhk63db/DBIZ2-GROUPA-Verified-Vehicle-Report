@@ -70,7 +70,7 @@ flowchart LR
 Main task "submit a sale request": S-F00-01 → S-F01-02 → S-F03-01 → success state (returns to S-F01-02). Two screens from the Vehicle Profile.
 
 In-screen actions (they stay on the same screen, so they are not drawn as arrows):
-- S-F01-05: uploads an invoice → [timeline updated] (UC-1.05).
+- S-F01-04: uploads an invoice → [timeline updated] (UC-1.05).
 - S-F01-02: Refresh → [legal status updated] (UC-1.07).
 
 ## 2. Carpla staff
