@@ -9,7 +9,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.03, AD-UC-1.05, AD-UC-1.06, AD-UC-1.07 (entered after AD-UC-1.01) |
 | Linked requirements | FR-01-01 to FR-01-13, FR-02-09, FR-03-01, FR-03-10 (FE, INT, BE), see section 7 |
-| Mockup images | img/S-F01-02-default.png, img/img-numbered/S-F01-02-default-numbered.png, state images of the main screen (Empty, Loading) and its result/error popups (PNG, section 2) |
+| Mockup images | `img/S-F01-02-default.png`, `img/img-numbered/S-F01-02-default-numbered.png`, state images of the main screen (Empty, Loading) and its result/error popups (PNG, section 2) |
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status \- S-F01-02](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status) |
 | Status | Reviewed |
@@ -40,11 +40,11 @@
 
 | State | Image | Numbered image |
 | :--- | :--- | :--- |
-| Default | img/S-F01-02-default.png | img/img-numbered/S-F01-02-default-numbered.png |
-| Empty | img/S-F01-02-empty.png | img/img-numbered/S-F01-02-empty-numbered.png |
-| Loading | img/S-F01-02-loading.png | img/img-numbered/S-F01-02-loading-numbered.png |
-| Error API | img/S-F01-02-error-API.png | img/img-numbered/S-F01-02-error-API-numbered.png |
-| Success | img/S-F01-02-success.png | img/img-numbered/S-F01-02-success-numbered.png |
+| Default | `img/S-F01-02-default.png` | `img/img-numbered/S-F01-02-default-numbered.png` |
+| Empty | `img/S-F01-02-empty.png` | `img/img-numbered/S-F01-02-empty-numbered.png` |
+| Loading | `img/S-F01-02-loading.png` | `img/img-numbered/S-F01-02-loading-numbered.png` |
+| Error API | `img/S-F01-02-error-API.png` | `img/img-numbered/S-F01-02-error-API-numbered.png` |
+| Success | `img/S-F01-02-success.png` | `img/img-numbered/S-F01-02-success-numbered.png` |
 
 All colours, fonts, spacing, and corner radii come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
 
@@ -169,7 +169,7 @@ There are no text input fields directly on the base screen (S-F01-02 is read-onl
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: When the Car Owner taps "Xem chi tiết" (#23) on "Tình trạng pháp lý", which additional fields should expand for each item (e.g., inspection center and cycle, unpaid violation count/fine amount, lending institution name), and what exact badge labels/colors apply to opposite outcomes (đăng kiểm hết hạn, có phạt nguội, không thế chấp)?] | No | Default: Expand an inline breakdown inside the "Tình trạng pháp lý" card showing inspection center/expiry, violation count/amount, and mortgage institution name, toggling #23 to "Thu gọn"; render red badge (#FEE4E2/#B42318) for expired inspection, amber badge (#FFF3DC/#8A5300) for active fines, and green badge (#E7F4EC/#1B7A43) for "Không thế chấp". |
 | 2 | [NEEDS CLARIFICATION: Under FR-02-09 and FR-02-01, should the "Giá thị trường" summary card on S-F01-02 also display the valuation confidence level (High / Medium / Low) alongside the latest weekly price, and what message should appear if a vehicle is flagged INSUFFICIENT_DATA due to annual mileage below 2,000 km/year?] | No | Default: Keep the S-F01-02 summary card focused on the latest weekly reference price (#30–31) while showing the confidence level in S-F02-01, and display the empty pricing notice (#30: "Chưa có dữ liệu định giá cho mẫu xe này.") whenever no valid weekly price is available. |
-| 3 | [NEEDS CLARIFICATION: How many most recent maintenance records should be previewed in "Bảo dưỡng & sửa chữa" (#15) on S-F01-02 when a vehicle has multiple Carpla Service and external invoice records, and from what record count should "Xem tất cả" (#14) appear?] | No | Default: Display up to 2 most recent maintenance entries on S-F01-02 (matching img/S-F01-02-default.png) and show "Xem tất cả" (#14) whenever at least 1 entry exists so the Car Owner can inspect the full timeline on S-F01-04. |
+| 3 | [NEEDS CLARIFICATION: How many most recent maintenance records should be previewed in "Bảo dưỡng & sửa chữa" (#15) on S-F01-02 when a vehicle has multiple Carpla Service and external invoice records, and from what record count should "Xem tất cả" (#14) appear?] | No | Default: Display up to 2 most recent maintenance entries on S-F01-02 (matching `img/S-F01-02-default.png`) and show "Xem tất cả" (#14) whenever at least 1 entry exists so the Car Owner can inspect the full timeline on S-F01-04. |
 | 4 | [NEEDS CLARIFICATION: Unlike Battery SoH (BR-SOH-04, which defines a 30-day or new-session recalculation rule), should opening S-F01-02 render previously cached identification, VETC mileage, and legal status records immediately, or trigger automatic background refreshes from external portals on every screen load?] | No | Default: Render the latest stored values in Verified vehicle report immediately on screen load for fast display, and dispatch live external portal queries only when the Car Owner explicitly taps "Làm mới" (#27) or opens S-F01-03. |
 
 ---
@@ -185,4 +185,3 @@ There are no text input fields directly on the base screen (S-F01-02 is read-onl
 - [x] Every linked FR exists in the Function List, and every action of this screen in an activity diagram is covered by an interaction row.
 
 ---
-
