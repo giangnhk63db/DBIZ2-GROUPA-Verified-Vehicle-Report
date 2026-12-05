@@ -66,15 +66,3 @@
 | UC-3.07 | S-9.11 → S-9.24 | FR-03-08, FR-03-09 | - | S-F03-03 |
 | UC-3.08 | S-9.25 → S-9.30 | FR-03-10 | - | S-F03-04 |
  
-## Gaps found while building these tables
- 
-| # | Gap | Where to fix |
-|---|---|---|
-| 1 | CTX: flow-06 "Pre-filled Carpla quote form" is not used by any use case, FR or sequence message | Context diagram and flow list, or add it to UC-3.01 |
-| 2 | W1 FR-01-02 lists flow-05 only; identification data comes from VETC (flow-12), as in FR-01-03 | W1 FR-01-02 |
-| 3 | Screen List maps no screen to UC-1.02 | Screen List (S-F01-02 likely) |
-| 4 | W1 maps FR-02-05 (confidence) to UC-2.08, but confidence is assigned in UC-2.09 (S-6.26) | W1 FR-02-05 |
-| 5 | W1 gives FR-02-03 as S-6.11 → S-6.13, which are listing retrieval and normalisation; comparable-vehicle selection is S-6.20 → S-6.24 | W1 FR-02-03 |
-| 6 | W1 SEQ column for FR-03-01 to FR-03-10 says "S-08 (...)" or "S-09 (...)" instead of S-8.xx and S-9.xx ranges | W1 FR-03 rows |
-| 7 | UC-2.11 Stop Tracking and its sequence diagram no longer exist in the use case and sequence files, so they are removed from both tables | Confirm with Feature 2 owners |
- 
