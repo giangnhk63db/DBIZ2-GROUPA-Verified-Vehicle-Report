@@ -1,7 +1,5 @@
 # Screen Spec: S-F01-05 Battery Health (SoH)
 
-## 1. Purpose
-
 | Field | Value |
 | --- | --- |
 | Screen ID | S-F01-05 |
@@ -16,6 +14,8 @@
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status\- S-F01-05](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&t=jIrF9erJRZuQXgpQ-1) |
 | Status | Reviewed |
+
+## 1. Purpose
 
 **Shown when:** the car owner of an electric vehicle taps "Xem chi tiết" in the section "Sức khỏe pin" of S-F01-02 Vehicle Profile.
 
