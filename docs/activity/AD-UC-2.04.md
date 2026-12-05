@@ -2,9 +2,9 @@
 
 |Field|Value|
 |-|-|
-|AD ID|`AD-UC-2.04`|
-|Use case|`UC-2.04 Calculate Weekly Market Price`|
-|Feature|`F-02 Market Price`|
+|AD ID|AD-UC-2.04|
+|Use case|UC-2.04 Calculate Weekly Market Price|
+|Feature|F-02 Market Price|
 |Primary actor|none: started by time (Weekly timer)|
 |Lanes|TASCO Mobility System (one system lane).|
 |Inputs (L3-L5)|Context Diagram · Use Case Diagram (UC-02) · Sequence diagram 06, S-6.01 to S-6.27 · W1 rows FR-02-01 to FR-02-06|
@@ -12,7 +12,7 @@
 |Preconditions|At least one car is tracked; the weekly job is scheduled; UC-2.05, UC-2.07, UC-2.03, UC-2.08, UC-2.09 are available|
 |Success end state|Every tracked car has a weekly price record for this week: a price with a confidence level, or INSUFFICIENT\_DATA, or its previous price kept when the calculation failed|
 |Failure end state(s)|No marketplace synced: API\_FAILED recorded, failure alert sent, no car priced this week|
-|FRs covered|`FR-02-01-BE`. Cited from included UCs: `FR-02-02-INT1`, `FR-02-02-INT2`, `FR-02-03-BE`, `FR-02-04-BE`, `FR-02-05-BE`, `FR-02-06-BE`|
+|FRs covered|FR-02-01-BE. Cited from included UCs: FR-02-02-INT1, FR-02-02-INT2, FR-02-03-BE, FR-02-04-BE,FR-02-05-BE, FR-02-06-BE|
 |Business rules applied|BR-MIL-01, BR-COM-01|
 |Version / status|v0.3 · Review|
 |Author|Vũ Hương Ly|
