@@ -9,9 +9,9 @@
 | Actor | Car Owner |
 | Priority | Must |
 | Feature | F-03 Sale Request |
-| Activity diagrams | AD-UC-3.01 Submit sale request <br> AD-UC-3.02 Update inspection status <br> AD-UC-3.03 Update unpaid traffic fine status <br> AD-UC-3.04 Update mortgage status <br> AD-UC-3.06 Package and forward verified vehicle report and market price to Carpla staff |
+| Activity diagrams | AD-UC-3.01 Submit sale request <br> AD-UC-3.02 Update inspection status <br> AD-UC-3.03 Update unpaid traffic fine status <br> AD-UC-3.04 Update mortgage status <br> AD-UC-3.05 Package and forward verified vehicle report and market price to Carpla staff |
 | Linked requirements | FR-03-01 Enter sale request information and submit (Must) <br> FR-03-02 Update inspection status (Should) <br> FR-03-03 Update unpaid traffic fine status (Should) <br> FR-03-04 Update mortgage status (Should) <br> FR-03-05 Package and forward report and market price to Carpla CRM (Must) <br> see section 7|
-| Mockup images | img/S-F03-01-default.png, img/S-F03-01-default-numbered.png, img/S-F03-01-error-validate-fe-numbered.png, five state images (section 2\) |
+| Mockup images | img/S-F03-01-default.png, six state images (section 2\) |
 | Frame width | 360px |
 | Figma frame | [Verified Vehicle Report \- S-F03-01](https://www.figma.com/design/C0hM92cku1UhbITMOXxvgD/Verified-Vehicle-Report---S-F03-01--S-F03-03--5-states-?node-id=28-118&t=aMNUfKIg1lxemCVq-0), page S-F03-01 |
 | Status | Reviewed |
@@ -25,8 +25,8 @@
 ![S-F03-01](img/S-F03-01-default.png)
 
 | Default, numbered | Loading, numbered | Error validate FE, numbered | Error validate BE, numbered | Error API, numbered | Success, numbered |
-| ----- | ----- | ----- | ----- | ----- || ----- |
-| ![S-F03-01-default-number](img/img-numbered/S-F03-01-default-numbered.png) | ![S-F03-01-loading-number](img/img-numbered/S-F03-01-loading-numbered.png) | ![S-F03-01-error-validate-FE-number](img/img-numbered/S-F03-01-error-validate-FE-numbered.png) | ![S-F03-01-error-validate-BE-number](img/img-numbered/S-F03-01-error-BE-numbered.png) | ![S-F03-01-error-API-number](img/img-numbered/S-F03-01-error-API-numbered.png) || ![S-F03-01-success-number](img/img-numbered/S-F03-01-success-numbered.png) |
+|---|---|---|---|---|---|
+| ![S-F03-01-default-numbered](img/img-numbered/S-F03-01-default-numbered.png) | ![S-F03-01-loading-numbered](img/img-numbered/S-F03-01-loading-numbered.png) | ![S-F03-01-error-validate-FE-numbered](img/img-numbered/S-F03-01-error-validate-FE-numbered.png) | ![S-F03-01-error-validate-BE-numbered](img/img-numbered/S-F03-01-error-BE-numbered.png) | ![S-F03-01-error-API-numbered](img/img-numbered/S-F03-01-error-API-numbered.png) | ![S-F03-01-success-numbered](img/img-numbered/S-F03-01-success-numbered.png) |
 
 | State | Image |
 | ----- | ----- |
@@ -37,7 +37,7 @@
 | Error API | `img/S-F03-01-error-API.png` |
 | Success | `img/S-F03-01-success.png` |
 
-Each number is the \# of the element inventory in section 3\. Elements 23 (banner) appear only in the loading state; elements 24 to 27 (popup) appear only in the Backend and API error and success states. All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/856166f4d066a07c84b66f96b604380801b82088/External%20Design/ui-conventions-car-owner.md)
+Each number is the \# of the element inventory in section 3\. Elements 23 (banner) appear only in the loading state; elements 24 and 28 to 30 (popup) appear only in the Error validate BE, Error API and Success states. appear only in the Backend and API error and success states. All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/856166f4d066a07c84b66f96b604380801b82088/External%20Design/ui-conventions-car-owner.md)
 
 ## 3. Element inventory
 
@@ -58,7 +58,7 @@ The sections "Thông tin xe đã xác minh" and "Tình trạng pháp lý" are re
 | 11 | Mortgage status | Display | Label \+ Status badge (icon \+ text) | label "Thế chấp"; legal\_status.mortgage\_status (FR-01-12);  The mockup displays one in cases following:  "Không có" with a check icon "—" in the loading state "Đang thế chấp" with a warning icon | Yes | none |
 | 12 | Input card title | Display | Read-only text (Section card title) | static: "Thông tin bạn cần nhập" | Yes | none |
 | 13 | Current mileage label | Display | Read-only text | static: "Số km hiện tại" | Yes | none |
-| 14 | Current mileage | Input | Textbox (numeric) | sale\_request.current\_mileage; placeholder "Nhập số km hiện tại"; example value 45.500 km | Yes | Rule: Not empty; digits only.  FE validate current mileage entered according to this above rule: Pass: Enable button “Gửi yêu cầu bán xe” (Element 22), Not Pass/ Not entered: Display notification inline (S-F03-01-Error Validate FE; element 27). Disable button “Gửi yêu cầu bán xe”  |
+| 14 | Current mileage | Input | Textbox (numeric) | sale\_request.current\_mileage; placeholder "Nhập số km hiện tại"; example value 45.500 km | Yes | Rule: Not empty; digits only.  FE validate current mileage entered according to this above rule: Pass: Enable button “Gửi yêu cầu bán xe” (Element 22), Not Pass/ Not entered: Display notification inline (S-F03-01-Error Validate FE; element 27). Disable button “Gửi yêu cầu bán xe”.<br>BE validate (FR-03-01-BE2): the declared mileage must not be more than 20% below element 7. If it is, show the popup (element 24) and create no sale request  |
 | 15 | Current mileage hint | Display | Helper text | Hint: "Chỉ nhập chữ số, ví dụ 45.500".  | Yes | none |
 | 16 | Desired price label | Display | Read-only text | static: "Giá mong muốn" | Yes | none |
 | 17 | Desired price | Input | Textbox (numeric) | sale\_request.desired\_price; placeholder "Nhập giá mong muốn"; example value 850.000.000 ₫ | Yes | Digits only, greater than 0\. FE validate desired price entered according to this above rule: Pass: Enable button “Gửi yêu cầu bán xe” (Element 22), Not Pass/ Not entered: Display notification inline (S-F03-01-Error Validate FE; element 27). Disable button “Gửi yêu cầu bán xe”  |
@@ -68,13 +68,13 @@ The sections "Thông tin xe đã xác minh" and "Tình trạng pháp lý" are re
 | 21 | Phone number hint | Display | Helper tex | Hint: "10 chữ số, bắt đầu bằng 0".  | Yes | none |
 | 22 | Submit | Selection | Primary button | static: "Gửi yêu cầu bán xe";  In the loading state the label is "Đang gửi yêu cầu…"  The button is inactive when having errors validate FE. | Yes | none |
 | 23 | Re-check banner | Feedback | Banner (info, icon \+ read-only text) | static: "Đang kiểm tra lại tình trạng pháp lý. Vui lòng chờ trong giây lát." (FR-03-02); sits at the top of the content; visible only in the loading state | No | none |
-| 24 | Notification message | Dialogue | Modal (popup), title \+ read-only text | Success: title "Đã gửi yêu cầu", text "Đã gửi yêu cầu bán xe. Tasco sẽ gửi báo giá sơ bộ đến bạn trong thời gian sớm nhất" with check icon. Error: title "Chưa gửi được yêu cầu", text "Hệ thống chưa gửi được yêu cầu bán xe. Vui lòng bấm Thử lại, hoặc đóng và quay lại sau." with warning icon | No | none |
+| 24 | Notification message | Dialogue | Modal (popup), title \+ read-only text | Success: title "Đã gửi yêu cầu", text "Đã gửi yêu cầu bán xe. Tasco sẽ gửi báo giá sơ bộ đến bạn trong thời gian sớm nhất" with check icon. Error validate BE: tiêu đề "Số km chưa phù hợp", nội dung "Số km bạn nhập thấp hơn quá 20% so với số km tối thiểu đã xác minh (45.230 km). Vui lòng kiểm tra và nhập lại.", with warning icon. Error validate API: title "Chưa gửi được yêu cầu", text "Hệ thống chưa gửi được yêu cầu bán xe. Vui lòng bấm Thử lại, hoặc đóng và quay lại sau." with warning icon | No | none |
 | 25 | Error | Feedback | Inline error text | Error text red: “Vui lòng nhập số km hiện tại” when user did not entered current mileage. Error text red: “Số km chưa hợp lệ” when user entered current mileage in incorrect forma. | No | None |
 | 26 | Error | Feedback | Inline error text | Error text red: “Vui lòng nhập giá mong muốn” when user did not entered  desired price. Error text red: “Thông tin chưa hợp lệ” when user entered desired price in incorrect format. | No | None |
 | 27 | Error | Feedback | Inline error text | Error text red: “Vui lòng nhập số điện thoại” when user did not entered  phone number. Error text red: “Số điện thoại chưa hợp lệ” when user entered phone number in incorrect format. | No | None |
 | 28 | Close popup | Selection | Icon button (X) in the Modal | static | No | none |
-| 29 | Retry | Selection | Primary button in the Modal | static: "Thử lại"; error popup only | No | none |
-| 30 | Close | Selection | Button in the Modal | static: "Đóng";  primary style in the success popup,  secondary (outlined) style in the error popup | No | none |
+| 29 | Retry | Selection | Primary button in the Modal | static: "Thử lại"; error API popup only | No | none |
+| 30 | Close | Selection | Button in the Modal | static: "Đóng"; primary style in the success popup and the Error validate BE popup, secondary outlined style in the Error API popup | No | none |
 
 **Note**: `vehicle.`, `legal_status.`, `sale_request.` are the fields sourced from tables in the data source. The field names are proposed and will be finalized with the data dictionary.
 
@@ -87,6 +87,7 @@ This screen is a form, so there is no Empty state.
 | Default | Vehicle card (3 to 7\) and legal card (8 to 11\) filled; input card (12 to 21\) with the three textboxes and their hints; button "Gửi yêu cầu bán xe" (22) active. No banner, no popup, no inline error. | When the car owner taps the fixed bottom button "Gửi yêu cầu bán xe" of S-F01-02 to sell the car. Screen opened and the verified vehicle data and the most recently updated legal status in vehicle profile are loaded. (FR-03-01). |
 | Loading | Banner (23) at the top of the content. The legal badges (9, 10, 11\) show "—". The button (22) shows "Đang gửi yêu cầu…" and cannot be tapped again. The banner disappears when the request is sent. | The car owner taps "Gửi yêu cầu bán xe", FE validation passes and re-checks the legal status (FR-03-02).  |
 | Error validate FE | Inline error text (25, 26 or 27, red) under each invalid field, replacing its hint. The button (22) is inactive. Nothing is sent to the server. | An input does not pass the rule of element 14, 17 or 20 (empty or wrong format) |
+| Error validate BE | Popup (24 with warning icon, 28, 30) with title "Số km chưa phù hợp", the message and one button "Đóng" (and X). No inline error and no banner. The three inputs keep their values. The content behind cannot be used. | FE passes, the car owner taps "Gửi yêu cầu bán xe", and the system finds the declared mileage more than 20% below the verified minimum mileage (element 7). No sale request is created (FR-03-01-BE2). |
 | Error API | Error popup (24 with warning icon, 28, 29, 30\) with title "Chưa gửi được yêu cầu", buttons "Thử lại" and "Đóng" (and X).  | The system could not create or send the sale request after the maximum retries to send to Tasco staff CRM web. |
 | Success  | Success popup (24 with check icon, 28, 30\) with title "Đã gửi yêu cầu", the message and button "Đóng" (and X). The content behind it cannot be used. | The sale request is created and forwarded to Tasco staff  (FR-03-03). A data field that has no record or API does not respond is attached as "No data" and does not cause an error (FR-03-02) |
 
@@ -98,7 +99,7 @@ This screen is a form, so there is no Empty state.
 | 2 | Current mileage (14) | type digits | Accepts digits only; validates FE rule; shows inline error (25) if not valid | stays |
 | 3 | Desired price (17) | type digits | Accepts digits only; validates FE rule; shows inline error (26) if not valid | stays |
 | 4 | Phone number (20) | type digits | Accepts digits only; validates FE rule; shows inline error (27) if not valid | stays |
-| 5 | Submit (22) | tap | FE pass: shows the loading state, sends the request, then shows the success popup or the error popup. FE not pass: shows the inline errors and keeps the button inactive | stays (loading, then success or error) |
+| 5 | Submit (22) | tap | FE pass: shows the loading state, sends the request, then shows the success popup or the error validate FE popup. FE not pass: shows the inline errors and keeps the button inactive.  | stays (loading, then success or error) |
 | 6 | Retry (29) | tap (error popup) | Closes the popup, shows the loading state and sends the request again | stays (loading, then success or error) |
 | 7 | Close (30) | tap (error or success popup) | Closes the popup. After an error the entered values are kept. After a success the screen closes. \[see section 9, question 3\] | stays after error; after success: S-F01-02 (to confirm) |
 | 8 | Close popup (28) | tap (error or success popup) | Same as Close (30) | same as Close (30) |
@@ -108,12 +109,12 @@ This screen is a form, so there is no Empty state.
 | Rule ID | Rule | Source |
 | :---- | :---- | :---- |
 | SR-001 | The vehicle card and the legal card are read-only. Only the three inputs (14, 17, 20\) can be edited. | FR-03-01 |
-| SR-002 | The three inputs are validated on FE only. If FE does not pass, nothing is sent to the server and the button (22) is inactive. There is no separate BE validation error on this screen: every failure after the request is sent is shown as the system error popup. | FR-03-01 |
+| SR-002 | The three inputs are validated on FE only. If FE does not pass, nothing is sent to the server and the button (22) is inactive. The three inputs are validated on FE first. If FE does not pass, nothing is sent and the button (22) is inactive. After FE passes, the system checks the declared mileage against the verified minimum mileage (element 7): if it is more than 20% below, the system shows the Error validate BE popup and creates no sale request. Any other failure after the request is sent is shown as the system error popup (Error API) | FR-03-01 |
 | SR-003 | Mileage and desired price accept digits only. Phone number accepts digits only, exactly 10 digits, no space between. Desired price must be greater than 0\. | FR-03-01 |
 | SR-004 | An inline error is red text that only states that the field is empty or not valid (for example “Số km chưa hợp lệ”). It does not explain the expected format; the hint of the field does. Colour is never the only signal: the error is written as text. | ui-conventions §4 |
 | SR-005 | Each legal status badge is an icon \+ text (check icon for a good status, warning icon for a risk). Information is never carried by colour alone. | FR-01-10, FR-01-11, FR-01-12 |
 | SR-006 | The legal re-check runs when the request is submitted. If a portal has no record or does not respond, that check is attached as "No data" and the request is still forwarded: this is not an error and does not open the error popup. | FR-03-02 |
-| SR-007 | Loading (re-check) is shown as a Banner, not a popup. The banner has no button and disappears when the request is sent. | FR-03-02, ui-conventions §4 |
+| SR-007 | Loading (updates) is shown as a Banner, not a popup. The banner has no button and disappears when the request is sent. | FR-03-02, ui-conventions §4 |
 | SR-008 | A system error is shown as a popup only after the maximum retries, with the buttons "Thử lại" and "Đóng". A success popup has one button "Đóng". The popup buttons can trigger an action (retry sending the request) or navigation (closing the success popup leaves the screen). | ui-conventions §3, §4 |
 | SR-009 | While a popup is open, the controls behind it cannot be used. | ui-conventions §3 (Modal) |
 | SR-010 | Formats: mileage 45.230 km; price 850.000.000 ₫; phone number 10 digits, for example 0901234567. | ui-conventions §2 |
@@ -124,8 +125,8 @@ This screen is a form, so there is no Empty state.
 | FR ID (L2) | What this screen does for it | L3 work items (IDs as written in the Function List) |
 | ----- | ----- | ----- |
 | FR-03-01 Submit sale request | Shows the form (current mileage, desired price, phone number), validates it, sends the request and shows the processing notification (loading, success, error) | FR-03-01-FE: display the form and the sending notification |
-| FR-03-02 Re-check legal status before forwarding | Shows the re-check banner and the legal status badges ("—" while re-checking) | FR-03-02-BE refresh the legal status |
-| FR-03-03 Package and forward report and market price | Background, no UI on this screen. Runs after the request is created | FR-03-03-BE: not part of this screen |
+| FR-03-02 Updates legal status before forwarding | Shows the updating banner and the legal status badges ("—" while updating) | FR-03-02-BE refresh the legal status |
+| FR-03-03 Package and forward verified vehicle report and market price to Carpla staff | Background, no UI on this screen. Runs after the request is created | FR-03-03-BE: not part of this screen |
 | FR-01-03 View Verified Minimum Mileage | Source of the value of element 7 | FR-01-03-FE, FR-01-03-INT  (not part of this screen) |
 | FR-01-10, FR-01-11, FR-01-12 (legal checks) | Source of the status values of elements 9, 10, 11 | FR-01-10-INT, FR-01-11-INT, FR-01-12-INT  (not part of this screen) |
 
