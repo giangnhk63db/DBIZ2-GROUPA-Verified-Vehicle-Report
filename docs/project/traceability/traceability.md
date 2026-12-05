@@ -14,8 +14,8 @@
 | 04 - Refresh Legal Status | flow-23, flow-24 | UC-1.08 | S-4.02 → S-4.03 |  |
 | 04 - Refresh Legal Status | flow-19, flow-20 | UC-1.09 | S-4.04 → S-4.05 |  |
 | 04 - Refresh Legal Status | flow-21, flow-22 | UC-1.10 | S-4.06 → S-4.07 |  |
-| 05 - View Market Price and 12 Week Chart | flow-08 | UC-2.01 | S-5.01 → S-5.15 |  |
-| 05 - View Market Price and 12 Week Chart | flow-08 | UC-2.02 | S-5.16 → S-5.22 |  |
+| 05 - View Market Price and 12 Week Chart | flow-08 | UC-2.01 | S-5.01 → S-5.14 |  |
+| 05 - View Market Price and 12 Week Chart | flow-08 | UC-2.02 | S-5.01 → S-5.14 |  |
 | 06 - Calculate Weekly Market Price | flow-12 | UC-2.03 | S-6.16 → S-6.19; S-7.11 → S-7.13 | Back-end, no screen |
 | 06 - Calculate Weekly Market Price | - | UC-2.04 | S-6.01 | Triggered by the weekly timer, no screen |
 | 06 - Calculate Weekly Market Price | flow-15, flow-16 | UC-2.05 | S-6.02 → S-6.10 | Back-end, no screen |
