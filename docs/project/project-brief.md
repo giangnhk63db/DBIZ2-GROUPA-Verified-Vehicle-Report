@@ -28,7 +28,7 @@ The project delivers a Verified Vehicle Report that gives car owners a clearer v
 - Reduce manual data entry for owners by reusing vehicle data that already exists in the ecosystem to pre-fill the quote form.  
 - Cut the back-and-forth between staff and owners before a preliminary quote, so the owner is not contacted repeatedly or asked to resend information that is already available.
 
-Measures agreed with the client are in [the CVCA](docs/context/cvca.md) (stakeholder requirements) and, in money terms, in [W6 cash flow](docs/function-list/w6-cash-flow.md).
+Measures agreed with the client are in [the CVCA] (docs/context/cvca.md) (stakeholder requirements) and, in money terms, in [W6 cash flow] (docs/function-list/w6-cash-flow.md).
 
 ## Team and roles
 
