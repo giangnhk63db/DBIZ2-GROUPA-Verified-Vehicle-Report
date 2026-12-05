@@ -47,7 +47,8 @@
 | Error API | img/S-F01-03-error-API.png | img/img-numbered/S-F01-03-error-API-numbered.png |
 | Success | img/S-F01-03-success.png | img/img-numbered/S-F01-03-success-numbered.png |
 
-All colours, fonts, spacing, and corner radii come from the design tokens in ui-conventions-car-owner.md.
+All colours, fonts, spacing, and corner radii come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
+
 
 ## 3. Element inventory
 
