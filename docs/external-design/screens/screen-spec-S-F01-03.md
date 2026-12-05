@@ -9,7 +9,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.03 |
 | Linked requirements | FR-01-03 (FE, INT, BE), see section 7 |
-| Mockup images | img/S-F01-03-default.png, img/img-numbered/S-F01-03-default-numbered.png, state images of the main screen (Empty, Loading) and its VETC sync result/error popups (PNG, section 2) |
+| Mockup images | `img/S-F01-03-default.png`, `img/img-numbered/S-F01-03-default-numbered.png`, state images of the main screen (Empty, Loading) and its VETC sync result/error popups (PNG, section 2) |
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status \- S-F01-03](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status) |
 | Status | Reviewed |
@@ -41,11 +41,11 @@
 
 | State | Image | Numbered image |
 | :--- | :--- | :--- |
-| Default | img/S-F01-03-default.png | img/img-numbered/S-F01-03-default-numbered.png |
-| Empty | img/S-F01-03-empty.png | img/img-numbered/S-F01-03-empty-numbered.png |
-| Loading | img/S-F01-03-loading.png | img/img-numbered/S-F01-03-loading-numbered.png |
-| Error API | img/S-F01-03-error-API.png | img/img-numbered/S-F01-03-error-API-numbered.png |
-| Success | img/S-F01-03-success.png | img/img-numbered/S-F01-03-success-numbered.png |
+| Default | `img/S-F01-03-default.png` | `img/img-numbered/S-F01-03-default-numbered.png` |
+| Empty | `img/S-F01-03-empty.png` | `img/img-numbered/S-F01-03-empty-numbered.png` |
+| Loading | `img/S-F01-03-loading.png` | `img/img-numbered/S-F01-03-loading-numbered.png` |
+| Error API | `img/S-F01-03-error-API.png` | `img/img-numbered/S-F01-03-error-API-numbered.png` |
+| Success | `img/S-F01-03-success.png` | `img/img-numbered/S-F01-03-success-numbered.png` |
 
 All colours, fonts, spacing, and corner radii come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
 
@@ -121,7 +121,7 @@ There are no text input fields on this screen (S-F01-03 is a read-only inspectio
 | # | Question | Blocking? | Status |
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: Under BR-RET-01, VETC requests allow up to 3 automatic retries with a 5-second timeout per attempt, but neither AD-UC-1.03 nor W1 defines the wait interval between retries or whether a cooldown limit applies to manual "Làm mới" (#8) taps to avoid VETC API rate-limiting.] | No | Default: Apply a 2-second delay between consecutive automatic retries (matching BR-RET-02 and BR-RET-03) and keep "Làm mới" (#8) disabled during an active sync without enforcing an extra post-sync cooldown. |
-| 2 | [NEEDS CLARIFICATION: When a high-mileage vehicle has dozens or hundreds of VETC toll passage records, should "Lịch sử qua trạm" (#10) load the entire timeline at once or paginate/filter by date range?] | No | Default: Render all synced VETC toll station passage records in a single reverse-chronological vertical list without pagination, matching img/S-F01-03-default.png. |
+| 2 | [NEEDS CLARIFICATION: When a high-mileage vehicle has dozens or hundreds of VETC toll passage records, should "Lịch sử qua trạm" (#10) load the entire timeline at once or paginate/filter by date range?] | No | Default: Render all synced VETC toll station passage records in a single reverse-chronological vertical list without pagination, matching `img/S-F01-03-default.png`. |
 | 3 | [NEEDS CLARIFICATION: Under BR-DIST-01, how should the timeline row (#10) and accumulated minimum distance (#5) behave if VETC returns a passage at a newly opened toll plaza whose standard distance $d(S_i, S_{i+1})$ is not yet mapped?] | No | Default: Display "Quãng đường ghi nhận: —" on the unmapped row, exclude that unmapped segment from the accumulated total with a tooltip/note rather than failing the entire calculation, and sum all valid mapped segments. |
 
 ## Completion checklist
@@ -135,5 +135,3 @@ There are no text input fields on this screen (S-F01-03 is a read-only inspectio
 - [x] Every linked FR exists in the Function List, and every action of this screen in an activity diagram is covered by an interaction row.
 
 ---
-
-
