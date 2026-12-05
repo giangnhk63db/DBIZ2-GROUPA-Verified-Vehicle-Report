@@ -9,7 +9,7 @@
 | Actor | Carpla Staff |
 | Priority | Must |
 | Feature | F-03 Sale Request |
-| Activity diagrams | none for this screen: UC-3.07 has no activity diagram (Activity Index: "Review"). AD-UC-3.06 package and forward to Carpla CRM is the system step that makes a request appear in this list |
+| Activity diagrams | AD-UC-3.06 (review verified vehicle report): covers opening the list (S-F03-02), Retry/Close of the error popup, and selecting a request. AD-UC-3.05 (package and forward to Carpla CRM) is the system step that makes a request appear in this list |
 | Linked requirements | FR-03-06 Display sale request list (Must), see section 7 |
 | Mockup images | img/S-F03-02-default.png, img/img-numbered/S-F03-02-default-numbered.png, and three other state images (section 2) |
 | Frame width | 1280px |
