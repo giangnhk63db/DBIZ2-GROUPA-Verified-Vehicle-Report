@@ -3,7 +3,7 @@
 | Field | Value |
 | ----- | ----- |
 | Version | V3 Reviewed |
-| Inputs | [CVCA](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/fda9db825dd05ce06fdd37a9ec5f7e91539dfd4b/Context/CVCA.md), [Context Diagram](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/459cd34ceac5aa22e3f0283c2a89749fac32c8b6/Context/Context%20Diagram.md), [Use Case Diagram](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/tree/459cd34ceac5aa22e3f0283c2a89749fac32c8b6/Use%20Case%20Diagram) |
+| Inputs | [CVCA](docs/context/cvca.md), [Context Diagram](docs/context/context-diagram.md), [Use Case Diagram](docs/use-case) |
 
 ## 1. System requirements
 
