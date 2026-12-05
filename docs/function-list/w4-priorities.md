@@ -33,7 +33,7 @@ Cut by lowering priority, never by lowering effort. Every change names its rule.
 | F-02 | FR-02-08 | Backfill 12-week price history | Could | Could |  | 16.0 | 4.800.000 |
 | F-02 | FR-02-09 | View market price | Must | Must |  | 5.4 | 1.420.000 |
 | F-02 | FR-02-10 | View 12-week price trend chart | Should | Should |  | 7.4 | 1.820.000 |
-| F-03 | FR-03-01 | Enter sale request information and submit | Must | Must |  | 14.2 | 3.860.000 |
+| F-03 | FR-03-01 | Submit sale request | Must | Must |  | 14.2 | 3.860.000 |
 | F-03 | FR-03-02 | Update inspection status on sale request | Should | Should |  | 5.4 | 1.420.000 |
 | F-03 | FR-03-03 | Update unpaid traffic fine status on sale request | Should | Should |  | 5.4 | 1.420.000 |
 | F-03 | FR-03-04 | Update mortgage status on sale request | Should | Should |  | 5.4 | 1.420.000 |
