@@ -83,14 +83,15 @@ The data group names are the names Screen Specs use as data sources (Lesson 8).
 | BR-RET-01 | When a call to VETC fails or times out, the system retries up to 3 times (4 attempts in total), then stops, logs the error and notifies the user. | UC-1.03 |
 | BR-DIST-01 | Verified minimum mileage is the sum of the distances between consecutive toll stations in time order; a turnaround counts both segments, and a duplicate scan at the same station counts 0. | UC-1.03 |
 | BR-FILE-01 | Only .pdf, .xml, .jpg and .png files within the size limit (e.g. 10 MB) are accepted; other files are rejected at validation. | UC-1.05 |
-| BR-OCR-01 | The system extracts the seller tax code, invoice number, total amount and date by OCR; if parsing fails the file is rejected, otherwise the owner reviews and confirms the data. Edits by the owner do not skip BR-INV-01. | UC-1.05 |
+| BR-OCR-01 | The system extracts the seller tax code, invoice number, total amount and invoice date by parsing or OCR; if all four fields are extracted in a valid format, the owner reviews, edits if needed and confirms them; if the file is unreadable or any field is missing or invalid, the file is not rejected and the owner fills in the missing fields or chooses another file. The owner must provide all four fields before confirming. Edits and manual entries do not skip BR-INV-01. | UC-1.05 |
 | BR-INV-01 | An invoice is valid only if the tax code exists, the details match, and the invoice is not cancelled or replaced on the Electronic Invoice Portal. | UC-1.05 |
 | BR-RET-02 | When charging data cannot be retrieved, the system retries up to 3 times (4 attempts in total), then stops, logs the error and notifies the user. | UC-1.06 |
 | BR-SOH-01 | SoH grade: Good if SoH ≥ 80%; Average if 65% ≤ SoH < 80%; Low if SoH < 65%. | UC-1.06 |
 | BR-SOH-02 | SoH is calculated only with at least 3 valid charging sessions in the standard voltage window; otherwise the screen shows the Empty state. | UC-1.06 |
 | BR-SOH-03 | SoH is rounded to a whole number using Round Half Up (91.5% → 92%). | UC-1.06 |
-| BR-SOH-04 | SoH is recalculated only when at least one new valid session exists (at most once per day, or re-evaluated every 30 days); otherwise the cached result is shown. | UC-1.06 |
+| BR-SOH-04 | When the owner opens the screen, SoH is recalculated only if no result exists yet, a new valid charging session has been synced since the last calculation, or 30 days have passed since the last calculation; otherwise the cached result is shown without calling the charging stations. | UC-1.06 |
 | BR-SOH-05 | The success popup appears only when SoH is newly calculated. | UC-1.06 |
+| BR-SOH-06 | The voltage window V1 to V2 and the new-battery charging time are configured per vehicle model, not hard-coded; a charging session is valid only if it was made at a connected charging station, its log covers the whole V1 to V2 window without interruption, and its data is complete; if the model has no configured window or reference, SoH is not calculated and the Empty state is shown. | UC-1.06 |
 | BR-REF-01 | When refreshing legal status, the system queries the Inspection, Traffic Fine and Secured Transaction portals in parallel. | UC-1.07 |
 | BR-ERR-01 | If one portal fails or times out, the system logs the error, skips it and still shows the data from the other portals. | UC-1.07 |
 | BR-MIL-01 | A price is calculated only if verified minimum mileage ÷ max(car age, 1) ≥ 2,000 km/year (configurable); otherwise INSUFFICIENT_DATA. | UC-2.04 |
