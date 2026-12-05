@@ -15,7 +15,7 @@
 | Mockup images | `img/S-F01-05-default.png`, `img/S-F01-05-default-numbered.png`, five state images (section 2) |
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status\- S-F01-05](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=0-1&t=jIrF9erJRZuQXgpQ-1) |
-| Status | Needs review after changes (synced with AD-UC-1.06 v0.7) |
+| Status | Reviewed |
 
 **Shown when:** the car owner of an electric vehicle taps "Xem chi tiết" in the section "Sức khỏe pin" of S-F01-02 Vehicle Profile.
 
