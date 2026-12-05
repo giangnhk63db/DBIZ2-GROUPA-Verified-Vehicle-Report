@@ -23,6 +23,6 @@
 | CTX: flow-19 | System → Gov | TASCO Mobility | Traffic Fine Lookup Portal | License plate |
 | CTX: flow-20 | Gov → System | Traffic Fine Lookup Portal | TASCO Mobility | Traffic fine status |
 | CTX: flow-21 | System → Gov | TASCO Mobility | Secured Transaction Registry Portal | VIN |
-| CTX: flow-22 | Gov → System | Secured Transaction Registry Portal | TASCO Mobility | Mortgage status: credit institution, loan amount, active / released |
+| CTX: flow-22 | Gov → System | Secured Transaction Registry Portal | TASCO Mobility | Mortgage status |
 | CTX: flow-23 | System → Gov | TASCO Mobility | Vehicle Inspection Portal | License plate, VIN |
 | CTX: flow-24 | Gov → System | Vehicle Inspection Portal | TASCO Mobility | Inspection status |
