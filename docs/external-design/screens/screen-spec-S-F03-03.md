@@ -1,7 +1,5 @@
 # Screen Spec: S-F03-03 Sale Request Detail & Preliminary Quote
 
-## 1. Purpose
-
 | Field | Value |
 | ----- | ----- |
 | Screen ID | S-F03-03 |
@@ -15,6 +13,8 @@
 | Frame width | 1280px |
 | Figma frame | [Verified Vehicle Report \- S-F03-03](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=52-2), page S-F03-03 |
 | Status | Reviewed |
+
+## 1. Purpose
 
 **Shown when:** Carpla staff select a sale request in the list of sale requests in screen S-F03-02. The screen S-F03-03 shows the package that the system built for the request: what the car owner declared (name, phone number, current mileage, desired price) and the verified vehicle report (identification, status, legal status, market price, maintenance and repair history). Below the report, the staff enter a preliminary quote range and send it to the car owner. When the request already has a quote (status "Đã gửi báo giá" in S-F03-02), the same screen shows the stored quote read-only and the staff cannot send another one (state Quoted).
  
