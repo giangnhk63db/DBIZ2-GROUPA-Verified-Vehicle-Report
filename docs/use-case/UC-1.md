@@ -12,13 +12,13 @@ usecase-beta
     actor CarOwner("Car Owner")
     actor VETC("VETC")
     actor CarplaService("Carpla Service")
-    actor EInvoicePortal("Electronic Invoice<br/>Portal")
-    actor EVCharging("Electric Vehicle<br/>Charging Stations")
-    actor InspectionPortal("Vehicle Inspection<br/>Portal")
-    actor TrafficFinePortal("Traffic Fine<br/>Lookup Portal")
-    actor SecuredRegistry("Secured Transaction<br/>Registry Portal")
+    actor EInvoicePortal("Electronic Invoice Portal")
+    actor EVCharging("Electric Vehicle Charging Stations")
+    actor InspectionPortal("Vehicle Inspection Portal")
+    actor TrafficFinePortal("Traffic Fine Lookup Portal")
+    actor SecuredRegistry("Secured Transaction Registry Portal")
 
-    systemBoundary VehicleIDStatus["Verified Vehicle Report System<br/>Vehicle Identification & Status"]
+    systemBoundary VehicleIDStatus["Verified Vehicle Report System - Vehicle Identification & Status"]
         UC01("UC-1.01: Enter VIN to initialize Report")
         UC02("UC-1.02: View Vehicle Identification")
         UC03("UC-1.03: View Verified Minimum Mileage")
