@@ -1,7 +1,5 @@
 # Screen Spec: S-F03-02 Sale Request List
 
-## 1. Purpose
-
 | Field | Value |
 | ----- | ----- |
 | Screen ID | S-F03-02 |
@@ -15,6 +13,8 @@
 | Frame width | 1280px |
 | Figma frame | [Verified Vehicle Report \- S-F03-02](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=30-3),page S-F03-02 |
 | Status | Reviewed |
+
+## 1. Purpose
 
 **Shown when:** Carpla staff open the sale request list in the Carpla CRM menu. The screen shows every sale request sent by car owners, newest on top, with its status, so that the staff can pick one to review and quote.
 
