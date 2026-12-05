@@ -18,7 +18,7 @@
  
 **Shown when:** the car owner taps the fixed bottom button "Gửi yêu cầu bán xe" of S-F01-02 to sell the car. The screen shows the verified vehicle data and the legal status automatically updated, and collects the current mileage, the desired price and the phone number to create the sale request.
  
-**The user leaves this screen when:** the car owner goes back to S-F01-02 with the Back arrow of the Top bar, or closes the success popup after the sale request has been sent, which takes the car owner to S-F03-04 (View preliminary quote).
+**The user leaves this screen when:** the car owner goes back to S-F01-02 with the Back arrow of the Top bar, or closes the success popup after the sale request has been sent, which takes the car owner to S-F01-02.
  
 ## 2. Mockup
  
@@ -86,7 +86,7 @@ This screen is a form, so there is no Empty state.
 | ----- | ----- | ----- |
 | Default | Vehicle card (3 to 7\) and legal card (8 to 11\) filled; input card (12 to 21\) with the three textboxes and their hints; button "Gửi yêu cầu bán xe" (22) inactive because the three inputs are empty. No banner, no popup, no inline error. | The car owner taps the fixed bottom button "Gửi yêu cầu bán xe" of S-F01-02. The verified vehicle data and the most recently updated legal status of the vehicle profile are loaded (FR-03-01). |
 | Loading | Banner (23) at the top of the content. The legal badges (9, 10, 11\) show "—". The button (22) shows "Đang gửi yêu cầu…" and cannot be tapped again. The banner disappears when the request is sent. | The car owner taps "Gửi yêu cầu bán xe", FE validation passes; the system creates the request and re-checks the legal status (FR-03-02 to FR-03-04).  |
-| Error validate FE | Inline error text (25, 26 or 27, red) under each invalid field, replacing its hint. The button (22) is inactive. Nothing is sent to the server. | An input does not pass the rule of element 14, 17 or 20 (empty or wrong format). Moment of validation: see section 9, question 3. |
+| Error validate FE | Inline error text (25, 26 or 27, red) under each invalid field, replacing its hint. The button (22) is inactive. Nothing is sent to the server. | An input does not pass the rule of element 14, 17 or 20 (empty or wrong format). Moment of validation: see section 9, question 2. |
 | Error validate BE | Popup (24 with warning icon, 28, 30) with title "Số km chưa phù hợp", the message and one button "Đóng" (and X). No inline error and no banner. The three inputs keep their values. The content behind cannot be used. | FE passes, the car owner taps "Gửi yêu cầu bán xe", and the system finds the declared mileage more than 20% below the verified minimum mileage (element 7). No sale request is created (FR-03-01-BE2). |
 | Error API | Error popup (24 with warning icon, 28, 29, 30\) with title "Chưa gửi được yêu cầu", buttons "Thử lại" and "Đóng" (and X).  | The system could not create or send the sale request after the maximum retries (3 attempts in total, 5 seconds apart) to create the request or forward it to Carpla CRM (FR-03-01, FR-03-05). |
 | Success  | Success popup (24 with check icon, 28, 30\) with title "Đã gửi yêu cầu", the message and button "Đóng" (and X). The content behind it cannot be used. | The sale request is created and the package is forwarded to Carpla CRM (FR-03-05). A legal status with no record, or whose portal does not respond, is attached as "Chưa xác minh" and does not cause an error (FR-03-02 to FR-03-04). |
@@ -101,7 +101,7 @@ This screen is a form, so there is no Empty state.
 | 4 | Phone number (20) | type digits | Accepts digits only; validates FE rule; shows inline error (27) if not valid | stays |
 | 5 | Submit (22) | tap | FE pass: shows the loading state, sends the request, then shows the success popup, the Error validate BE popup or the Error API popup. FE not pass: the button stays inactive and the inline errors are shown. | stays (loading, then success or error) |
 | 6 | Retry (29) | tap (error popup) | Closes the popup, shows the loading state and sends the request again | stays (loading, then success or error) |
-| 7 | Close (30) | tap (error or success popup) | Closes the popup. After an error the entered values are kept. After a success the screen closes and the car owner sees the sent request and its quote status (see section 9, question 1). | stays after error; after success: S-F03-04 |
+| 7 | Close (30) | tap (error or success popup) | Closes the popup. After an error the entered values are kept. After a success the screen closes and the car owner return back to see S-F01-02. | stays after error; after success: move to S-F01-02 |
 | 8 | Close popup (28) | tap (error or success popup) | Same as Close (30) | same as Close (30) |
  
 ## 6. Screen-level rules
@@ -111,7 +111,7 @@ This screen is a form, so there is no Empty state.
 | SR-001 | The vehicle card and the legal card are read-only. Only the three inputs (14, 17, 20\) can be edited. | FR-03-01 |
 | SR-002 | The three inputs are validated on FE first. If FE does not pass, nothing is sent and the button (22) is inactive. After FE passes, the system checks the declared mileage against the verified minimum mileage (element 7): if it is more than 20% below, the system shows the Error validate BE popup and creates no sale request. Any other failure after the request is sent is shown as the system error popup (Error API) | FR-03-01 |
 | SR-003 | Mileage and desired price accept digits only. Phone number accepts digits only, exactly 10 digits, no space between. Desired price must be greater than 0\. | FR-03-01 |
-| SR-004 | An inline error is red text that only states that the field is empty or not valid (for example “Số km chưa hợp lệ”). It does not explain the expected format; the hint of the field does. Colour is never the only signal: the error is written as text. ui-conventions §4 asks for a longer message ending with "Vui lòng ...": see section 9, question 5. | ui-conventions §4 |
+| SR-004 | An inline error is red text that only states that the field is empty or not valid (for example “Số km chưa hợp lệ”). It does not explain the expected format; the hint of the field does. Colour is never the only signal: the error is written as text. ui-conventions §4 asks for a longer message ending with "Vui lòng ...": see section 9, question 4. | ui-conventions §4 |
 | SR-005 | Each legal status badge is an icon \+ text (check icon for a good status, warning icon for a risk). Information is never carried by colour alone. | FR-01-10, FR-01-11, FR-01-12 |
 | SR-006 | The legal re-check runs when the request is submitted. If a portal has no record or does not respond, that check is attached as "Chưa xác minh" and the request is still forwarded: this is not an error and does not open the error popup. | FR-03-02, FR-03-03, FR-03-04 |
 | SR-007 | Loading (updates) is shown as a Banner, not a popup. The banner has no button and disappears when the request is sent. | FR-03-02, ui-conventions §4 |
@@ -147,12 +147,10 @@ This screen is a form, so there is no Empty state.
  
 | \# | Question | Blocking? | Status |
 | ----- | ----- | ----- | ----- |
-| 1 | \[NEEDS CLARIFICATION: after the success popup is closed, which screen does the car owner see? The Screen List, FR-03-05-FE and S-F03-04 say S-F03-04; screen-transition.md still says S-F01-02.\] | No | Open. Default: closing the success popup goes to S-F03-04. Later the owner comes back through the button of S-F01-02, which changes to “Xem yêu cầu bán xe” once a request exists. screen-transition.md to be updated. |
-| 2 | \[NEEDS CLARIFICATION: the rule says "digits only", but the hints and examples use dots (45.500, 850.000.000) and the phone example has spaces (0901 234 567\) while the rule says "no space between". Does the textbox add the dots while typing, and is the phone example meant to be 0901234567?\] | No | Open. Default: the user types digits only, the textbox shows the dots for mileage and price |
-| 3 | \[NEEDS CLARIFICATION: when is FE validation triggered (on leaving the field, on typing, or on tap of Submit)? The button is inactive while errors are shown, so empty fields need to be checked before the first tap.\] | No | Open. Default: on leaving the field  
-| 4 | \[NEEDS CLARIFICATION: what do the legal badges (9, 10, 11\) show when a portal returns "No data" (FR-03-02)? The mockup only defines "—" for loading.\] | No | Open. Default: the car owner’s screen never displays “No data” value. Badges 9, 10, 11 show “—” only while updating; after that they return to the last retrieved value in the car owner screen. “No data” is only attached to the vehicle report package sent to Tasco staff. |
- 
-| 5 | \[NEEDS CLARIFICATION: ui-conventions §4 says an inline FE error states what is wrong and how to fix it, ending with "Vui lòng ...". The mockup errors (for example “Số km chưa hợp lệ”) are shorter. Align the mockup or the convention?\] | No | Open. Default: keep the short errors; the hint under the field gives the format. |
+| 1 | \[NEEDS CLARIFICATION: the rule says "digits only", but the hints and examples use dots (45.500, 850.000.000) and the phone example has spaces (0901 234 567\) while the rule says "no space between". Does the textbox add the dots while typing, and is the phone example meant to be 0901234567?\] | No | Open. Default: the user types digits only, the textbox shows the dots for mileage and price |
+| 2 | \[NEEDS CLARIFICATION: when is FE validation triggered (on leaving the field, on typing, or on tap of Submit)? The button is inactive while errors are shown, so empty fields need to be checked before the first tap.\] | No | Open. Default: on leaving the field  
+| 3 | \[NEEDS CLARIFICATION: what do the legal badges (9, 10, 11\) show when a portal returns "No data" (FR-03-02)? The mockup only defines "—" for loading.\] | No | Open. Default: the car owner’s screen never displays “No data” value. Badges 9, 10, 11 show “—” only while updating; after that they return to the last retrieved value in the car owner screen. “No data” is only attached to the vehicle report package sent to Tasco staff. | 
+| 4 | \[NEEDS CLARIFICATION: ui-conventions §4 says an inline FE error states what is wrong and how to fix it, ending with "Vui lòng ...". The mockup errors (for example “Số km chưa hợp lệ”) are shorter. Align the mockup or the convention?\] | No | Open. Default: keep the short errors; the hint under the field gives the format. |
  
 ## Completion checklist
  
@@ -162,7 +160,7 @@ This screen is a form, so there is no Empty state.
 * \[x\] Every colour in the mockup is a design token from ui-conventions-car-owner.md.  
 * \[x\] Every input element has a validation rule or an explicit "none".  
 * \[x\] All six states are filled in (Empty is not applicable for a form).  
-* \[x\] Every navigation target is a Screen ID that exists in the Screen List. (Pending section 9, question 1.)  
+* \[x\] Every navigation target is a Screen ID that exists in the Screen List. 
 * \[x\] Every element that displays data names the field it displays.  
 * \[x\] Every linked FR exists in the Function List (FR-03-01 to FR-03-05, FR-01-03, FR-01-10, FR-01-11, FR-01-12).  
 * \[x\] Every action of this screen in AD-UC-3.01 to AD-UC-3.05 is covered.
