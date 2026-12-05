@@ -7,7 +7,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Primary actor | Car Owner (owner of an electric vehicle) |
 | Lanes | Car Owner · TASCO Mobility System · Electric Vehicle Charging Stations |
-| Inputs (L3-L5) | Context Diagram v1 (flow-14, flow-05) · Use Case Diagram v2 · Sequence: S-03 v3 (messages S-3.01 to S-3.18) · W1 rows (FR-01-08-FE, FR-01-08-BE, FR-01-08-BE2, FR-01-08-INT, FR-01-08-INT2) · Screens: S-F01-02 (entry link only), S-F01-06 (5 states) |
+| Inputs (L3-L5) | Context Diagram v1 (flow-14, flow-05) · Use Case Diagram v2 · Sequence: S-03 v3 (messages S-3.01 to S-3.18) · W1 rows (FR-01-08-FE, FR-01-08-BE, FR-01-08-BE2, FR-01-08-INT, FR-01-08-INT2) · Screens: S-F01-02 (entry link only), S-F01-05 (5 states) |
 | Trigger | Car owner selects "Xem chi tiết" in the battery health section ("Sức khỏe pin") of the vehicle profile S-F01-02 |
 | Preconditions | The vehicle is an electric vehicle, the vehicle profile exists in the system and the car owner is authenticated |
 | Success end state | `stop1`: SoH is newly calculated and displayed with the success popup; the flow ends when the car owner closes the popup with "Đóng" (`a_ok`) and the screen is in the Default state. `stop3`: SoH is displayed from the cached result (Default state, no popup) |
@@ -152,17 +152,17 @@ Reading notes:
 
 | Action | Screen ID |
 | :---- | :---- |
-| Select 'Xem chi tiết' in the battery health section (a1) | S-F01-02 → S-F01-06 |
-| Display Loading state: info banner, grey ring and placeholders (s_load) | S-F01-06 (Loading state) |
-| Display Loading state again after choosing "Thử lại" (s_load2) | S-F01-06 (Loading state) |
-| Display SoH metrics & reports with success popup (s5) | S-F01-06 (Success state: success popup over the filled card) |
-| Close the success popup (a_ok) | S-F01-06 (Success state → Default state) |
-| Display SoH metrics & reports in Default state, no popup (s6) | S-F01-06 (Default state) |
-| Display Empty state: insufficient data banner (s7) | S-F01-06 (Empty state) |
-| Display error notification popup: 'Không kết nối được trạm sạc' (s8) | S-F01-06 (Error API state: Error notification (BE) popup) |
-| Choose to retry or close (d_retry) | S-F01-06 (Error API popup): "Thử lại" goes to s_load2 (Loading state); "Đóng" goes to a_close |
-| Close the popup, the card keeps placeholders (a_close) | S-F01-06 (Error API state content behind the popup) |
-| Back arrow (any state) | S-F01-06 → S-F01-02 |
+| Select 'Xem chi tiết' in the battery health section (a1) | S-F01-02 → S-F01-05 |
+| Display Loading state: info banner, grey ring and placeholders (s_load) | S-F01-05 (Loading state) |
+| Display Loading state again after choosing "Thử lại" (s_load2) | S-F01-05 (Loading state) |
+| Display SoH metrics & reports with success popup (s5) | S-F01-05 (Success state: success popup over the filled card) |
+| Close the success popup (a_ok) | S-F01-05 (Success state → Default state) |
+| Display SoH metrics & reports in Default state, no popup (s6) | S-F01-05 (Default state) |
+| Display Empty state: insufficient data banner (s7) | S-F01-05 (Empty state) |
+| Display error notification popup: 'Không kết nối được trạm sạc' (s8) | S-F01-05 (Error API state: Error notification (BE) popup) |
+| Choose to retry or close (d_retry) | S-F01-05 (Error API popup): "Thử lại" goes to s_load2 (Loading state); "Đóng" goes to a_close |
+| Close the popup, the card keeps placeholders (a_close) | S-F01-05 (Error API state content behind the popup) |
+| Back arrow (any state) | S-F01-05 → S-F01-02 |
 
 ## 6. Open questions
 
