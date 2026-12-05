@@ -79,7 +79,7 @@ Upload invoice sheet: Take photo tile (3) and Choose file tile (4) appear only i
 
 Popups of the sheet: Popup icon (14), Close popup (15), Popup title (16), Popup message (17) and Close (23) are shared by the Error validate BE popup, the Error API popup and the Success popup. Invoice summary card (18) and its four rows (19, 20, 21, 22) appear only in the Success popup; Popup action button (39) appears only in the Error validate BE popup and the Error API popup, with a different content in each. Every number means one element in every image.
 
-The Top bar, the white background, the sheet container and the dimmed layer behind a popup are layout containers and have no number. All colors, fonts, and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/4f88e331210049e04b7fd420b043700c352bec19/External%20Design/ui-conventions-car-owner.md).
+The Top bar, the white background, the sheet container and the dimmed layer behind a popup are layout containers and have no number. All colors, fonts, and corners come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
 
 ## 3. Element inventory
 
