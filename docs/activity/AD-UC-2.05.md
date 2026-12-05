@@ -2,9 +2,9 @@
 
 |Field|Value|
 |-|-|
-|AD ID|`AD-UC-2.05`|
-|Use case|`UC-2.05 Sync Listings from Partner Marketplaces`|
-|Feature|`F-02 Market Price`|
+|AD ID| AD-UC-2.05 |
+|Use case| UC-2.05 Sync Listings from Partner Marketplace|
+|Feature|F-02 Market Price|
 |Primary actor|none: started by time (Weekly timer, through UC-2.04)|
 |Lanes|TASCO Mobility System · Nextgen Việt Nam · Chợ Tốt - Carousell Group|
 |Inputs (L3-L5)|Context Diagram (flow-15, flow-16) · Use Case Diagram UC - 02· Sequence diagram 06, S-6.02 to S-6.10 · W1 rows FR-02-02 (INT1, INT2, BE2)|
@@ -12,7 +12,7 @@
 |Preconditions|TASCO Mobility has access credentials for both marketplace APIs; the weekly run has started|
 |Success end state|Listings of both marketplaces are stored with source and sync time; the valid source set of the week contains both|
 |Failure end state(s)|Only one marketplace synced: its listings are kept and the sync is flagged partial. No marketplace synced: API\_FAILED result is returned to UC-2.04|
-|FRs covered|`FR-02-02-INT1`, `FR-02-02-INT2`, `FR-02-02-BE2`|
+|FRs covered|FR-02-02-INT1, FR-02-02-INT2, FR-02-02-BE2|
 |Business rules applied|BR-RET-01, BR-PRI-01|
 |Version / status|v0.3 · Review|
 |Author|Vũ Hương Ly|
