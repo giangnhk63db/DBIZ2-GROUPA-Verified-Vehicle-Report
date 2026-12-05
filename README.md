@@ -240,11 +240,7 @@ update this list before each milestone.
  
 | # | Where | Inconsistency | Source of truth |
 |---|---|---|---|
-| 1 | `traceability.md`, `glossary.md`, `usage-flow-tasco-verified-vehicle-report-system.md`, `screen-list.md` | Still mention UC-2.11 Stop Tracking, which is not in W0, the use case diagram or the sequence diagrams | W0 Table 1 (28 use cases) |
-| 2 | `usage-flow-tasco-verified-vehicle-report-system.md` | Calls View Preliminary Quote UC-3.09; it is UC-3.08 | W0 Table 1 |
 | 3 | `S-05.md`, `screen-spec-S-F02-01.md` | Cite FR-02-10 for View market price and FR-02-11 for the trend chart; W1 has FR-02-09 View market price and FR-02-10 trend chart, and no FR-02-11 | W1 |
-| 4 | `overview-verified-vehicle-report-system-use-case-diagram.md` | Uses UC-0.01 to UC-0.04 as overview labels; they are not use cases of W0 Table 1 | W0 Table 1 |
-| 5 | W2 / W5 | Full scope (373.0 person-hours) is above the team capacity of 300 person-hours, so the W2 capacity check is FAIL (Must + Should, 280.8, fits); the function point cross-check is REVIEW | W2 threshold checks |
  
 **Open questions** marked `[NEEDS CLARIFICATION: ...]` are listed in the AD and Screen Spec files;
 those with an answer show it in the last column.
