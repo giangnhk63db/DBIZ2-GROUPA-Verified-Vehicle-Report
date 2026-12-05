@@ -1,7 +1,5 @@
 # Screen Spec: S-F03-01 Submit sale request
- 
-## 1. Purpose
- 
+
 | Field | Value |
 | ----- | ----- |
 | Screen ID | S-F03-01 |
@@ -16,6 +14,8 @@
 | Figma frame | [Verified Vehicle Report \- S-F03-01](https://www.figma.com/design/C0hM92cku1UhbITMOXxvgD/Verified-Vehicle-Report---S-F03-01--S-F03-03--5-states-?node-id=28-118&t=aMNUfKIg1lxemCVq-0), page S-F03-01 |
 | Status | Reviewed |
  
+## 1. Purpose
+
 **Shown when:** the car owner taps the fixed bottom button "Gửi yêu cầu bán xe" of S-F01-02 to sell the car. The screen shows the verified vehicle data and the legal status automatically updated, and collects the current mileage, the desired price and the phone number to create the sale request.
  
 **The user leaves this screen when:** the car owner goes back to S-F01-02 with the Back arrow of the Top bar, or closes the success popup after the sale request has been sent, which takes the car owner to S-F01-02.
