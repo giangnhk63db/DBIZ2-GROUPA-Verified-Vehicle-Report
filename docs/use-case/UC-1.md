@@ -12,13 +12,13 @@ usecase-beta
     actor CarOwner("Car Owner")
     actor VETC("VETC")
     actor CarplaService("Carpla Service")
-    actor EInvoicePortal("Electronic Invoice Portal")
-    actor EVCharging("Electric Vehicle Charging Stations")
-    actor InspectionPortal("Vehicle Inspection Portal")
-    actor TrafficFinePortal("Traffic Fine Lookup Portal")
-    actor SecuredRegistry("Secured Transaction Registry Portal")
+    actor EInvoicePortal("Electronic Invoice<br/>Portal")
+    actor EVCharging("Electric Vehicle<br/>Charging Stations")
+    actor InspectionPortal("Vehicle Inspection<br/>Portal")
+    actor TrafficFinePortal("Traffic Fine<br/>Lookup Portal")
+    actor SecuredRegistry("Secured Transaction<br/>Registry Portal")
 
-    systemBoundary VehicleIDStatus["Verified Vehicle Report System - Vehicle Identification & Status"]
+    systemBoundary VehicleIDStatus["Verified Vehicle Report System<br/>Vehicle Identification & Status"]
         UC01("UC-1.01: Enter VIN to initialize Report")
         UC02("UC-1.02: View Vehicle Identification")
         UC03("UC-1.03: View Verified Minimum Mileage")
@@ -47,14 +47,14 @@ usecase-beta
     UC04 -- CarplaService
     UC05 -- EInvoicePortal
     UC06 -- EVCharging
-    UC07 -- InspectionPortal
-    UC07 -- TrafficFinePortal
-    UC07 -- SecuredRegistry
+    UC08 -- InspectionPortal
+    UC09 -- TrafficFinePortal
+    UC10 -- SecuredRegistry
 
     UC05 ..> : extend UC04
-    UC08 ..> : include UC07
-    UC09 ..> : include UC07
-    UC10 ..> : include UC07
+    UC07 ..> : include UC08
+    UC07 ..> : include UC09
+    UC07 ..> : include UC10
 
 ```
 The full use case inventory, with features and login rules, is W0 Table 1 in
