@@ -2,18 +2,18 @@
 
 | Field | Value |
 |---|---|
-| AD ID | `AD-UC-2.09` |
-| Use case | `UC-2.09 Calculate Market Price and Confidence` |
-| Feature | `F-02 Market Price` |
+| AD ID | AD-UC-2.09 |
+| Use case | UC-2.09 Calculate Market Price and Confidence |
+| Feature | F-02 Market Price |
 | Primary actor | none: invoked by UC-2.04 (weekly run, per vehicle) and UC-2.10 (per backfill week) |
 | Lanes | TASCO Mobility System  |
-| Inputs (L3-L5) | Context Diagram  · Use Case Diagram · Sequence: `S-06`  and `S-07`  · Architecture/ADR: FR-02-05, FR-02-06 |
+| Inputs (L3-L5) | Context Diagram  · Use Case Diagram · Sequence: S-06  and S-07  · Architecture/ADR: FR-02-05, FR-02-06 |
 | Trigger | UC-2.04 reaches the price-calculation step of the weekly run, or UC-2.10 reaches it for a backfill week |
 | Preconditions | Comparable listings and the comparison level are available from UC-2.08; the valid source set of the week is known (S-6.09) |
 | Success end state | A weekly price record (median, P25-P75, confidence) is saved |
 | Failure end state(s) | INSUFFICIENT_DATA is recorded and no price is saved |
-| FRs covered | `FR-02-05-BE`, `FR-02-06-BE` |
-| Business rules applied | `BR-PRC-01`, `BR-CONF-01` |
+| FRs covered | FR-02-05-BE, FR-02-06-BE |
+| Business rules applied | BR-PRC-01, BR-CONF-01 |
 | Version / status | v0.5 · Reviewed |
 | Author | Nguyễn Hà Phương |
 
