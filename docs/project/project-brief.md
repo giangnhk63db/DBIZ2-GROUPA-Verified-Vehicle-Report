@@ -32,13 +32,13 @@ Measures agreed with the client are in [the CVCA](https://github.com/giangnhk63d
 
 ## Team and roles
 
-| Member | Role | Owns |
-| ----- | ----- | ----- |
-| Nguyễn Hương Giang | Integrator, Project manager, Feature owner | - Merges every file<br>- Keeps names consistent<br>- Assign tasks and deadlines<br>- Review, check and comment for tasks of members<br>- F-03 Submit Sale Request and Preliminary Quote<br>Screen list<br>- Project brief<br>- Architecture<br>- README<br>- Function list  |
-| Vũ Hương Ly | Feature owner | - F-02 Market Price <br>- Ui conventions<br>- Usage flow<br>- Traceability |
-| Nguyễn Hà Phương | Feature owner | - F-02 Market Price <br>- Ui conventions<br>- Screen transition<br>- Cost |
-| Đinh Thu Thảo | Feature owner | - F-01 Vehicle Identification and Status <br>- Screen list<br>- Function list  |
-| Nguyễn Danh Quang | Feature owner | - F-01 Vehicle Identification and Status <br>- Usage flow<br>- Capital |
+| Member | Role | Owns | Contribution | 
+| ----- | ----- | ----- | ----- |
+| Nguyễn Hương Giang | Integrator, Project manager, Feature owner | - Merges every file<br>- Keeps names consistent<br>- Assign tasks and deadlines<br>- Review, check and comment for tasks of members<br>- F-03 Submit Sale Request and Preliminary Quote<br>Screen list<br>- Project brief<br>- Architecture<br>- README<br>- Function list  | 100% |
+| Vũ Hương Ly | Feature owner | - F-02 Market Price <br>- Ui conventions<br>- Usage flow<br>- Traceability | 100% |
+| Nguyễn Hà Phương | Feature owner | - F-02 Market Price <br>- Ui conventions<br>- Screen transition<br>- Cost | 100% |
+| Đinh Thu Thảo | Feature owner | - F-01 Vehicle Identification and Status <br>- Screen list<br>- Function list  | 100% |
+| Nguyễn Danh Quang | Feature owner | - F-01 Vehicle Identification and Status <br>- Usage flow<br>- Capital | 100% |
 
 ## Milestones in DBIZ2
 
