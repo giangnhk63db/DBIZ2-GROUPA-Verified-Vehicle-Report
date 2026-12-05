@@ -1,4 +1,4 @@
-# UI Conventions: TASCO Verified Vehicle Report System (Car Owner, mobile)
+# UI Conventions: TASCO Verified Vehicle Report System (Car Owner, mobile app)
 
 Scope: the Car Owner screens S-F00-01 to S-F03-03, designed for mobile phones. The Carpla Staff screen (web, Carpla CRM) has its own file: ui-conventions-carpla-staff.md.
 
