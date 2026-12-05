@@ -41,9 +41,9 @@ Use cases listed: 28. All assigned.
 
 | Feature ID | Feature name (business noun) | Scope in one sentence | Primary actors served | Owner | Use cases covered |
 |---|---|---|---|---|---|
-| F-01 | Verified Vehicle Identification & Status | A car owner creates a vehicle profile from its VIN and builds a verified record of identity, repair invoices and legal status. | Car Owner | Owner A | UC-1.01, UC-1.02, UC-1.03, UC-1.04, UC-1.05, UC-1.06, UC-1.07, UC-1.08, UC-1.09, UC-1.10 |
-| F-02 | Market Price | Every week the system collects partner-marketplace listings and shows the car owner a market price with a 12-week price chart. | Car Owner, Weekly Timer | Owner B | UC-2.01, UC-2.02, UC-2.03, UC-2.04, UC-2.05, UC-2.06, UC-2.07, UC-2.08, UC-2.09, UC-2.10 |
-| F-03 | Sale Request & Preliminary Quote | The owner asks to sell; the system re-checks legal status and sends the verified report including vehicle identification, status and market price to Carpla staff, who return a preliminary quote. | Car Owner, Carpla Staff | Owner C | UC-3.01, UC-3.02, UC-3.03, UC-3.04, UC-3.05, UC-3.06, UC-3.07, UC-3.08 |
+| F-01 | Verified Vehicle Identification & Status | A car owner creates a vehicle profile from its VIN and builds a verified record of identity, repair invoices and legal status. | Car Owner | Đinh Thu Thảo, Nguyễn Danh Quang | UC-1.01, UC-1.02, UC-1.03, UC-1.04, UC-1.05, UC-1.06, UC-1.07, UC-1.08, UC-1.09, UC-1.10 |
+| F-02 | Market Price | Every week the system collects partner-marketplace listings and shows the car owner a market price with a 12-week price chart. | Car Owner, Weekly Timer | Vũ Hương Ly, Nguyễn Hà Phương | UC-2.01, UC-2.02, UC-2.03, UC-2.04, UC-2.05, UC-2.06, UC-2.07, UC-2.08, UC-2.09, UC-2.10 |
+| F-03 | Sale Request & Preliminary Quote | The owner asks to sell; the system re-checks legal status and sends the verified report including vehicle identification, status and market price to Carpla staff, who return a preliminary quote. | Car Owner, Carpla Staff | Nguyễn Hương Giang | UC-3.01, UC-3.02, UC-3.03, UC-3.04, UC-3.05, UC-3.06, UC-3.07, UC-3.08 |
 
 Feature count: 3 (allowed 3 to 6): PASS.
 
