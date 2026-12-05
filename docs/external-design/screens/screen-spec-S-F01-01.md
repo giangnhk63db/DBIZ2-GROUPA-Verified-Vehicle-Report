@@ -9,7 +9,7 @@
 | Feature | F-01 Vehicle Identification & Status |
 | Activity diagrams | AD-UC-1.01 |
 | Linked requirements | FR-01-01, FR-01-02 (FE, INT, BE), see section 7 |
-| Mockup images | img/S-F01-01-default.png, img/img-numbered/S-F01-01-default-numbered.png, state images of the main screen and its validation/result/error popups (PNG, section 2) |
+| Mockup images | `img/S-F01-01-default.png`, `img/img-numbered/S-F01-01-default-numbered.png`, state images of the main screen and its validation/result/error popups (PNG, section 2) |
 | Frame width | 360 px |
 | Figma frame | [Vehicle Identification & Status \- S-F01-01](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=60-2&p=f&t=qgcJXgckJwsZmzvg-0) |
 | Status | Reviewed |
@@ -40,13 +40,13 @@
 
 | State | Image | Numbered image |
 | :--- | :--- | :--- |
-| Default | img/S-F01-01-default.png | img/img-numbered/S-F01-01-default-numbered.png |
+| Default | `img/S-F01-01-default.png` | `img/img-numbered/S-F01-01-default-numbered.png` |
 | Empty | Described in Section 4 (textbox placeholder shown, primary CTA disabled) | — |
-| Loading | img/S-F01-01-loading.png | img/img-numbered/S-F01-01-loading-numbered.png |
-| Error validate FE | img/S-F01-01-error-validate-FE.png | img/img-numbered/S-F01-01-error-validate-FE-numbered.png |
-| Error validate BE | img/S-F01-01-error-validate-BE.png | img/img-numbered/S-F01-01-error-validate-BE-numbered.png |
-| Error API | img/S-F01-01-error-API.png | img/img-numbered/S-F01-01-error-API-numbered.png |
-| Success | img/S-F01-01-success.png | img/img-numbered/S-F01-01-success-numbered.png |
+| Loading | `img/S-F01-01-loading.png` | `img/img-numbered/S-F01-01-loading-numbered.png` |
+| Error validate FE | `img/S-F01-01-error-validate-FE.png` | `img/img-numbered/S-F01-01-error-validate-FE-numbered.png` |
+| Error validate BE | `img/S-F01-01-error-validate-BE.png` | `img/img-numbered/S-F01-01-error-validate-BE-numbered.png` |
+| Error API | `img/S-F01-01-error-API.png` | `img/img-numbered/S-F01-01-error-API-numbered.png` |
+| Success | `img/S-F01-01-success.png` | `img/img-numbered/S-F01-01-success-numbered.png` |
 
 All colours, fonts, spacing, and corner radii come from the design tokens in [ui-conventions-car-owner](/docs/external-design/ui-conventions-car-owner.md).
 
