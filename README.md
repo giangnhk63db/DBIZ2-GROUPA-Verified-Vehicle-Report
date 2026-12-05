@@ -163,7 +163,7 @@ The chain that every change must keep intact:
 ```text
 P -> StR -> SyR -> UC -> F -> FR (EARS) -> AD (cites FR on each system action) -> S (cites UC and FR)
  
-CTX flow -> UC -> SD message      (kept in docs/project/traceability/traceability.md)
+CTX flow -> UC -> SD message 
 ```
  
 ## 5. How to do common tasks
