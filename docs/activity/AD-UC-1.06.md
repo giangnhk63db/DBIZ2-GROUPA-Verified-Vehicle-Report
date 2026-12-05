@@ -38,7 +38,7 @@ swimlane-beta TB
    d0{"Recalculation needed?"}
    s6("Display cached SoH, Default state, no popup (FR-01-08-FE)")
    s_load("Display Loading state on S-F01-05 (FR-01-08-FE)")
-   s_load2("Display Loading state again on S-F01-06 (FR-01-08-FE)")
+   s_load2("Display Loading state again on S-F01-05 (FR-01-08-FE)")
    m1{" "}
    s1("Request charging session data (FR-01-08-BE)")
    d1{"Data valid?"}
@@ -74,10 +74,10 @@ swimlane-beta TB
 Reading notes:
 
 * Lanes: the Car Owner lane holds only what the owner does (select "Xem chi tiết", choose "Thử lại" or "Đóng" in the error popup, close the success popup). Everything the app shows ("Display …") and every calculation is done by the TASCO Mobility System, so those nodes sit in the system lane. Node IDs follow the lane: `a` for the Car Owner, `s` for the system, `e` for the charging stations. The charging stations are named in general: the system does not distinguish between the stations deployed by TASCO and the partner stations, and treats both through the same interface.
-* Entry: the car owner selects "Xem chi tiết" in the battery health section of S-F01-02 and S-F01-06 opens. The section exists only for electric vehicles, and the link must stay visible in every state of S-F01-02, including Empty and Loading, so that the car owner can open S-F01-06.
+* Entry: the car owner selects "Xem chi tiết" in the battery health section of S-F01-02 and S-F01-05 opens. The section exists only for electric vehicles, and the link must stay visible in every state of S-F01-02, including Empty and Loading, so that the car owner can open S-F01-05.
 * Session sync and cache check (`d0` "Recalculation needed?"): charging sessions are synced from the charging stations into the system's own records by a background sync, outside this use case (FR-01-08-INT2). `d0` reads only those stored records and the stored SoH result, so it never calls the stations (BR-SOH-04). It answers "yes" when there is no result yet, when at least one new valid charging session has been synced since the last calculation, or when 30 days have passed since the last calculation. Otherwise the cached SoH is displayed in the Default state without the success popup (BR-SOH-05), no Loading state is shown, and the flow ends at `stop3`.
 * Why `s1` is still needed when `d0` is "yes": the synced records hold only the session summary (time, station, whether it is new), not the detailed voltage and time logs needed for the V1 to V2 charging time. `s1` requests those logs from the stations. The split is fixed in W1: FR-01-08-INT2 is the background sync, FR-01-08-INT is the request for the detailed logs (open question 2).
-* Loading state: if recalculation is required, S-F01-06 shows the Loading state (`s_load`: info banner "Đang tính sức khỏe pin. Vui lòng chờ trong giây lát.", grey ring, "—" in the values) until the result is known. The "Thử lại" path shows the same Loading state through its own action `s_load2`, so that every action has exactly one incoming flow. Both loading actions lead into merge node `m1`, which also receives the automatic retry loop-back from `s4`.
+* Loading state: if recalculation is required, S-F01-05 shows the Loading state (`s_load`: info banner "Đang tính sức khỏe pin. Vui lòng chờ trong giây lát.", grey ring, "—" in the values) until the result is known. The "Thử lại" path shows the same Loading state through its own action `s_load2`, so that every action has exactly one incoming flow. Both loading actions lead into merge node `m1`, which also receives the automatic retry loop-back from `s4`.
 * Data request: the system requests the charging session logs and battery metrics, and the request is forwarded to the Electric Vehicle Charging Stations, which retrieve the logs and data (`s1 → e1`).
 * Response validation (`d1` "Data valid?"): `d1` is evaluated after every attempt and has two guards that never overlap. `[valid]` means the response arrived within the 5-second timeout and the charging logs and data are accessible and well-formed; it does not depend on the retry count. `[not valid]` applies only when the response is a timeout, a connection error or inaccessible or invalid data, and leads to the retry check `d3` (`Retries done < 3?`, `[yes]` or `[no]`). The retry check is a separate decision so that each decision has at most two outgoing flows with short guards and the labels do not overlap when rendered. Having too few sessions is not "not valid": it is decided later at `d2`.
 * Retry loop (BR-RET-02): `retries done` counts the retries already made, not the attempts. After attempt 1, 2 or 3 fails, `retries done` is 0, 1 or 2 (below 3), so `d3` is `[yes]` and the system waits 2 seconds (`s4`, max 3 retries) and loops back via merge node `m1`, without showing the Loading state again. This gives 1 initial request plus 3 retries, 4 attempts in total. Each attempt times out after 5 seconds, so the worst case for one cycle is about 26 seconds (4 attempts of 5 seconds plus 3 waits of 2 seconds), the same as BR-RET-03 in AD-UC-1.05.
@@ -90,8 +90,8 @@ Reading notes:
 | :---- | :---- | :---- | :---- |
 | a1 | Action | Select 'Xem chi tiết' in battery health section | FR-01-08-FE |
 | d0 | Decision | Recalculation needed? (no result yet, new valid charging session synced, or 30 days since last calculation; reads stored records only) | FR-01-08-BE (reads the sessions synced by FR-01-08-INT2) / BR-SOH-04 |
-| s_load | Action (system) | Display Loading state on S-F01-06 (info banner, grey ring, '—' placeholders) | FR-01-08-FE |
-| s_load2 | Action (system) | Display Loading state again on S-F01-06 after the car owner chooses 'Thử lại' (info banner, grey ring, '—' placeholders) | FR-01-08-FE / BR-RET-02 |
+| s_load | Action (system) | Display Loading state on S-F01-05 (info banner, grey ring, '—' placeholders) | FR-01-08-FE |
+| s_load2 | Action (system) | Display Loading state again on S-F01-05 after the car owner chooses 'Thử lại' (info banner, grey ring, '—' placeholders) | FR-01-08-FE / BR-RET-02 |
 | m1 | Merge | Control node merging the first request path (s_load), the 'Thử lại' path (s_load2) and the automatic retry loop-back path (s4) | N/A (Control Node) |
 | s1 | Action | Request charging session data (detailed logs of the sessions needed for the V1 to V2 calculation) | FR-01-08-BE |
 | e1 | Action | Retrieve charging logs and data | FR-01-08-INT |
