@@ -127,7 +127,7 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Functions `FR-ff-nn` with the EARS acceptance criterion, and work items `FR-ff-nn-FE/BE/INT` | `docs/function-list/w1-function-list.md` | AD, Screen Spec, tests |
 | Effective priority (Must, Should, Could) | `docs/function-list/w4-priorities.md` | Screen List, build order |
 | Cost, scenarios, baseline for DBIZ3 | `w2-cost.md`, `w5-handover.md`, `w6-cash-flow.md` | project decisions |
-| Behaviour of one use case, its branches, object states, business rules `BR-<topic>-nn` | `docs/activity/AD-UC-<f.nn>.md` | Screen Spec states and rules, tests |
+| Behaviour of one use case, its branches, object states, business rules `BR-<topic>-nn` | `docs/function-list/w0-scope` | Screen Spec states and rules, tests |
 | Which use cases have a diagram, and why not; object state lists | `docs/activity/activity-index.md` | data model in DBIZ3 |
 | Order in which an actor uses the use cases | `usage-flow-*.md` in `docs/external-design/` | screen transition |
 | Screens `S-Fxx-nn` | `docs/external-design/screen-list.md` | everything about screens |
@@ -151,7 +151,7 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Work item (L3) | `FR-<ff>-<nn>-FE`, `-BE` or `-INT`, with a digit when one function has several of the same layer | FR-01-02-INT, FR-02-02-INT1 | W1 |
 | Sequence diagram | `S-nn` (file) and `S-X.YY` (message) | S-01, S-1.03 | `list-of-messages-in-sequence-diagram.md` |
 | Activity diagram | `AD-UC-<f.nn>` | AD-UC-1.05 | `docs/activity/` |
-| Business rule | `BR-<TOPIC>-nn` | BR-VFVR-01, BR-SOH-02 | the business rules table of the AD that applies it |
+| Business rule | `BR-<TOPIC>-nn` | BR-VFVR-01, BR-SOH-02 | the business rules is aggregated in table W0 |
 | Screen | `S-F<ff>-<nn>` (`S-F00-nn` = shared) | S-F01-02 | Screen List |
 | Screen rule | `SR-nnn`, numbered inside one Screen Spec | SR-004 | that Screen Spec |
  
