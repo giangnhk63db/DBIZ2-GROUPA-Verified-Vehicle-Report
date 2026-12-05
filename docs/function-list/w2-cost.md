@@ -21,8 +21,8 @@ Fully derived from the W1 function list (`w1-function-list.md`), the effective p
 | FR-01-05-FE2 | F-01 | FE | 8 | 2.8 | 1.2 | 4.0 | Junior | 800.000 | Should |
 | FR-01-05-BE | F-01 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Should |
 | FR-01-06-BE | F-01 | BE | 16 | 11.2 | 2.4 | 13.6 | Senior | 4.080.000 | Could |
-| FR-01-07-INT | F-01 | INT | 8 | 8.0 | 1.2 | 9.2 | Senior | 2.760.000 | Could |
-| FR-01-07-BE | F-01 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Could |
+| FR-01-07-INT | F-01 | INT | 8 | 8.0 | 1.2 | 9.2 | Senior | 2.760.000 | Should |
+| FR-01-07-BE | F-01 | BE | 4 | 2.8 | 0.6 | 3.4 | Senior | 1.020.000 | Should |
 | FR-01-08-FE | F-01 | FE | 4 | 1.4 | 0.6 | 2.0 | Junior | 400.000 | Could |
 | FR-01-08-INT | F-01 | INT | 8 | 8.0 | 1.2 | 9.2 | Senior | 2.760.000 | Could |
 | FR-01-08-INT2 | F-01 | INT | 8 | 8.0 | 1.2 | 9.2 | Senior | 2.760.000 | Could |
