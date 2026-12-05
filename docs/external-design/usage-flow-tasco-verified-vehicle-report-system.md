@@ -30,9 +30,9 @@ flowchart LR
 | 1 | UC-1.01: Enter VIN to initialize Report | AD-UC-1.01.md | S-F00-01, S-F01-01  |
 | 2 | UC-1.02: View Vehicle Identification | not needed | S-F01-02  |
 | 3 | UC-1.03: View Verified Minimum Mileage | AD-UC-1.03.md  | S-F01-03  |
-| 4 | UC-1.04: View Maintenance & Repair History in Carpla Service | not needed | S-F01-02, S-F01-05  |
-| 5 | UC-1.05: Upload External Maintenance & Repair Invoices | AD-UC-1.05.md | S-F01-05  |
-| 6 | UC-1.06: View Battery State of Health (SoH) | AD-UC-1.06.md | S-F01-02, S-F01-06  |
+| 4 | UC-1.04: View Maintenance & Repair History in Carpla Service | not needed | S-F01-02, S-F01-04  |
+| 5 | UC-1.05: Upload External Maintenance & Repair Invoices | AD-UC-1.05.md | S-F01-04  |
+| 6 | UC-1.06: View Battery State of Health (SoH) | AD-UC-1.06.md | S-F01-02, S-F01-05  |
 
 ## 2. Car Owner:  View and refresh the legal status 
 
