@@ -108,10 +108,7 @@ Reading notes:
 | Weekly price status | none | INSUFFICIENT_DATA, API_FAILED (S-06); Calculating, Error API (S-05); saved record with back-calculation flag (S-07) |
 
 ## 5. Screens touched
-
-| Actor action | Screen ID |
-|---|---|
-| (none: system-initiated) | |
+N/A
 
 ## 6. Open questions
 
