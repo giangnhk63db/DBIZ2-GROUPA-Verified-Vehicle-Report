@@ -128,7 +128,7 @@ This screen is a form, so there is no Empty state.
 | FR-03-02 Update inspection status on sale request | Shows the updating banner and the "—" inspection badge while updating | FR-03-02-FE; FR-03-02-BE (not part of this screen) |
 | FR-03-03 Update unpaid traffic fine status on sale request | Shows the updating banner and the "—" unpaid fine badge while updating | FR-03-03-FE; FR-03-03-BE (not part of this screen) |
 | FR-03-04 Update mortgage status on sale request | Shows the updating banner and the "—" mortgage badge while updating | FR-03-04-FE; FR-03-04-BE (not part of this screen) |
-| FR-03-05 Package and forward report and market price to Carpla CRM | Shows the success popup and the error popup (Retry / Close) after forwarding; closing the success popup opens S-F03-04 | FR-03-05-FE; FR-03-05-BE, FR-03-05-INT (not part of this screen) |
+| FR-03-05 Package and forward report and market price to Carpla CRM | Shows the success popup and the error popup (Retry / Close) after forwarding; closing the success popup returns to S-F01-02, where the bottom button becomes "Xem yêu cầu bán xe"| FR-03-05-FE; FR-03-05-BE, FR-03-05-INT (not part of this screen) |
 | FR-01-03 View Verified Minimum Mileage | Source of the value of element 7 | FR-01-03-FE, FR-01-03-INT (not part of this screen) |
 | FR-01-10, FR-01-11, FR-01-12 (legal checks) | Source of the status values of elements 9, 10, 11 | FR-01-10-INT, FR-01-11-INT, FR-01-12-INT (not part of this screen) |
  
