@@ -8,10 +8,10 @@
 | UC-1.04 | 01 - Vehicle Identification and Status | View Maintenance & Repair History in Carpla Service | Car Owner | Carpla Service |  |  |
 | UC-1.05 | 01 - Vehicle Identification and Status | Upload External Maintenance & Repair Invoices | Car Owner | Electronic Invoice Portal | extend UC-1.04 |  |
 | UC-1.06 | 01 - Vehicle Identification and Status | View Battery State of Health (SoH) | Car Owner | Electric Vehicle Charging Stations |  |  |
-| UC-1.07 | 01 - Vehicle Identification and Status | Refresh Legal Status | Car Owner | Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal |  |  |
-| UC-1.08 | 01 - Vehicle Identification and Status | View Inspection Status | Car Owner | - | include UC-1.07 |  |
-| UC-1.09 | 01 - Vehicle Identification and Status | View Unpaid Traffic Fine Status | Car Owner | - | include UC-1.08 |  |
-| UC-1.10 | 01 - Vehicle Identification and Status | View Mortgage Status | Car Owner | - | include UC-1.09 |  |
+| UC-1.07 | 01 - Vehicle Identification and Status | Refresh Legal Status | Car Owner | Vehicle Inspection Portal, Traffic Fine Lookup Portal, Secured Transaction Registry Portal | include UC-1.08, 09, 10 |  |
+| UC-1.08 | 01 - Vehicle Identification and Status | View Inspection Status | Car Owner | - |  |  |
+| UC-1.09 | 01 - Vehicle Identification and Status | View Unpaid Traffic Fine Status | Car Owner | - |  |  |
+| UC-1.10 | 01 - Vehicle Identification and Status | View Mortgage Status | Car Owner | - |  |  |
 | UC-2.01 | 02 - Market Price | View Market Price | Car Owner | - | include UC-2.02 |  |
 | UC-2.02 | 02 - Market Price | View 12-Week Price Trend Chart | - | - |  |  |
 | UC-2.03 | 02 - Market Price | Check Verified Mileage Plausibility | - | VETC |  |  |
