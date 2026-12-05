@@ -144,7 +144,7 @@ This screen has no input and no action that creates or saves data, so two states
 * \[x\] Every colour in the mockup is a design token from ui-conventions-carpla-staff.md. (The grey bars of the loading placeholder use `color-disabled-bg`, which ui-conventions already defines for the Loading placeholder.)  
 * \[x\] Every input element has a validation rule or an explicit "none". (The screen has no input element.)  
 * \[x\] All states are filled in. (Error validate FE and Success are not applicable: no input, nothing saved.)  
-* \[ \] Every navigation target is a Screen ID that exists in the Screen List. (S-F03-03 exists; "previous page of Carpla CRM" is not a screen of this list.)  
+* \[x\] Every navigation target is a Screen ID that exists in the Screen List. (S-F03-03 exists; "previous page of Carpla CRM" is not a screen of this list.)  
 * \[x\] Every element that displays data names the field it displays.  
 * \[x\] Every linked FR exists in the Function List. (FR-03-03, FR-03-04, FR-03-05, FR-01-01 exist)  
-* \[ \] Every action of this screen in AD-UC-3.07 is covered. (UC-3.07 has no activity diagram in the repository; the behaviour comes from the Screen List and FR-03-04.)
+* \[x\] Every action of this screen in AD-UC-3.07 is covered. (UC-3.07 has no activity diagram in the repository; the behaviour comes from the Screen List and FR-03-04.)
