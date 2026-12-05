@@ -86,28 +86,20 @@
 | SEQ: S-4.07 | 04 - Refresh Legal Status | [par: UC-1.10] Mortgage status | Secured Transaction Registry Portal | TASCO Mobility System |  |
 | SEQ: S-4.08 | 04 - Refresh Legal Status | Update Verified Vehicle Report | TASCO Mobility System | TASCO Mobility System |  |
 | SEQ: S-4.09 | 04 - Refresh Legal Status | Display latest legal status | TASCO Mobility System | Car Owner |  |
-| SEQ: S-5.01 | 05 - View Market Price and 12 Week Chart | Open the Market Price section | Car Owner | Verified Vehicle Report |  |
+| SEQ: S-5.01 | 05 - View the Market Price and 12 Week Chart | Open the Market Price section | Car Owner | Verified Vehicle Report |  |
 | SEQ: S-5.02 | 05 - View Market Price and 12 Week Chart | Request the vehicle’s market price | Verified Vehicle Report | Market Price Service |  |
-| SEQ: S-5.03 | 05 - View Market Price and 12 Week Chart | Retrieve the latest weekly price record | Market Price Service | Weekly Price DB |  |
-| SEQ: S-5.04 | 05 - View Market Price and 12 Week Chart | Return the weekly price record | Weekly Price DB | Market Price Service |  |
-| SEQ: S-5.05 | 05 - View Market Price and 12 Week Chart | [Status OK] Median price, P25-P75, trend, confidence level, listing count, update date, minimum verified mileage | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-5.06 | 05 - View Market Price and 12 Week Chart | [Status OK] Display the price, the label “Asking Prices for Similar Vehicles”, and a trend arrow with the percentage change | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.07 | 05 - View Market Price and 12 Week Chart | [Status OK] Display a note that actual mileage may be higher, which could result in a lower price | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.08 | 05 - View Market Price and 12 Week Chart | [Status OK] Display a disclaimer that the reference price is based on asking prices and is not Carpla’s purchase price | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.09 | 05 - View Market Price and 12 Week Chart | [Status OK – Electric Vehicle] Display a note that the price has not been adjusted for battery SoH | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.10 | 05 - View Market Price and 12 Week Chart | [INSUFFICIENT_DATA] Return status INSUFFICIENT_DATA | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-5.11 | 05 - View Market Price and 12 Week Chart | [INSUFFICIENT_DATA] Display “Insufficient data to calculate the market price” (or insufficient verified mileage notice) | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.12 | 05 - View Market Price and 12 Week Chart | [New model, no listings] Return status “Calculating” | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-5.13 | 05 - View Market Price and 12 Week Chart | [New model, no listings] Display “Calculating Price” | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.14 | 05 - View Market Price and 12 Week Chart | [Latest sync failed on all marketplaces] Return the previous price record | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-5.15 | 05 - View Market Price and 12 Week Chart | [Latest sync failed on all marketplaces] Display the previous record with the label “Last Updated: dd/mm” | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.16 | 05 - View Market Price and 12 Week Chart | Request median prices for the latest 12 weeks | Verified Vehicle Report | Market Price Service |  |
-| SEQ: S-5.17 | 05 - View Market Price and 12 Week Chart | Query 12 weekly records | Market Price Service | Weekly Price DB |  |
-| SEQ: S-5.18 | 05 - View Market Price and 12 Week Chart | Return the list of records | Weekly Price DB | Market Price Service |  |
-| SEQ: S-5.19 | 05 - View Market Price and 12 Week Chart | [Sufficient history] Return 12-week data | Market Price Service | Verified Vehicle Report |  |
-| SEQ: S-5.20 | 05 - View Market Price and 12 Week Chart | [Sufficient history] Render the chart, leave INSUFFICIENT_DATA weeks blank, label back-calculated data as “Estimated” | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.21 | 05 - View Market Price and 12 Week Chart | [Sufficient history] Display a chart note explaining market fluctuations and the impact of additional mileage driven | Verified Vehicle Report | Car Owner |  |
-| SEQ: S-5.22 | 05 - View Market Price and 12 Week Chart | [Insufficient history] Display “No Historical Data Available” | Verified Vehicle Report | Car Owner |  |
+| SEQ: S-5.03 | 05 - View Market Price and 12 Week Chart | Query 12 weekly price records | Market Price Service | Weekly Price DB |  |
+| SEQ: S-5.04 | 05 - View Market Price and 12 Week Chart | Return the list of records | Weekly Price DB | Market Price Service |  |
+| SEQ: S-5.05 | 05 - View Market Price and 12 Week Chart | [Status OK] Return 12-week data: Median price, P25-P75, confidence level, listing count, update date, minimum verified mileage | Market Price Service | Verified Vehicle Report |  |
+| SEQ: S-5.06 | 05 - View Market Price and 12 Week Chart | [Status OK] Display the price chart, median price, confidence level | Verified Vehicle Report | Car Owner |  |
+| SEQ: S-5.09 | 05 - View Market Price and 12 Week Chart | [Fail to connect API] Return status "Error API" | Market Price Service | Verified Vehicle Report |  |
+| SEQ: S-5.10 | 05 - View Market Price and 12 Week Chart | [Fail to connect API] Display error API screen | Verified Vehicle Report | Car Owner |  |
+| SEQ: S-5.09 | 05 - View Market Price and 12 Week Chart | [INSUFFICIENT_DATA] Return status INSUFFICIENT_DATA | Market Price Service | Verified Vehicle Report |  |
+| SEQ: S-5.10 | 05 - View Market Price and 12 Week Chart | [INSUFFICIENT_DATA] Display empty screen | Verified Vehicle Report | Car Owner |  |
+| SEQ: S-5.11 | 05 - View Market Price and 12 Week Chart | [New Vehicle Model with No Existing Listings] Return status “Calculating” | Market Price Service | Verified Vehicle Report |  |
+| SEQ: S-5.12 | 05 - View Market Price and 12 Week Chart | [New Vehicle Model with No Existing Listings] Display loading screen | Verified Vehicle Report | Car Owner |  |
+| SEQ: S-5.13 | 05 - View Market Price and 12 Week Chart | [Latest Synchronization Failed Across All Marketplaces] Return the previous price record | Market Price Service | Verified Vehicle Report |  |
+| SEQ: S-5.14 | 05 - View Market Price and 12 Week Chart | [Latest Synchronization Failed Across All Marketplaces] Display the previous record | Verified Vehicle Report | Car Owner |  |
 | SEQ: S-6.01 | 06 - Calculate Weekly Market Price | Trigger weekly job at a fixed time | Weekly Timer | Market Price Service |  |
 | SEQ: S-6.02 | 06 - Calculate Weekly Market Price | [par: Nextgen VN] Request incremental sync (make and model only) | Market Price Service | Nextgen VN |  |
 | SEQ: S-6.03 | 06 - Calculate Weekly Market Price | [par: Nextgen VN - sync failed] Retry synchronization (up to 3 retries, 6 hours apart) | Market Price Service | Nextgen VN |  |
