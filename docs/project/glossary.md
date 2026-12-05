@@ -95,28 +95,28 @@ Terms are grouped by topic and sorted by usage; use your editor's search to find
 
 | Term | Stands for / meaning | Where used |
 |---|---|---|
-| Market price | The weekly price range the owner sees for a tracked car, shown for reference | UC-2.01, FR-02-10 |
-| Weekly price record | The stored result of one weekly calculation: median, P25-P75 range, confidence level, or a failure state | FR-02-06, Activity Index |
-| Tracked car | A car whose market price is calculated every week; tracking starts when the car model is first signed up and ends with "stop tracking" (UC-2.11) | FR-02-12 |
-| 12-week trend | One price point per week for the latest 12 weeks, drawn as a line chart | UC-2.02, FR-02-11 |
-| Listing | One used-car advertisement from a partner marketplace | FR-02-02 |
+| Market price | The weekly price range the owner sees for a tracked car, shown for reference | UC-2.01, FR-02-09 |
+| Weekly price record | The stored result of one weekly calculation: median, P25-P75 range, confidence level, or a failure state | FR-02-05, FR-02-06 Activity Index |
+| Tracked car | A car whose market price is calculated every week; tracking starts when the car model is first signed up and ends with "stop tracking" | FR-02-1 |
+| 12-week trend | One price point per week for the latest 12 weeks, drawn as a line chart | UC-2.02, FR-02-10 |
+| Listing | One used-car advertisement from a partner marketplace | FR-02-02, FR-02-04 |
 | Listing store | Where synced listings are kept (cached copy, W0 data group "Market listing"); shown as `LDB` in sequence diagrams | S-07, CVCA |
 | Comparable listings / comparable vehicles | Listings with the same brand and model whose year and mileage are close to the car's | FR-02-03 |
-| Comparison level, Level 0 / 1 / 2 | Steps of the widening rule. Level 0: same brand and model, year within ±1, mileage within ±20%. Level 1: year ±2. Level 2: mileage ±40%. Not the same as L2 (section 9) | AD-UC-2.08 |
+| Comparison level, Level 0 / 1 / 2 | Steps of the widening rule. Level 0: same brand and model, year within ±1, mileage within ±20%. Level 1: year ±2. Level 2: mileage ±40%. Not the same as L2 (section 9) | FR-02-03, FR-02-05, AD-UC-2.08 |
 | Widening rule | Move to the next level when fewer than 30 comparable listings remain | FR-02-03 |
-| Outlier | A listing price removed before pricing, detected with the IQR | AD-UC-2.08 |
-| IQR | Interquartile range: the spread between the 25th and 75th percentile, used to remove price outliers | AD-UC-2.08 |
+| Outlier | A listing price removed before pricing, detected with the IQR |FR-02-06, AD-UC-2.08 |
+| IQR | Interquartile range: the spread between the 25th and 75th percentile, used to remove price outliers |FR-02-06, AD-UC-2.08 |
 | Median | Middle price of the comparable listings; the headline market price | FR-02-06 |
 | P25-P75 range | The range between the 25th and 75th percentile of comparable prices; rounded to the nearest million VND | FR-02-06 |
 | Confidence level | High, Medium or Low, assigned from the sample size and the comparison level used. Not assigned when data is insufficient | FR-02-05, AD-UC-2.09 |
-| BR-COM-01 | Rule: a price is calculated only if at least 30 comparable listings remain after outlier removal and widening up to Level 2 | AD-UC-2.04 |
-| INSUFFICIENT_DATA | Weekly price record state: mileage plausibility failed, or fewer than 30 comparable listings remain after Level 2. No price, no confidence level | FR-02-01, FR-02-06 |
+| BR-COM-01 | Rule: a price is calculated only if at least 30 comparable listings remain after outlier removal and widening up to Level 2 | AD-UC-2.06 |
+| INSUFFICIENT_DATA | Weekly price record state: mileage plausibility failed, or fewer than 30 comparable listings remain after Level 2. No price, no confidence level | FR-02-01,FR-02-05, FR-02-06 |
 | API_FAILED | Weekly price record state when both marketplace partners fail after the retries (written `API_failed` in W1) | FR-02-02 |
 | Partial sync | A sync in which one partner failed; the system continues with the other and flags it | FR-02-02 |
-| Retry rule | Marketplace sync: up to 3 retries, 6 hours apart, then log an ERROR with the HTTP status (BR-RET-01 in AD-UC-2.05; the same ID is used differently in AD-UC-1.03, see section 9) | AD-UC-2.05 |
-| "Calculating" | Message shown when a car has no weekly price yet | FR-02-10 |
-| Backfill | Building the 12 earlier weekly prices of a newly tracked car from the 180-day listing history and past VETC readings | UC-2.10, FR-02-08, FR-02-09 |
-| 180-day listing history | Listing history fetched once per car model, the first time it is signed up (UC-2.06). `<<extend>>` of UC-2.10 | UC-2.06, AI Log #1 |
+| Retry rule | Marketplace sync: up to 3 retries, 6 hours apart, then log an ERROR with the HTTP status (BR-RET-01 in AD-UC-2.05; the same ID is used differently in AD-UC-1.03, see section 9) |FR-02-02, AD-UC-2.05 |
+| "Calculating" | Message shown when a car has no weekly price yet | FR-02-09 |
+| Backfill | Building the 12 earlier weekly prices of a newly tracked car from the 180-day listing history and past VETC readings | UC-2.10, FR-02-08 |
+| 180-day listing history | Listing history fetched once per car model, the first time it is signed up (UC-2.06). `<<extend>>` of UC-2.10 | UC-2.06, FR-02-07, AI Log #1 |
 | First sign-up | A car model that is not yet in the listing storage | FR-02-07 |
 
 ## 5. Invoices 
