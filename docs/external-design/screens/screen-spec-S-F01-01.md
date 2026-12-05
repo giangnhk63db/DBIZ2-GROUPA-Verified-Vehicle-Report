@@ -1,21 +1,24 @@
 # Screen Spec: S-F01-01 Create Vehicle Report
 
 | Field | Value |
-|---|---|
-| Screen ID | `S-F01-01` |
-| Screen name | Create Vehicle Report (Vietnamese UI title: `"Tạo báo cáo xe"`) |
+| --- | --- |
+| Screen ID | S-F01-01 |
+| Screen name | Create Vehicle Report (Vietnamese UI title in Top bar: "Tạo báo cáo xe"). Includes inline VIN validation error and result/error popups |
 | Actor | Car Owner |
 | Priority | Must |
-| Feature | `F-01 Vehicle Identification & Status` |
-| Activity diagrams | `AD-UC-1.01` |
-| Mockup image | `img/S-F01-01-default.png` |
+| Feature | F-01 Vehicle Identification & Status |
+| Activity diagrams | AD-UC-1.01 |
+| Linked requirements | FR-01-01, FR-01-02 (FE, INT, BE), see section 7 |
+| Mockup images | `img/S-F01-01-default.png`, `img/img-numbered/S-F01-01-default-numbered.png`, state images of the main screen and its validation/result/error popups (PNG, section 2) |
+| Frame width | 360 px |
+| Figma frame | [Vehicle Identification & Status \- S-F01-01](https://www.figma.com/design/ahzD4prkBFDCttQimszLWw/Vehicle-Identification---Status?node-id=60-2&p=f&t=qgcJXgckJwsZmzvg-0) |
 | Status | Reviewed |
 
 ## 1. Purpose
 
-**Shown when:** A signed-in Car Owner taps `"Tạo báo cáo xe"` on the Home screen (`S-F00-01`) to register a vehicle and initialize a new digital vehicle profile (`Verified vehicle report`) using its 17-character VIN.
+**Shown when:** A signed-in Car Owner taps the add-vehicle CTA on the Home screen (`S-F00-01`) to register a new vehicle by entering its 17-character Vehicle Identification Number (VIN) and initialize a Verified vehicle report.
 
-**The user leaves this screen when:** The Car Owner dismisses the `"Đã tạo báo cáo xe"` confirmation popup (via `"Đóng"` or `×`) after successful VIN verification to proceed to the Vehicle Profile screen (`S-F01-02`), or taps the top-bar back arrow (`<`) to return to `S-F00-01`.
+**The user leaves this screen when:** The Car Owner taps the top-bar back button (`<`) to return to the Home screen (`S-F00-01`), or submits a valid VIN and dismisses the `"Đã tạo báo cáo xe"` confirmation popup to view the newly created Vehicle Profile (`S-F01-02`).
 
 ## 2. Mockup
 
