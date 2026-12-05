@@ -51,7 +51,7 @@ This screen is read-only: it has no Input, Date time, Upload or Security element
 |2|Title|Display|Read-only text (Top bar screen name)|static: "Giá thị trường"|Yes|none|
 |3|Vehicle name|Display|Read-only text|`vehicle.make`, `vehicle.model`, `vehicle.variant` (for example "Toyota Camry 2.5Q")|Yes|none|
 |4|Price card title|Display|Read-only text (Section card title)|static: "Giá thị trường"|Yes|none|
-|5|Latest market price|Display|Read-only text|`market\_price.latest\_price` (FR-02-10); format `850.000.000 ₫`; shows "—" when there is no price|Yes|none|
+|5|Latest market price|Display|Read-only text|`market\_price.latest\_price` (FR-02-09); format `850.000.000 ₫`; shows "—" when there is no price|Yes|none|
 |6|Confidence label|Display|Read-only text|static: "Độ chính xác"|Yes|none|
 |7|Confidence level|Display|Read-only text|`market\_price.confidence\_level`: "Thấp", "Trung bình" or "Cao" (FR-02-09, level assigned by FR-02-05); empty when there is no price|Yes|none|
 |8|Confidence bar|Display|Bar of 3 segments (read-only)|`market\_price.confidence\_level`: 1, 2 or 3 segments filled; all empty when there is no price|Yes|none|
