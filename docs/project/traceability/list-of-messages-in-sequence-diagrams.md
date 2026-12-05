@@ -203,7 +203,7 @@
 | SEQ: S-9.22 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Quote stored | TASCO Mobility System | Carpla CRM | UC-3.07 |
 | SEQ: S-9.23 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Display success popup, on close return to the list | Carpla CRM | Carpla Staff | UC-3.07 |
 | SEQ: S-9.24 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote received] Push notification | TASCO Mobility System | Car Owner | UC-3.07 |
-| SEQ: S-9.25 | 09 - Staff Review and Car Owner Preliminary Quote | Open app and tap Xem yêu cầu bán xe (or close the success popup of S-F03-01) | Car Owner | TASCO Mobility System | UC-3.08 |
+| SEQ: S-9.25 | 09 - Staff Review and Car Owner Preliminary Quote | Open app and tap Xem yêu cầu bán xe on S-F01-02 | Car Owner | TASCO Mobility System | UC-3.08 |
 | SEQ: S-9.26 | 09 - Staff Review and Car Owner Preliminary Quote | Display sent request | TASCO Mobility System | Car Owner | UC-3.08 |
 | SEQ: S-9.27 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote has been sent] Display price range, sent time and badge Đã có báo giá | TASCO Mobility System | Car Owner | UC-3.08 |
 | SEQ: S-9.28 | 09 - Staff Review and Car Owner Preliminary Quote | [Quote not sent yet] Display waiting banner and dash instead of the price | TASCO Mobility System | Car Owner | UC-3.08 |
