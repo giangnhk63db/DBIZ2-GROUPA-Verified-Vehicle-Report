@@ -97,11 +97,11 @@ The data group names are the names Screen Specs use as data sources (Lesson 8).
 | BR-ERR-01 | If one portal fails or times out, the system logs the error, skips it and still shows the data from the other portals. | UC-1.07 |
 | BR-MIL-01 | A price is calculated only if verified minimum mileage ÷ max(car age, 1) ≥ 2,000 km/year (configurable); otherwise INSUFFICIENT_DATA. | UC-2.04 |
 | BR-COM-01 | A price is calculated only if at least 30 comparable listings remain after outlier removal and widening up to Level 2; otherwise INSUFFICIENT_DATA. | UC-2.04 |
-| BR-RET-03 | When a marketplace sync fails, the system retries up to 3 times, 6 hours apart, then stops for that marketplace and logs an ERROR with the HTTP status. | UC-2.05 |
+| BR-RET-04 | When a marketplace sync fails, the system retries up to 3 times, 6 hours apart, then stops for that marketplace and logs an ERROR with the HTTP status. | UC-2.05 |
 | BR-PRI-01 | Requests to marketplaces contain only the vehicle make and model; VIN, plate and owner information are never sent. | UC-2.05 |
 | BR-PRC-01 | Prices are rounded to the nearest million VND. | UC-2.09 |
 | BR-CONF-01 | Confidence: High = Level 0 and all sources available; Medium = Level 1 or one marketplace missing that week; Low = Level 2. | UC-2.09 |
 | BR-ODO-01 | The declared mileage must not be more than 20% below the verified minimum mileage; otherwise the system rejects the request and creates no sale request. | UC-3.01 |
-| BR-RET-04 | When creating the sale request, querying a legal status portal, forwarding the package, reading the list or sending the quote fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart, then shows an error popup with Retry and Close (portal queries: insert "Chưa xác minh" and continue). | UC-3.01 to UC-3.08 |
+| BR-RET-05 | When creating the sale request, querying a legal status portal, forwarding the package, reading the list or sending the quote fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart, then shows an error popup with Retry and Close (portal queries: insert "Chưa xác minh" and continue). | UC-3.01 to UC-3.08 |
 | BR-QUO-01 | A preliminary quote needs a lowest and a highest price, both digits only and greater than 0, with lowest not greater than highest. A request that already has a quote cannot be quoted again. | UC-3.07 |
 | BR-LEG-01 | A legal status field without a record or response is shown as "Chưa xác minh"; it never blocks the sale request. | UC-3.02 to UC-3.04, UC-3.06 |
