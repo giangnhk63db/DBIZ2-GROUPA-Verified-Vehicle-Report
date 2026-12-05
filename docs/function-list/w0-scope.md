@@ -16,16 +16,16 @@ Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](/docs/context/cvca.m
 | UC-1.08 | View Inspection Status | Car Owner | F-01 | Yes |
 | UC-1.09 | View Unpaid Traffic Fine Status | Car Owner | F-01 | Yes |
 | UC-1.10 | View Mortgage Status | Car Owner | F-01 | Yes |
-| UC-2.01 | View Market Price | Car Owner | F-02 | |
-| UC-2.02 | View 12-Week Price Trend Chart | Car Owner | F-02 | |
+| UC-2.01 | View Market Price | Car Owner | F-02 | Yes |
+| UC-2.02 | View 12-Week Price Trend Chart | Car Owner | F-02 |Yes |
 | UC-2.03 | Check Verified Mileage Plausibility | Weekly timer | F-02 | |
-| UC-2.04 | Calculate Weekly Market Price | Weekly timer | F-02 | |
-| UC-2.05 | Sync Listings from Partner Marketplaces | Weekly timer | F-02 | |
-| UC-2.06 | Sync 180-Day Listing History | Weekly timer | F-02 | |
-| UC-2.07 | Normalize and Clean Listings | Weekly timer | F-02 | |
-| UC-2.08 | Select Comparable Vehicles | Weekly timer | F-02 | |
-| UC-2.09 | Calculate Market Price and Confidence | Weekly timer | F-02 | |
-| UC-2.10 | Backfill 12-Week Price History | Car Owner | F-02 | |
+| UC-2.04 | Calculate Weekly Market Price | Weekly timer | F-02 |No |
+| UC-2.05 | Sync Listings from Partner Marketplaces | Weekly timer | F-02 |No |
+| UC-2.06 | Sync 180-Day Listing History | Weekly timer | F-02 |No |
+| UC-2.07 | Normalize and Clean Listings | Weekly timer | F-02 | No|
+| UC-2.08 | Select Comparable Vehicles | Weekly timer | F-02 | No|
+| UC-2.09 | Calculate Market Price and Confidence | Weekly timer | F-02 |No |
+| UC-2.10 | Backfill 12-Week Price History | Car Owner | F-02 | No|
 | UC-3.01 | Submit Sale Request | Car Owner | F-03 | |
 | UC-3.02 | Update Inspection Status | Car Owner | F-03 | |
 | UC-3.03 | Update Unpaid Traffic Fine Status | Car Owner | F-03 | |
