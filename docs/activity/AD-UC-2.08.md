@@ -96,10 +96,7 @@ Reading notes:
 | Comparison level | Level 0, Level 1, Level 2 | Level 0, Level 1, Level 2 |
 
 ## 5. Screens touched
-
-| Actor action | Screen ID |
-|---|---|
-| (none: system-initiated) | |
+N/A
 
 ## **6\. Open questions**
 
