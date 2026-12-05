@@ -146,7 +146,7 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Decision | `ADR-nnn` | ADR-004 | `docs/architecture/adr/` |
 | Context flow | `CTX: flow-nn` | CTX: flow-02 | `list-of-flows-in-context-diagram.md` |
 | Use case | `UC-f.nn` (f = feature number) | UC-1.05 | W0 Table 1, `list-of-use-cases-in-use-case-diagrams.md` |
-| Feature | `F-nn` (`F-00` = platform and access) | F-01 | W0 Table 2 |
+| Feature | `F-nn` | F-01 | W0 Table 2 |
 | Function (L2) | `FR-<ff>-<nn>` | FR-01-02 | W1 |
 | Work item (L3) | `FR-<ff>-<nn>-FE`, `-BE` or `-INT`, with a digit when one function has several of the same layer | FR-01-02-INT, FR-02-02-INT1 | W1 |
 | Sequence diagram | `S-nn` (file) and `S-X.YY` (message) | S-01, S-1.03 | `list-of-messages-in-sequence-diagram.md` |
