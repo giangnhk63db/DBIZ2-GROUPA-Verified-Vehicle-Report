@@ -9,8 +9,11 @@
 | Actor | Carpla Staff |
 | Priority | Must (screen, as in Screen List). The review part serves FR-03-04 (Must); the quote part serves FR-03-05 (Should in W4) |
 | Feature | F-03 Sale Request |
-| Activity diagrams | none. UC-3.07 and UC-3.08 have no activity diagram (Activity Index: "Review"; usage-flow-carpla-crm: "not needed").<br>The behaviour comes from sequence diagram S-10 (S-10.01, S-10.02, S-10.04 to S-10.06) and the EARS criteria of FR-03-04 and FR-03-05.AD-UC-3.06 is the system step that makes the package available to this screen |
-| Linked requirements | FR-03-04 Review verified report (Must), FR-03-05 Send preliminary quote to car owner (Should), see section 7 |
+| Activity diagrams | AD-UC-3.06 (Review verified vehicle report): last steps (select a request, display the report with complete fields or with "Chưa xác minh" fields and a banner) are shown on this screen.<br>
+UC-3.07 (send preliminary quote) has no activity diagram (Activity Index: priority is Should, so the course rule does not require one; usage-flow-carpla-crm: "not needed").<br>
+The quote behaviour comes from sequence diagram S-09 (part UC-3.07) and the EARS criteria of FR-03-07 and FR-03-08. |
+| Linked requirements | FR-03-07 Review verified vehicle report (Must), FR-03-08 Send preliminary quote (Should), see section 7
+ |
 | Mockup images | img/S-F03-03-default.png, img/img-numbered/S-F03-03-default-numbered.png, and six other state images (section 2) |
 | Frame width | 1280px |
 | Figma frame | [Verified Vehicle Report \- S-F03-03](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=52-2), page S-F03-03 |
@@ -201,14 +204,9 @@ Seven states are drawn. The report part of the screen is the same in the six sta
 
 | \# | Question | Blocking? | Status |
 | ----- | ----- | ----- | ----- |
-| 1 | \[NEEDS CLARIFICATION: after the success popup is closed, where do the staff go? The old Screen Transition drew "Exit: Carpla CRM" from a single staff screen.\] | No | Open. Default: Goes to S-F03-02, which reads the list again so that the request shows "Đã gửi báo giá".|
-| 2 | \[NEEDS CLARIFICATION: how many retries before the error popup, and how long between them, when sending the quote (and when reading the package)? AD-UC-3.06 uses 3 retries and a 5-second wait for forwarding.\] | No | Open. Default: same as AD-UC-3.06 (3 retries, 5 seconds). |
-| 3 | \[NEEDS CLARIFICATION: the empty message (34) in the mockup says "Chủ xe chưa tải hóa đơn bảo dưỡng bên ngoài." but the table also lists the records of Carpla Service. If the vehicle has records from Carpla Service only, the table is not empty; if it has none at all, the message talks only about external invoices. ui-conventions gives the example "Chưa có lịch sử bảo dưỡng và sửa chữa của xe này."\] | No | Open. Default: Chưa có dữ liệu hoá đơn lịch sử bảo dưỡng và sửa chữa; fix examples of the ui-conventions text. |
-| 4 | \[NEEDS CLARIFICATION: is a quote required to be inside a rule (for example not far from the market price or the desired price)? FR-03-05 only requires "missing or invalid" amounts to be rejected.\] | No | Open. Default: no other rule; the two values only need to pass SR-007. Because to be sent to this request list, S-F03-02 BE validates mileage declared comparison with minimum mileage retrieved |
-| 5 | \[NEEDS CLARIFICATION: while the quote is being sent, is there a visible state? The loading state of the mockup is for opening the screen only.\] | No | Open. Default: "Gửi báo giá" (30) is disabled until the answer arrives; no new image. |
-| 6 | \[NEEDS CLARIFICATION: the rows of the maintenance table (date, content, source) have no number of their own in the numbered images; only the header row (22) and the invoice link (23) are numbered.\] | No | Open. Default: number 22 stands for the whole table, as the numbers 5 to 11 do in the list S-F03-02. |
-| 7 | \[NEEDS CLARIFICATION: should the state Quoted also show when the quote was sent (date and time) or by whom? The Function List has no such field and the mockup shows only the badge (39) and the two prices.\] | No | Open. Default: not shown. This feature will be extend in the future to develop gradually user experience |
-| 8 | \[NEEDS CLARIFICATION: where does the stored quote (quote.price\_min, quote.price\_max) come from when the staff reopen the request? FR-03-04-BE lists the package without the quote, and FR-03-05-BE only stores it.\] | No | Open. Default: the read of the package (FR-03-04-BE) also returns the stored quote when one exists. To be more clear, we decide add an L3 item "API read the stored quote". |
+| 1 | \[NEEDS CLARIFICATION: how many attempts, and how long between them, when reading the package of a request (FR-03-07-BE)? FR-03-07 describes no failed read. FR-03-06-BE uses 3 attempts in total, 5 seconds apart for the list.\] | No | Open. Default: same as FR-03-06-BE (3 attempts in total, 5 seconds apart), then the Error API popup with "Thử lại" and "Đóng". |
+| 2 | \[NEEDS CLARIFICATION: the empty message (34) in the mockup says "Chủ xe chưa tải hóa đơn bảo dưỡng bên ngoài." but the table also lists the records of Carpla Service. If the vehicle has records from Carpla Service only, the table is not empty; if it has none at all, the message talks only about external invoices. ui-conventions gives the example "Chưa có lịch sử bảo dưỡng và sửa chữa của xe này."\] | No | Open. Default: Chưa có dữ liệu hoá đơn lịch sử bảo dưỡng và sửa chữa; fix examples of the ui-conventions text. |
+| 3 | \[NEEDS CLARIFICATION: while the quote is being sent, is there a visible state? The loading state of the mockup is for opening the screen only.\] | No | Open. Default: "Gửi báo giá" (30) is disabled until the answer arrives; no new image. |
 
 ## Completion checklist
 
@@ -221,4 +219,4 @@ Seven states are drawn. The report part of the screen is the same in the six sta
 * \[x\] Every navigation target is a Screen ID that exists in the Screen List. 
 * \[x\] Every element that displays data names the field it displays.  
 * \[x\] Every linked FR exists in the Function List (FR-03-01 to FR-03-05, FR-01-01 to FR-01-08, FR-01-10 to FR-01-13).  
-* \[ \] Every action of this screen in the sequence diagram S-10 is covered. (S-10.01, S-10.02, S-10.04 to S-10.06; no activity diagram exists for UC-3.07 and UC-3.08.)
+* \[x\] Every action of this screen in the sequence diagram S-10 is covered. (S-10.01, S-10.02, S-10.04 to S-10.06; no activity diagram exists for UC-3.07 and UC-3.08.)
