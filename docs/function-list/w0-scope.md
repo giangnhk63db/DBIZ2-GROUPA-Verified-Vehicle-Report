@@ -26,14 +26,14 @@ Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](/docs/context/cvca.m
 | UC-2.08 | Select Comparable Vehicles | Weekly timer | F-02 | No|
 | UC-2.09 | Calculate Market Price and Confidence | Weekly timer | F-02 |No |
 | UC-2.10 | Backfill 12-Week Price History | Car Owner | F-02 | No|
-| UC-3.01 | Submit Sale Request | Car Owner | F-03 | |
-| UC-3.02 | Update Inspection Status | Car Owner | F-03 | |
-| UC-3.03 | Update Unpaid Traffic Fine Status | Car Owner | F-03 | |
-| UC-3.04 | Update Mortgage Status | Car Owner | F-03 | |
-| UC-3.05 | Package and Forward Verified Vehicle Report and Market Price to Carpla Staff | Car Owner | F-03 | |
-| UC-3.06 | Review Verified Vehicle Report | Carpla Staff | F-03 | |
-| UC-3.07 | Send Preliminary Quote to Car Owner | Carpla Staff | F-03 | |
-| UC-3.08 | View Preliminary Quote | Car Owner | F-03 | |
+| UC-3.01 | Submit Sale Request | Car Owner | F-03 | Yes |
+| UC-3.02 | Update Inspection Status | Car Owner | F-03 |No|
+| UC-3.03 | Update Unpaid Traffic Fine Status | Car Owner | F-03 |No|
+| UC-3.04 | Update Mortgage Status | Car Owner | F-03 |No|
+| UC-3.05 | Package and Forward Verified Vehicle Report and Market Price to Carpla Staff | Car Owner | F-03 |No|
+| UC-3.06 | Review Verified Vehicle Report | Carpla Staff | F-03 |Yes (staff login)|
+| UC-3.07 | Send Preliminary Quote to Car Owner | Carpla Staff | F-03 |Yes (staff login)|
+| UC-3.08 | View Preliminary Quote | Car Owner | F-03 |Yes|
 
 Use cases listed: 28. All assigned.
 
