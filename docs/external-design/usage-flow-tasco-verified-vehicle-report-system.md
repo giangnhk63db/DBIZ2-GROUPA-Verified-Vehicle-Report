@@ -80,14 +80,14 @@ U211 --> Z2(["Tracking stopped"])
 flowchart LR
   A(["Car Owner wants to sell the car to Carpla"]) --> U3["UC-3.01: Submit Sale Request"]
   U3 --> W["Carpla staff reviews and sends the quote<br>(see usage-flow-carpla-crm.md)"]
-  W --> U4["UC-3.09: View Preliminary Quote"]
+  W --> U4["UC-3.08: View Preliminary Quote"]
   U4 --> Z(["Preliminary quote received"])
 ```
 
 | Step | Use case | Activity diagram | Screens (fill in after Block 2\) |
 | ----- | ----- | ----- | ----- |
 | 1 | UC-3.01: Submit Sale Request | AD-UC-3.01.md | S-F03-01  |
-| 2 | UC-3.09: View Preliminary Quote | not needed | S-F03-04  |
+| 2 | UC-3.08: View Preliminary Quote | not needed | S-F03-04  |
 
 
 ## Use cases without a flow
@@ -102,9 +102,8 @@ flowchart LR
 | UC-2.08: Select Comparable Vehicles | Weekly timer / System (Included by UC-2.04) | AD-UC-2.08.md |
 | UC-2.09: Calculate Market Price and Confidence | Weekly timer / System (Included by UC-2.04) | AD-UC-2.09.md |
 | UC-2.10: Backfill 12-Week Price History | System (when the owner adds a vehicle for the first time)  | AD-UC-2.10.md |
-| UC-3.02: Re-check Legal Status | System | not needed |
-| UC-3.06: Package & Forward Verified Report and Market Price to Carpla Staff | System | AD-UC-3.06.md |
-| UC-3.03: Check Inspection Status | System | AD-UC-3.03.md |
-| UC-3.04: Check Unpaid Traffic Fine Status | System | AD-UC-3.04.md |
-| UC-3.05: Check Mortgage Status | System | AD-UC-3.05.md |
+| UC-3.02: Update Inspection Status | System | AD-UC-3.02.md |
+| UC-3.03: Update Unpaid Traffic Fine Status | System | AD-UC-3.03.md |
+| UC-3.04: Update Mortgage Status | System | AD-UC-3.04.md |
+| UC-3.05: Package & Forward Verified Report and Market Price to Carpla Staff | System | AD-UC-3.05.md |
 
