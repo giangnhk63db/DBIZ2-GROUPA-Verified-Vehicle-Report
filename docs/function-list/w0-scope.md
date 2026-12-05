@@ -1,6 +1,6 @@
 # W0 Scope: Verified Vehicle Report
 
-Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](/docs/context/cvca.md), [Context Diagram](/docs/context/cvca.md), [Use Case Diagram](/docs/use-case).
+Lesson 5 (Function List workshop, block W0). Inputs: [CVCA](/docs/context/cvca.md), [Context Diagram](docs/context/context-diagram.md), [Use Case Diagram](/docs/use-case).
 
 ## Table 1. Use case inventory
 
