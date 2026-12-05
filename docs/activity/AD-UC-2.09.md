@@ -108,7 +108,6 @@ m1 --> s6 --> stop1
 
 ## **6\. Open questions**
 
-## 6. Open questions
 
 | # | Question | Blocking? | Default applied |
 |---|---|---|---|
