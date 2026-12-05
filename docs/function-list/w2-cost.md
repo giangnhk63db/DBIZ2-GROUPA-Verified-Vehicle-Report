@@ -78,16 +78,16 @@ Fully derived from the W1 function list (`w1-function-list.md`), the effective p
 
 | Feature | Name | L2 | L3 | Base h | Must p-h | Should p-h | Could p-h | In-scope p-h | In-scope cost (VND) | Must share | Transactional FP | Base h per FP |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| F-01 | Verified Vehicle Identification & Status | 13 | 25 | 164 | 59.8 | 24.0 | 51.0 | 144.0 | 41.000.000 | 42% | 51 | 3.2 |
+| F-01 | Verified Vehicle Identification & Status | 13 | 25 | 164 | 69.0 | 24.0 | 51.0 | 144.0 | 41.000.000 | 48% | 51 | 3.2 |
 | F-02 | Market Price | 10 | 16 | 136 | 92.4 | 10.8 | 28.6 | 131.8 | 38.940.000 | 70% | 28 | 4.9 |
 | F-03 | Sale Request & Preliminary Quote | 10 | 23 | 124 | 45.0 | 52.2 | 0.0 | 97.2 | 26.960.000 | 46% | 30 | 4.1 |
-| **Project** | | **33** | **64** | **424** | **197.2** | **87.0** | **79.6** | **373.0** | **106.900.000** | **53%** | **109** | **3.9** |
+| **Project** | | **33** | **64** | **424** | **206.4** | **87.0** | **79.6** | **373.0** | **106.900.000** | **55%** | **109** | **3.9** |
 
 ## The three headline figures
 
 | Scenario | Scope | Person-hours | Cost (VND) | Meaning |
 |---|---|---|---|---|
-| Committed | Must only | 197.2 | 56.560.000 | What the team guarantees to deliver — the Minimum Usable SubseT |
+| Committed | Must only | 206.4 | 59.320.000 | What the team guarantees to deliver — the Minimum Usable SubseT |
 | Expected | Must + Should | 293.4 | 83.220.000 | The figure given to the client; the base cash flow for Session 8 |
 | Ceiling | Must + Should + Could | 373.0 | 106.900.000 | If the Could contingency pool is never consumed |
 
@@ -95,7 +95,7 @@ Fully derived from the W1 function list (`w1-function-list.md`), the effective p
 
 | Indicator | Value | Threshold | Verdict |
 |---|---|---|---|
-| Must share of in-scope effort | 52.9% | at most 60% | PASS |
+| Must share of in-scope effort | 55.3% | at most 60% | PASS |
 | Could share (contingency pool) | 21.3% | target 20% | PASS |
 | In-scope effort vs team capacity | 373.0 p-h | at most 300 p-h | FAIL |
 | Hidden technical work, share of effort | 26.1% | at least 10% | PASS |
