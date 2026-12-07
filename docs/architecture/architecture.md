@@ -32,14 +32,13 @@
 | SyR-14 | The system shall select comparable listings and remove invalid listings before pricing. | StR-02 |
 | SyR-15 | The system shall calculate the weekly market price range and a confidence level for each tracked car. | StR-02 |
 | SyR-16 | The system shall show the Car Owner the latest market price, its confidence level and the 12-week price trend. | StR-02 |
-| SyR-17 | The system shall let a Car Owner stop tracking the market price of a car. | StR-02 |
-| SyR-18 | The system shall build the 12-week price history when a car model is tracked for the first time. | StR-02 |
-| SyR-19 | The system shall block a sell request when the declared mileage is more than 20% below the minimum mileage from VETC, until the owner declares the mileage again. | StR-04 |
-| SyR-20 | The system shall fill the selling form automatically from the vehicle record. | StR-03 |
-| SyR-21 | The system shall let a Car Owner submit a sell request, re-check the legal status, and make the verified report and the latest market price available to Carpla staff. | StR-03, StR-04 |
-| SyR-22 | The system shall let Carpla staff review the sell request with its verified report and market price. | StR-04 |
-| SyR-23 | The system shall let Carpla staff send a preliminary quote for a sell request. | StR-04 |
-| SyR-24 | The system shall show the preliminary quote to the Car Owner. | StR-04 |
+| SyR-17 | The system shall build the 12-week price history when a car model is tracked for the first time. | StR-02 |
+| SyR-18 | The system shall block a sell request when the declared mileage is more than 20% below the minimum mileage from VETC, until the owner declares the mileage again. | StR-04 |
+| SyR-19 | The system shall fill the selling form automatically from the vehicle record. | StR-03 |
+| SyR-20 | The system shall let a Car Owner submit a sell request, re-check the legal status, and make the verified report and the latest market price available to Carpla staff. | StR-03, StR-04 |
+| SyR-21 | The system shall let Carpla staff review the sell request with its verified report and market price. | StR-04 |
+| SyR-22 | The system shall let Carpla staff send a preliminary quote for a sell request. | StR-04 |
+| SyR-23 | The system shall show the preliminary quote to the Car Owner. | StR-04 |
 
 ## 2. Functional design
 
@@ -57,11 +56,10 @@
 | Select comparable listings and clean invalid listings | SyR-14 |
 | Calculate the weekly market price and confidence level | SyR-15 |
 | Show market price, confidence level and trend | SyR-16 |
-| Stop price tracking | SyR-17 |
 | Build the 12-week price history | SyR-18 |
 | Check the declared mileage against VETC | SyR-19 |
 | Fill the selling form automatically | SyR-20 |
-| Submit a sell request, re-check legal status, package the report and price | SyR-21 |
+| Submit a sell request, update legal status, package the report and price | SyR-21 |
 | Show the sell request to Carpla staff | SyR-22 |
 | Store the preliminary quote and show it to the Car Owner | SyR-23, SyR-24 |
 | Start weekly jobs on time | SyR-13, SyR-15 |
@@ -123,7 +121,7 @@ flowchart TB
   MP -.-> CHO
 ```
 
-Solid arrows run from layer to layer; dotted arrows go to external systems. Inside the business layer, the Scheduler starts the Market price service every week, the Invoice service merges valid invoices into the vehicle record, and the Sell request service asks the Legal status service to re-check and uses the Notification service to notify the the Carpla staff about the sell request. Each service calls its own external systems directly.
+Solid arrows run from layer to layer; dotted arrows go to external systems. Inside the business layer, the Scheduler starts the Market price service every week, the Invoice service merges valid invoices into the vehicle record, and the Sell request service asks the Legal status service to update and uses the Notification service to notify the the Carpla staff about the sell request. Each service calls its own external systems directly.
 
 | Function | Element | Layer |
 | ----- | ----- | ----- |
@@ -143,7 +141,7 @@ Solid arrows run from layer to layer; dotted arrows go to external systems. Insi
 | Build the 12-week price history | Market price service | Business |
 | Check the declared mileage against VETC | Sell request service, reads from Vehicle report service | Business |
 | Fill the selling form automatically | Sell request service, reads from Vehicle report service | Business |
-| Submit a sell request, re-check legal status, package the report and price | Sell request service, calls Legal status update service, reads from Vehicle report service and Market price service | Business |
+| Submit a sell request, update legal status, package the report and price | Sell request service, calls Legal status update service, reads from Vehicle report service and Market price service | Business |
 | Show the sell request to Carpla staff | Carpla CRM screens (ADR-003) | Presentation |
 | Store the preliminary quote and show it to the Car Owner | Sell request service, Carpla CRM screens (ADR-003) | Business, Presentation |
 | Start weekly jobs on time | Scheduler starts Market price service (ADR-002) | Business |
