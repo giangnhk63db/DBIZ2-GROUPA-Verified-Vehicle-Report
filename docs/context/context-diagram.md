@@ -82,7 +82,9 @@ flowchart TB
    style PARTNER fill:none,stroke:#555,stroke-dasharray:5 5
    ```
 ## Data crossing the boundary
+
 These are the data groups of [W0 Table 4](/docs/function-list/w0-scope.md) in the function list.
+
 | Data group | Kept by | Reaches TASCO Mobility System from |
 |---|---|---|
 | Vehicle identification and toll passage history | VETC (read only) | VETC |
