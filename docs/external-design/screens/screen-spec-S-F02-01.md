@@ -39,7 +39,7 @@
 |Success|`img/S-F02-01-success.png`|
 
 All colours, fonts and corners come from the design tokens in
-[ui-conventions-car-owner.md](../ui-conventions-car-owner.md#6-design-tokens).
+[ui-conventions-car-owner.md](/docs/external-design/ui-conventions-car-owner.md).
 
 ## 3\. Element inventory
 
