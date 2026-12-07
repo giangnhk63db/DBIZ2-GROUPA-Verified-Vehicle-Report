@@ -78,7 +78,7 @@ Fully derived from the W1 function list (`w1-function-list.md`), the effective p
 
 | Feature | Name | L2 | L3 | Base h | Must p-h | Should p-h | Could p-h | In-scope p-h | In-scope cost (VND) | Must share | Transactional FP | Base h per FP |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| F-01 | Verified Vehicle Identification & Status | 13 | 25 | 164 | 69.0 | 24.0 | 51.0 | 144.0 | 41.000.000 | 48% | 51 | 3.2 |
+| F-01 | Vehicle Identification & Status | 13 | 25 | 164 | 69.0 | 24.0 | 51.0 | 144.0 | 41.000.000 | 48% | 51 | 3.2 |
 | F-02 | Market Price | 10 | 16 | 136 | 92.4 | 10.8 | 28.6 | 131.8 | 38.940.000 | 70% | 28 | 4.9 |
 | F-03 | Sale Request & Preliminary Quote | 10 | 23 | 124 | 45.0 | 52.2 | 0.0 | 97.2 | 26.960.000 | 46% | 30 | 4.1 |
 | **Project** | | **33** | **64** | **424** | **206.4** | **87.0** | **79.6** | **373.0** | **106.900.000** | **55%** | **109** | **3.9** |
