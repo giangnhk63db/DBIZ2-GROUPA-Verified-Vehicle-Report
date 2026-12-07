@@ -3,7 +3,7 @@
 | Field | Value |
 | ----- | ----- |
 | Version | V3 Reviewed |
-| Inputs | [CVCA](docs/context/cvca.md), [Context Diagram](docs/context/context-diagram.md), [Use Case Diagram](docs/use-case) |
+| Inputs | [CVCA](/docs/context/cvca.md), [Context Diagram](/docs/context/context-diagram.md), [Use Case Diagram](/docs/use-case) |
 
 ## 1. System requirements
 
@@ -152,10 +152,10 @@ Solid arrows run from layer to layer; dotted arrows go to external systems. Insi
 
 | ADR | Decision | Status |
 | ----- | ----- | ----- |
-| ADR-001 | Build the feature inside the existing TASCO Mobility app, no separate app | Accepted |
-| ADR-002 | Add a scheduler for the weekly listing synchronization and price calculation | Accepted |
-| ADR-003 | Carpla staff review the sell request and enter the preliminary quote in Carpla’s existing CRM (Customer Relationship Management), no new staff website in this system | Accepted |
-| ADR-004 | Each service calls its own external systems directly, with no shared connector | Accepted |
-| ADR-005 | Keep invoice files in the Vehicle Report database | Accepted |
-| ADR-006 | Put the legal status check in its own service, used by both the Vehicle report service and the Sell request service | Accepted |
+| [ADR-001](/docs/architecture/adr/ADR-001-inside-tasco-mobility-app.md) | Build the feature inside the existing TASCO Mobility app, no separate app | Accepted |
+| [ADR-002](/docs/architecture/adr/ADR-002-scheduler.md) | Add a scheduler for the weekly listing synchronization and price calculation | Accepted |
+| [ADR-003](/docs/architecture/adr/ADR-003-carpla-crm-for-staff.md) | Carpla staff review the sell request and enter the preliminary quote in Carpla’s existing CRM (Customer Relationship Management), no new staff website in this system. These functions for staff is integrated in Carpla CRM. We also design screens and documents for this in this project scope. | Accepted |
+| [ADR-004](/docs/architecture/adr/ADR-004-direct-external-calls.md) | Each service calls its own external systems directly, with no shared connector | Accepted |
+| [ADR-005](/docs/architecture/adr/ADR-005-invoice-files-in-database.md) | Keep invoice files in the Vehicle Report database | Accepted |
+| [ADR-006](/docs/architecture/adr/ADR-006-legal-status-update-service.md) | Put the legal status check in its own service, used by both the Vehicle report service and the Sell request service | Accepted |
 
