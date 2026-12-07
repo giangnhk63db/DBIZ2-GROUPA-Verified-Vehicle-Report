@@ -238,10 +238,6 @@ update this list before each milestone.
  
 **Known inconsistencies** (each should become a `[NEEDS CLARIFICATION: ...]` row where it blocks work)
  
-| # | Where | Inconsistency | Source of truth |
-|---|---|---|---|
-| 3 | `S-05.md`, `screen-spec-S-F02-01.md` | Cite FR-02-10 for View market price and FR-02-11 for the trend chart; W1 has FR-02-09 View market price and FR-02-10 trend chart, and no FR-02-11 | W1 |
- 
 **Open questions** marked `[NEEDS CLARIFICATION: ...]` are listed in the AD and Screen Spec files;
 those with an answer show it in the last column.
  
