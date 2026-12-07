@@ -77,7 +77,7 @@ This screen has no input and no action that creates or saves data, so two states
 | Default | Title (2), table (3) with the header row (4) and at least one row (5 to 11). Rows are sorted by the submitted date, newest on top. Each row shows one status (10) and the matching link (11). No loading line, no popup | The staff open the list of sale request from Carpla CRM web and the system returns at least one sale request (FR-03-06-BE) |
 | Loading | Loading line (12) under the title; table (3) with the header row (4) and the loading placeholder (13) in place of the rows. No popup. The Back link (1) stays usable | The staff open the screen, return from S-F03-03, or tap "Thử lại" (Element 17); the list is being read |
 | Empty | Table (3) with the header row (4) and the empty message (14) in place of the rows. This is not an error: no popup | The system answers successfully and there is no sale request yet |
-| Error API | Error popup (15, 16, 17) over the screen; behind it the table (3) shows only the header row (4). The controls behind the popup cannot be used | The system could not read the list after 3 attempts in total (including the first), 5 seconds apart (FR-03-06) |
+| Error API | Error popup (15, 16, 17) over the screen; behind it the table (3) shows only the header row (4). The controls behind the popup cannot be used | The system could not read the list after 3 attempts in total (including the first), 5 seconds apart (FR-03-06, BR-RET-05) |
 
 **Note:** If this sale request list has too many rows, the table grows and the page scrolls vertically; no pagination, no horizontal scroll.
 
@@ -103,7 +103,7 @@ This screen has no input and no action that creates or saves data, so two states
 | SR-006 | Only the link (11) of a row is clickable. Clicking elsewhere in the row does nothing (section 9, question 1). | ui-conventions section 3 |
 | SR-007 | A missing owner name or model shows "–" and does not hide the row. | FR-03-06 |
 | SR-008 | Loading is shown by the loading line (12) and the loading placeholder (13), not by a popup. Empty is shown in the Data table area, not by a popup. Neither is an error. | ui-conventions section 4 |
-| SR-009 | A system error is a popup only after the maximum retries, with the buttons "Thử lại" and "Đóng". While the popup is open, the controls behind it cannot be used. | ui-conventions sections 3 and 4 |
+| SR-009 | A system error is a popup only after the maximum retries, with the buttons "Thử lại" and "Đóng". While the popup is open, the controls behind it cannot be used. | ui-conventions sections 3 and 4; BR-RET-05 |
 | SR-010 | This screen has no FE validation message and no success popup, because it has no input and saves nothing. | section 4 |
 | SR-011 | Formats: date dd/MM/yyyy HH:mm (for example 21/11/2026 08:15); price 850.000.000 ₫; VIN 17 characters without spaces. | ui-conventions section 2 |
 | SR-012 | The screen scrolls vertically only. Smallest supported width is 1280px. | ui-conventions sections 5 and 6.5 |
