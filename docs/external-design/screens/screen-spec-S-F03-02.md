@@ -50,7 +50,7 @@ The screen is read-only: it has no Input, Upload, Date time or Security element,
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | Back | Selection | Page header link (underlined text) | static: "Quay lại" | Yes | none |
 | 2 | Title | Display | Page header title (read-only text) | static: "Danh sách yêu cầu bán xe" | Yes | none |
-| 3 | Sale request table | Display | Data table (container, white fill) | one row per sale request sent by car owners (FR-03-04-BE); newest on top; contains the header row (4) and the rows (5 to 11).<br>In the loading state the rows are replaced by element 13, in the empty state by element 14.<br> In the error API state the table shows only the header row (4) | Yes | none |
+| 3 | Sale request table | Display | Data table (container, white fill) | one row per sale request sent by car owners (FR-03-06-BE); newest on top; contains the header row (4) and the rows (5 to 11).<br>In the loading state the rows are replaced by element 13, in the empty state by element 14.<br> In the error API state the table shows only the header row (4) | Yes | none |
 | 4 | Column headings | Display | Header row, 7 read-only labels | static: "Ngày gửi", "Chủ xe", "Số khung (VIN)", "Mẫu xe", "Giá mong muốn", "Trạng thái", "Thao tác". Shown in every state | Yes | none |
 | 5 | Submitted date | Display | Read-only text (table cell) | sale\_request.created\_at; format dd/MM/yyyy HH:mm, for example "21/11/2026 08:15". The list is sorted by this value, newest on top | Yes | none |
 | 6 | Car owner | Display | Read-only text (table cell) | sale\_request.owner\_name, from the car owner account; example "Nguyễn Văn An". A long name wraps onto a second line and the row grows. Shows "–" if the name is missing | Yes | none |
@@ -147,5 +147,5 @@ This screen has no input and no action that creates or saves data, so two states
 * \[x\] All states are filled in. (Error validate FE and Success are not applicable: no input, nothing saved.)  
 * \[x\] Every navigation target is a Screen ID that exists in the Screen List. (S-F03-03 exists; "previous page of Carpla CRM" is not a screen of this list.)  
 * \[x\] Every element that displays data names the field it displays.  
-* \[x\] Every linked FR exists in the Function List. (FR-03-03, FR-03-04, FR-03-05, FR-01-01 exist)  
+* \[x\] Every linked FR exists in the Function List. (FR-03-06, FR-03-07, FR-03-08, FR-01-01 exist)  
 * \[x\] Every action of this screen in AD-UC-3.07 is covered. (UC-3.07 has no activity diagram in the repository; the behaviour comes from the Screen List and FR-03-04.)
