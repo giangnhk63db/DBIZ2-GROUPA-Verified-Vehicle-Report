@@ -1,6 +1,6 @@
 # W1 Function List: Verified Vehicle Report
 
-Lesson 5 (block W1). L2 = a business behaviour the client signs off, with its EARS criterion and function-point type. L3 = one work item in one layer (FE, BE, INT), sized S = 4 h, M = 8 h, L = 16 h. Initial priority is set here; the effective priority comes from [W4](w4-priorities.md).
+Lesson 5 (block W1). L2 = a business behaviour the client signs off, with its EARS criterion and function-point type. L3 = one work item in one layer (FE, BE, INT), sized S = 4 h, M = 8 h, L = 16 h. Initial priority is set here; the effective priority comes from [W4](/docs/function-list/w4-priorities.md).
 
 Sources swept, one diagram per pass: Use Case, Sequence, Context, CVCA, Architecture + ADR.
 
