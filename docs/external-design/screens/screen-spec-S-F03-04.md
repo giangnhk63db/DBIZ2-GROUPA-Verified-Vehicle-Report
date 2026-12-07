@@ -9,7 +9,7 @@
 | Feature | F-03 Sale Request |
 | Activity diagrams | none. UC-3.08 (view preliminary quote) has no activity diagram (Activity Index: priority is Should, so the course rule does not require one).<br>The behaviour comes from sequence diagram S-09 (part UC-3.08) and the EARS criteria of FR-03-10 |
 | Linked requirements | FR-03-10 Receive and view preliminary quote (Should), see section 7 |
-| Mockup images | img/S-F03-04-default.png, img/img-numbered/S-F03-04-default-numbered.png, four state images (section 2\) |
+| Mockup images | img/S-F03-04-default.png, img/img-numbered/S-F03-04-default-numbered.png, and three other state images (section 2) |
 | Frame width | 360px |
 | Figma frame | [Verified Vehicle Report \- S-F03-01 and S-F03-04](https://www.figma.com/design/C0hM92cku1UhbITMOXxvgD/Verified-Vehicle-Report---S-F03-01--S-F03-03--5-states-?node-id=28-314&t=wpsxsdbmviJiQl5m-0), page S-F03-04|
 | Status | Reviewed |
