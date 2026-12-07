@@ -38,7 +38,7 @@ Default, numbered | Loading, numbered | Error API, numbered | Success, numbered 
 | Error (API) | img/S-F03-04-error-API.png (system error popup, FR-03-10) |
 | Success | img/S-F03-04-success.png |
  
-All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](https://github.com/giangnhk63db/DBIZ-2_GROUP-A/blob/856166f4d066a07c84b66f96b604380801b82088/External%20Design/ui-conventions-car-owner.md).
+All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](docs/external-design/usage-flow-carpla-crm.md).
  
 ## 3. Element Inventory
  
