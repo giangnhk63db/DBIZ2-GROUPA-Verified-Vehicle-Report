@@ -8,6 +8,7 @@
 | Priority | Must |
 | Feature | F-03 Sale Request |
 | Activity diagrams | AD-UC-3.01 Submit sale request <br> AD-UC-3.02 Update inspection status <br> AD-UC-3.03 Update unpaid traffic fine status <br> AD-UC-3.04 Update mortgage status <br> AD-UC-3.05 Package and forward verified vehicle report and market price to Carpla staff |
+| Business rules applied | BR-ODO-01, BR-RET-05, BR-LEG-01 (see AD-UC-3.01 to AD-UC-3.05) |
 | Linked requirements | FR-03-01 Enter sale request information and submit (Must) <br> FR-03-02 Update inspection status (Should) <br> FR-03-03 Update unpaid traffic fine status (Should) <br> FR-03-04 Update mortgage status (Should) <br> FR-03-05 Package and forward report and market price to Carpla CRM (Must) <br> see section 7 |
 | Mockup images | img/S-F03-01-default.png, img/img-numbered/S-F03-01-default-numbered.png, six state images (section 2) |
 | Frame width | 360px |
