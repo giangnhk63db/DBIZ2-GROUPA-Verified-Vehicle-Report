@@ -57,7 +57,7 @@
 | Error API | `img/S-F03-03-error-API.png` |
 | Success | `img/S-F03-03-success.png` |
  
-Each number is the \# of the element inventory in section 3. The numbers are the same in all states, and an element that does not appear in a state is not numbered on its image. In the default quoted state the elements 26 and 28 are read-only text instead of inputs. All colours, fonts, spacing and corners come from the design tokens in [ui-conventions-carpla-staff.md](ui-conventions-carpla-staff.md).
+Each number is the \# of the element inventory in section 3. The numbers are the same in all states, and an element that does not appear in a state is not numbered on its image. In the default quoted state the elements 26 and 28 are read-only text instead of inputs. All colours, fonts, spacing and corners come from the design tokens in [ui-conventions-carpla-staff.md](docs/external-design/usage-flow-carpla-crm.md).
  
 ## 3. Element inventory
  
