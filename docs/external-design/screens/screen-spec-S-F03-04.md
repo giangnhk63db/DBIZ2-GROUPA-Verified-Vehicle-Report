@@ -48,7 +48,7 @@ This screen is read-only: it has no Input, Date time, Upload or Security element
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | Back | Selection | Top bar, back arrow (button) | static | Yes | none |
 | 2 | Title | Display | Read-only text (Top bar screen name) | static: "Báo giá sơ bộ" | Yes | none |
-| 3 | Quote status | Display  | Status badge (icon \+ text) in the default and success states; Banner (info, icon \+ read-only text, no button) in the loading state | Default and success: badge "Đã có báo giá" with a check icon (a quote has been sent).  Loading: banner "Yêu cầu đã gửi. Đang chờ Tasco báo giá sơ bộ." (FR-03-10: waiting banner).  Error: badge "Chờ Tasco báo giá" with an info icon. The banner sits at the top of the content, above the vehicle card | Yes | none |
+| 3 | Quote status | Display  | Status badge (icon \+ text) in the default and success states; Banner (info, icon \+ read-only text, no button) in the loading state | Default and success: badge "Đã có báo giá" with a check icon (a quote has been sent).  Loading: banner "Yêu cầu đã gửi. Đang chờ Tasco báo giá sơ bộ." (FR-03-10: waiting banner). The banner sits at the top of the content, above the vehicle card | Yes | none |
 | 4 | Vehicle card title | Display | Read-only text (Section card title) | static: "Xe cần bán" | Yes | none |
 | 5 | VIN | Display | Label \+ read-only text | label "VIN";  value vehicle.vin (for example "RLHJC6101PY000123") | Yes | none |
 | 6 | Vehicle name | Display | Label \+ read-only text | label "Xe";  value vehicle.make, vehicle.model, vehicle.variant (for example "Toyota Vios 1.5G") | Yes | none |
