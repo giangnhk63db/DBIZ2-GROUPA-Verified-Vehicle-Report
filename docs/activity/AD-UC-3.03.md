@@ -12,7 +12,7 @@
 | Preconditions | The sale request exists in state Created. |
 | Success end state | The verified report holds the unpaid traffic fines. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the unpaid traffic fine status field; the flow continues. |
-| FRs covered | FR-03-03 (FR-03-03-FE, FR-03-03-BE)|
+| FRs covered | FR-03-03 (FR-03-03-FE, FR-03-03-BE) |
 | Business rules applied | BR-RET-05, BR-LEG-01 |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
