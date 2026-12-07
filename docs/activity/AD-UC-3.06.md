@@ -13,7 +13,7 @@
 | Success end state | The staff member has seen the declared information, the verified vehicle report and the market price of one request, and has formed a preliminary price. |
 | Failure end state | No report is displayed: the list is empty or cannot be loaded and the staff member closes the popup. |
 | FRs covered | FR-03-06 (FR-03-06-FE, FR-03-06-BE), FR-03-07(FR-03-07-FE, FR-03-07-BE) |
-| Business rules applied | The list is up to 3 attempts in total, 5 seconds apart. Missing or unverified fields display "Chưa xác minh". |
+| Business rules applied | BR-RET-05, BR-LEG-01 |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
