@@ -37,7 +37,7 @@
 | Error API | `img/S-F03-01-error-validate-API.png` |
 | Success | `img/S-F03-01-success.png` |
  
-Each number is the # of the element inventory in section 3. Element 23 (banner) appears only in the Loading state; elements 24, 28 and 30 (popup) appear only in the Error validate BE, Error API and Success states, and element 29 only in the Error API state. All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](../ui-conventions-car-owner.md).
+Each number is the # of the element inventory in section 3. Element 23 (banner) appears only in the Loading state; elements 24, 28 and 30 (popup) appear only in the Error validate BE, Error API and Success states, and element 29 only in the Error API state. All colours, fonts and corners come from the design tokens in [ui-conventions-car-owner](docs/external-design/ui-conventions-car-owner.md).
  
 ## 3. Element inventory
  
