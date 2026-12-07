@@ -62,7 +62,7 @@ Reading notes:
 | o2 | Object node | Inspection status [No data] | FR-03-02 (state value) |
 
 | Rule ID | Description | Applied Node |
-| :--- | :--- | :--- |
+|---|---|---|
 | BR-RET-05 | When querying the Vehicle Inspection Portal fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart. If all attempts fail, the system inserts "Chưa xác minh" and continues. | s2, d1 |
 | BR-LEG-01 | An inspection status field without a record or response is shown as "Chưa xác minh"; it never blocks the sale request. | d1, s4 |
 
