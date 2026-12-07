@@ -127,7 +127,8 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Functions `FR-ff-nn` with the EARS acceptance criterion, and work items `FR-ff-nn-FE/BE/INT` | `docs/function-list/w1-function-list.md` | AD, Screen Spec, tests |
 | Effective priority (Must, Should, Could) | `docs/function-list/w4-priorities.md` | Screen List, build order |
 | Cost, scenarios, baseline for DBIZ3 | `w2-cost.md`, `w5-handover.md`, `w6-cash-flow.md` | project decisions |
-| Behaviour of one use case, its branches, object states, business rules `BR-<topic>-nn` | `docs/function-list/w0-scope` | Screen Spec states and rules, tests |
+|  Behaviour of one use case, its branches, object states | `docs/activity/AD-UC-<n.nn>.md` | Screen Spec states, tests |
+| Business rules `BR-<TOPIC>-nn` (the rule text and its use case) | `docs/function-list/w0-scope.md`, Table 5 | AD, Screen Spec rules, tests |
 | Which use cases have a diagram, and why not; object state lists | `docs/activity/activity-index.md` | data model in DBIZ3 |
 | Order in which an actor uses the use cases | `usage-flow-*.md` in `docs/external-design/` | screen transition |
 | Screens `S-Fxx-nn` | `docs/external-design/screen-list.md` | everything about screens |
@@ -151,7 +152,7 @@ Note: Two actors have screens, so there are two usage-flow files and two UI-conv
 | Work item (L3) | `FR-<ff>-<nn>-FE`, `-BE` or `-INT`, with a digit when one function has several of the same layer | FR-01-02-INT, FR-02-02-INT1 | W1 |
 | Sequence diagram | `S-nn` (file) and `S-X.YY` (message) | S-01, S-1.03 | `list-of-messages-in-sequence-diagrams.md` |
 | Activity diagram | `AD-UC-<f.nn>` | AD-UC-1.05 | `docs/activity/` |
-| Business rule | `BR-<TOPIC>-nn` | BR-VFVR-01, BR-SOH-02 | the business rules is aggregated in table W0 |
+| Business rule | `BR-<TOPIC>-nn` | BR-VFVR-01, BR-SOH-02 | `w0-scope.md`, Table 5 |
 | Screen | `S-F<ff>-<nn>` (`S-F00-nn` = shared) | S-F01-02 | Screen List |
 | Screen rule | `SR-nnn`, numbered inside one Screen Spec | SR-004 | that Screen Spec |
  
@@ -184,9 +185,8 @@ in `traceability.md`, then a row in `activity-index.md`, then its place in the u
 "Screens touched" section of each AD it serves. Then write the Screen Spec, using a finished one
 (for example `screen-spec-S-F01-05.md`) as the model, and list the images the team must draw.
  
-**Add or change a business rule.** Edit the business rules table of the AD that owns it, give it
-the next free number for its topic, and cite the ID (not the text) in the Screen Spec rules that
-depend on it.
+**Add or change a business rule.** Add or change a business rule.** Edit the row in W0 Table 5, the only place that holds the
+rule text. A new rule takes the next free number for its topic. Then, in each AD that applies it, cite the ID (not the text) in the business rules table, and cite the ID in the Screen Spec rules that depend on it.
  
 **Build a screen (DBIZ3).** Read in this order: the Screen Spec, the FRs it lists, the AD whose
 actions it covers, the UI conventions file of that actor. Build every state in the Screen Spec.
