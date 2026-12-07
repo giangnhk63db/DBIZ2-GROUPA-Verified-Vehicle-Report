@@ -13,7 +13,7 @@
 | Success end state | The verified report holds the unpaid traffic fines. |
 | Failure end state | The verified report holds the tag "Chưa xác minh" in the unpaid traffic fine status field; the flow continues. |
 | FRs covered | FR-03-03 (FR-03-03-FE, FR-03-03-BE)|
-| Business rules applied | Each portal is queried up to 3 attempts in total, 5 seconds apart (FR-03-03-BE). |
+| Business rules applied | BR-RET-05, BR-LEG-01 |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
@@ -53,13 +53,18 @@ Reading notes:
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
 | s1 | Action | Display updating banner and "—" unpaid traffic fines badge | FR-03-03-FE |
-| s2 | Action | Query unpaid traffic fines, max 3 attempts | FR-03-03-BE |
+| s2 | Action | Query unpaid traffic fines, max 3 attempts | FR-03-03-BE, BR-RET-05 |
 | p1 | Action (external lane) | Return unpaid traffic fines | FR-03-03, FR-01-11-INT |
-| d1 | Decision | Portal returned data within 3 tries? | FR-03-03 |
+| d1 | Decision | Portal returned data within 3 tries? | FR-03-03, BR-RET-05, BR-LEG-01 |
 | s3 | Action | Insert unpaid traffic fines in the report | FR-03-03-BE |
 | o1 | Object node | Unpaid fines [Have data] | FR-03-03 (state value) |
-| s4 | Action | Insert tag "Chưa xác minh" | FR-03-03-BE |
+| s4 | Action | Insert tag "Chưa xác minh" | FR-03-03-BE, BR-LEG-01 |
 | o2 | Object node | Unpaid fines [No data] | FR-03-03 (state value) |
+
+| Rule ID | Description | Applied Node |
+| :--- | :--- | :--- |
+| BR-RET-05 | When querying the Traffic Fine Lookup Portal fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart. If all attempts fail, the system inserts "Chưa xác minh" and continues. | s2, d1 |
+| BR-LEG-01 | An unpaid traffic fine status field without a record or response is shown as "Chưa xác minh"; it never blocks the sale request. | d1, s4 |
 
 ## 3. Branches and acceptance tests
 
@@ -68,7 +73,6 @@ Reading notes:
 | d1 [yes] | the portal answers for the license plate | the sale request is created | the report displays the unpaid traffic fines |
 | d1 [no] | the portal has no record, or does not respond in 3 tries | the sale request is created | the report displays "Chưa xác minh" in the unpaid traffic fine field and the flow continues |
 | s1 | the sale request has just been created | the legal status is being updated | the updating banner and the "—" unpaid traffic fines badge are displayed on S-F03-01 |
-
 
 ## 4. Object states used
 
