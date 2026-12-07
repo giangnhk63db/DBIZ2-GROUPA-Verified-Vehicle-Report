@@ -8,7 +8,7 @@
 | Priority | Must |
 | Feature | F-03 Sale Request |
 | Activity diagrams | AD-UC-3.06 (review verified vehicle report): covers opening the list (S-F03-02), Retry/Close of the error popup, and selecting a request.<br>AD-UC-3.05 (package and forward to Carpla CRM) is the system step that makes a request appear in this list |
-| Business rules applied | BR-RET-05, BR-QUO-01, BR-VFVR-01 (see AD-UC-3.06) |
+| Business rules applied | BR-RET-05 (see AD-UC-3.06) |
 | Linked requirements | FR-03-06 Display sale request list (Must), see section 7 |
 | Mockup images | img/S-F03-02-default.png, img/img-numbered/S-F03-02-default-numbered.png, and three other state images (section 2) |
 | Frame width | 1280px |
