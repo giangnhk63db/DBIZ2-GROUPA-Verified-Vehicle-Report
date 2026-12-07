@@ -8,7 +8,7 @@
 | Priority | Must (screen, as in Screen List). The review part serves FR-03-07 (Must); the quote part serves FR-03-08 (Should in W4) |
 | Feature | F-03 Sale Request |
 | Activity diagrams | AD-UC-3.06 (review verified vehicle report): its last steps (select a request, display the report with complete fields or with "Chưa xác minh" fields and a banner) are shown on this screen. UC-3.07 (send preliminary quote) has no activity diagram (Activity Index: priority is Should, so the course rule does not require one; usage-flow-carpla-crm: "not needed").<br>The quote behaviour comes from sequence diagram S-09 (part UC-3.07) and the EARS criteria of FR-03-07 and FR-03-08. |
-| Business rules applied | BR-QUO-01, BR-RET-05, BR-LEG-01, BR-VFVR-01 (see AD-UC-3.06; UC-3.07 has no AD) |
+| Business rules applied | BR-QUO-01, BR-RET-05, BR-LEG-01, (see AD-UC-3.06; UC-3.07 has no AD) |
 | Linked requirements | FR-03-07 Review verified vehicle report (Must), FR-03-08 Send preliminary quote (Should), see section 7 |
 | Mockup images | img/S-F03-03-default-unquoted.png, img/S-F03-03-default-quoted.png, the numbered versions in img/img-numbered/, and five other state images (section 2) |
 | Frame width | 1280px |
