@@ -65,15 +65,20 @@ Reading notes:
 
 | Node | Kind | Text | Traces to |
 |---|---|---|---|
-| d1 | Decision | List loaded within 3 tries? | FR-03-06, FR-03-06-BE |
-| c1 | Action | Display error popup with Retry and Close | FR-03-06-FE |
-| d2 | Decision | Retry or Close? | FR-03-06-FE |
+| d1 | Decision | List loaded within 3 tries? | FR-03-06, FR-03-06-BE, BR-RET-05 |
+| c1 | Action | Display error popup with Retry and Close | FR-03-06-FE, BR-RET-05 |
+| d2 | Decision | Retry or Close? | FR-03-06-FE, BR-RET-05 |
 | d3 | Decision | Any sale request exist? | FR-03-06 |
 | c2 | Action | Display empty message | FR-03-06-FE |
 | c3 | Action | Display the list, newest first | FR-03-06-FE |
-| d4 | Decision | All fields present and verified? | FR-03-07, FR-03-07-BE |
-| c4 | Action | Display missing fields as "Chưa xác minh" | FR-03-07-FE |
+| d4 | Decision | All fields present and verified? | FR-03-07, FR-03-07-BE, BR-LEG-01 |
+| c4 | Action | Display missing fields as "Chưa xác minh" | FR-03-07-FE, BR-LEG-01 |
 | c5 | Action | Display the report with complete fields | FR-03-07-FE |
+
+| Rule ID | Description | Applied Node |
+|---|---|---|
+| BR-RET-05 | When reading the sale request list fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart, then shows an error popup with Retry and Close. | d1, c1, d2 |
+| BR-LEG-01 | A legal status field without a record or response is shown as "Chưa xác minh"; it never blocks the review of the report. | d4, c4 |
 
 ## 3. Branches and acceptance tests
 
