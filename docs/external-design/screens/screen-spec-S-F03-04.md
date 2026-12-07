@@ -8,6 +8,7 @@
 | Priority | Should |
 | Feature | F-03 Sale Request |
 | Activity diagrams | none. UC-3.08 (view preliminary quote) has no activity diagram (Activity Index: priority is Should, so the course rule does not require one).<br>The behaviour comes from sequence diagram S-09 (part UC-3.08) and the EARS criteria of FR-03-10 |
+| Business rules applied | BR-RET-05 |
 | Linked requirements | FR-03-10 Receive and view preliminary quote (Should), see section 7 |
 | Mockup images | img/S-F03-04-default.png, img/img-numbered/S-F03-04-default-numbered.png, and three other state images (section 2) |
 | Frame width | 360px |
