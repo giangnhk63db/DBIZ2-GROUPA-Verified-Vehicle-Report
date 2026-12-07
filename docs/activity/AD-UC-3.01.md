@@ -13,7 +13,7 @@
 | Success end state | One `Sale request` in state `Created` exists; the legal status update and the packaging (UC-3.02 to UC-3.05) have been started. |
 | Failure end state | No sale request is created; the car owner sees why (field error, mileage error or error popup) and can correct the input or close the popup. |
 | FRs covered | FR-03-01 |
-| Business rules applied | Declared mileage must not be more than 20% below the verified minimum mileage (FR-03-01-BE2). "Creating the sale request is tried at most 3 times, 5 seconds apart (FR-03-01-BE) |
+| Business rules applied | BR-ODO-01, BR-RET-05 |
 | Version / status | v3.0 · Review |
 | Author | Nguyễn Hương Giang |
 
@@ -67,15 +67,20 @@ Reading notes:
 |---|---|---|---|
 | d1 | Decision | Input valid? | FR-03-01-FE |
 | s1 | Action | Display inline error, keep Submit disabled | FR-03-01-FE |
-| s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2 |
-| d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2 |
-| s3 | Action | Display mileage error, send nothing | FR-03-01-BE2 |
-| s4 | Action | Create sale request, max 3 tries, 5 seconds apart | FR-03-01-BE |
-| d3 | Decision | Sale request created? | FR-03-01-BE |
-| s5 | Action | Display error popup with Retry and Close | FR-03-01-FE |
+| s2 | Action | Compare declared mileage with verified minimum mileage | FR-03-01-BE2, BR-ODO-01 |
+| d2 | Decision | Declared mileage more than 20% below verified minimum? | FR-03-01-BE2, BR-ODO-01 |
+| s3 | Action | Display mileage error, send nothing | FR-03-01-BE2, BR-ODO-01 |
+| s4 | Action | Create sale request, max 3 tries, 5 seconds apart | FR-03-01-BE, BR-RET-05 |
+| d3 | Decision | Sale request created? | FR-03-01-BE, BR-RET-05 |
+| s5 | Action | Display error popup with Retry and Close | FR-03-01-FE, BR-RET-05 |
 | a4 | Action | Choose Retry or Close | FR-03-01-FE |
-| d4 | Decision | Retry or Close? | FR-03-01-FE |
+| d4 | Decision | Retry or Close? | FR-03-01-FE, BR-RET-05 |
 | o1 | Object node | Sale request [Created] | FR-03-01-BE (state value) |
+
+| Rule ID | Description | Applied Node |
+| :--- | :--- | :--- |
+| BR-ODO-01 | The declared mileage must not be more than 20% below the verified minimum mileage; otherwise the system rejects the request and creates no sale request. | s2, d2, s3 |
+| BR-RET-05 | When creating the sale request fails, the system tries up to 3 attempts in total (including the first), 5 seconds apart, then shows an error popup with Retry and Close. | s4, d3, s5, d4 |
 
 ## 3. Branches and acceptance tests
 
