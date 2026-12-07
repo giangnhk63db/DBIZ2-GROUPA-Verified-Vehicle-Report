@@ -28,7 +28,7 @@ in [glossary.md](docs/project/glossary.md); read it once, and look terms up ther
 | Product | Verified Vehicle Report, inside the TASCO Mobility app |
 | Client | Tasco Corporations |
 | Actors with screens | Car Owner (mobile, Tasco Mobility app); Carpla Staff (web, Carpla CRM) |
-| Features | 3: F-01 Vehicle Passport, F-02 Market Price, F-03 Sell Request & Preliminary Quote |
+| Features | 3: F-01 Vehicle Identification & Status, F-02 Market Price, F-03 Sale Request & Preliminary Quote |
 | Size of the design | 28 use cases, 9 sequence diagrams, 6 ADRs, 33 functions (L2) split into 64 work items (L3), 17 activity diagrams, 11 screens, 10 Screen Specs |
 | Language | Documents in English; Car Owner interface text in Vietnamese |
 | Status | Design package for hand-over to DBIZ3. Gaps are listed in section 7 |
