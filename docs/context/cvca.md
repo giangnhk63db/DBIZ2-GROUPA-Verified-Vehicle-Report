@@ -99,7 +99,7 @@ With Verified Vehicle Report integrated in Tasco mobility app, the system collec
 ## 4. Stakeholder requirements
 
 Written as "<stakeholder> shall be able to ...". Each one comes from a problem of section 3.
-StR means Stakeholder Requirement. They become system requirements in the architecture.
+StR means Stakeholder Requirement. They become system requirements in the [architecture](/docs/architecture/architecture.md).
 
 | ID | Stakeholder requirement | From |
 |---|---|---|
