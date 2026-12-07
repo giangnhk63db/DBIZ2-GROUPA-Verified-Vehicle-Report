@@ -9,7 +9,7 @@
 | Feature | F-03 Sale Request |
 | Activity diagrams | AD-UC-3.06 (review verified vehicle report): its last steps (select a request, display the report with complete fields or with "Chưa xác minh" fields and a banner) are shown on this screen. UC-3.07 (send preliminary quote) has no activity diagram (Activity Index: priority is Should, so the course rule does not require one; usage-flow-carpla-crm: "not needed").<br>The quote behaviour comes from sequence diagram S-09 (part UC-3.07) and the EARS criteria of FR-03-07 and FR-03-08. AD-UC-3.05 (package and forward to Carpla CRM) is the system step that makes the package available to this screen |
 | Linked requirements | FR-03-07 Review verified vehicle report (Must), FR-03-08 Send preliminary quote (Should), see section 7 |
-| Mockup images | img/S-F03-03-default.png, img/img-numbered/S-F03-03-default-numbered.png, and six other state images (section 2) |
+| Mockup images | img/S-F03-03-default-unquoted.png, img/S-F03-03-default-quoted.png, the numbered versions in img/img-numbered/, and five other state images (section 2) |
 | Frame width | 1280px |
 | Figma frame | [Verified Vehicle Report \- S-F03-02 and S-F03-03](https://www.figma.com/design/7ofe8uJ9ikmhr58L7Pzpqw/Verified-Vehicle-Report---S-F03-02?node-id=52-2), page S-F03-03 |
 | Status | Reviewed |
